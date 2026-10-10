@@ -118,26 +118,31 @@ banner_block_num <- function(data, v, col_vars, which, na_rm, weights,
 # on the question-level sample size (respondents who picked any option) computed
 # per banner column by calc_percentage_multi(). Percentages can sum past 100.
 # Multi-select tabulation is unweighted (calc_percentage_multi has no weighting).
-banner_block_multi <- function(data, prefix, col_vars, cell, na_rm, drop,
-                               weights, digits, group_levels) {
+# The block is tabulated from a frame of its own member columns, with the banner
+# column copied in under a private name, so a banner column that is itself one
+# of the members (the same column in rows and cols) is not reshaped away, and no
+# unrelated column sharing the prefix is pulled in.
+banner_block_multi <- function(data, prefix, members, col_vars, cell, na_rm,
+                               drop, weights, digits, group_levels) {
   count_mode <- cell == "count"
   label <- multiselect_label(prefix)
   val_of <- function(tb) if (count_mode) tb$n else tb$pct
-  ov <- calc_percentage_multi(data, prefix, drop = drop, digits = digits)
+  block <- tibble::as_tibble(data[members])
+  ov <- calc_percentage_multi(block, prefix, drop = drop, digits = digits)
   item_levels <- as.character(ov$option)
   blocks <- list(tibble::tibble(
     variable = label, item = item_levels, group = ".overall",
     group_item = "Overall", value = val_of(ov)
   ))
   for (g in col_vars) {
-    tb <- rlang::inject(
-      calc_percentage_multi(data, prefix, by = !!rlang::sym(g), drop = drop,
-                            digits = digits)
-    )
+    by_frame <- block
+    by_frame$.banner_by <- as.character(na_blank(data[[g]]))
+    tb <- calc_percentage_multi(by_frame, prefix, by = ".banner_by",
+                                drop = drop, digits = digits)
     grid <- tidyr::expand_grid(item = item_levels,
                                group_item = group_levels[[g]])
     seen <- tibble::tibble(item = as.character(tb$option),
-                           group_item = as.character(tb[[g]]),
+                           group_item = tb$.banner_by,
                            value = val_of(tb))
     filled <- dplyr::left_join(grid, seen, by = c("item", "group_item"))
     filled$value[is.na(filled$value)] <- 0
@@ -157,7 +162,7 @@ banner_block_multi <- function(data, prefix, col_vars, cell, na_rm, drop,
 # (group, label) identity of every column is stored in the "banner_spanners"
 # attribute so a two-row header can be rendered.
 banner_assemble_wide <- function(long, row_keys, col_vars, group_levels,
-                                 total) {
+                                 group_label, total) {
   specs <- list()
   if (total) {
     specs[[1L]] <- list(group = "Overall", label = "Overall",
@@ -168,7 +173,8 @@ banner_assemble_wide <- function(long, row_keys, col_vars, group_levels,
     for (gi in group_levels[[g]]) {
       sub <- long[long$group == g & long$group_item == gi,
                   c("variable", "item", "value")]
-      specs[[length(specs) + 1L]] <- list(group = g, label = gi, values = sub)
+      specs[[length(specs) + 1L]] <- list(group = group_label[[g]], label = gi,
+                                          values = sub)
     }
   }
 
@@ -223,8 +229,11 @@ banner_flextable <- function(x) {
 # Among the remaining columns, a categorical variable is banner-eligible (a stub
 # or a grouping variable) when it has between 2 and `max_levels` distinct answers;
 # numeric scales are always eligible as stub rows (a statistics block) but only a
-# banner group when they too fit the cap. Identifier and free-text / high-
-# cardinality columns fall out of every set and are reported as skipped.
+# banner group when they too fit the cap. Binary-encoded columns (one option
+# label or blank), whether in a multi-select block or on their own, are banner
+# groups too: each gives one column of the respondents who ticked it. A lone one
+# is never a stub, where every cell would read 100. Identifier and free-text /
+# high-cardinality columns fall out of every set and are reported as skipped.
 banner_auto_select <- function(data, max_levels) {
   multi <- detect_multiselect(data)
   consumed <- unlist(multi, use.names = FALSE)
@@ -234,7 +243,10 @@ banner_auto_select <- function(data, max_levels) {
   small_num <- function(k) k$kind == "numeric" && k$nd <= max_levels
   nm_of <- function(keep) vapply(Filter(keep, kinds),
                                  function(k) k$name, character(1))
-  cols <- nm_of(function(k) small_cat(k) || small_num(k))
+  ticked <- vapply(singles, function(nm) is_indicator(data[[nm]]), logical(1))
+  lone <- singles[ticked]
+  grouping <- c(nm_of(function(k) small_cat(k) || small_num(k)), consumed, lone)
+  cols <- intersect(names(data), grouping)
   rows <- nm_of(function(k) k$kind == "numeric" || small_cat(k))
   used <- union(consumed, union(cols, rows))
   list(rows = rows, cols = cols, multi = multi,
@@ -333,11 +345,7 @@ banner_checkpoint_clear <- function(ours, path) {
 #'
 #' @family summaries
 #' @seealso [crosstab_banner()], [clear_weights_cache()].
-#' @examplesIf requireNamespace("withr", quietly = TRUE)
-#' # in your own session this is the whole call:
-#' # clear_checkpoints()
-#'
-#' # here it runs against a throwaway cache, so the example leaves yours alone
+#' @examples
 #' withr::with_envvar(c(R_USER_CACHE_DIR = tempdir()), clear_checkpoints())
 #' @export
 clear_checkpoints <- function() {
@@ -369,7 +377,8 @@ clear_checkpoints <- function() {
 #' @param max_levels When `rows` / `cols` are omitted, the largest number of
 #'   distinct answers a categorical variable may have to be used automatically
 #'   (default `20`). Bigger categorical variables, identifier columns and
-#'   free-text are skipped; numeric scales are always kept as stub rows.
+#'   free-text are skipped; numeric scales are always kept as stub rows, and
+#'   binary-encoded columns (an option label or blank) as banner groups.
 #' @param cell What each body cell holds: `"auto"` (default) uses column
 #'   percentages for categorical questions and a statistics block for numeric
 #'   ones; `"pct"` forces column percentages; `"count"` uses (weighted) counts;
@@ -432,8 +441,11 @@ clear_checkpoints <- function() {
 #' a prefix that each hold one option or blank, such as `motivations_*`) are
 #' recognised as a single multi-select stub question and tabulated with
 #' [calc_percentage_multi()], whose base is the respondents who picked any option
-#' (so those rows can sum past 100). Multi-select blocks appear as stubs only, not
-#' banner groups, and are unweighted.
+#' (so those rows can sum past 100); those stub rows are unweighted. Across the
+#' top, a binary-encoded column gives one column of the respondents who ticked
+#' it, and the columns of a multi-select block share one spanner named after the
+#' block. Those columns overlap, since a respondent can tick several. A lone
+#' binary column is used across the top only, never as a stub.
 #'
 #' A full every-variable banner is one [crosstab()] per question per grouping
 #' variable, so a wide survey takes minutes rather than seconds. In an
@@ -537,6 +549,7 @@ crosstab_banner <- function(data = NULL, rows, cols,
     lapply(row_singles, function(v) list(type = "single", label = v,
                                          pos = match(v, names(data)))),
     lapply(names(multi), function(p) list(type = "multi", label = p,
+                                          members = multi[[p]],
                                           pos = at(multi[[p]])))
   )
   specs <- specs[order(vapply(specs, function(s) s$pos, numeric(1)))]
@@ -589,8 +602,8 @@ crosstab_banner <- function(data = NULL, rows, cols,
     if (s$label %in% finished) next
     progress_item(run, i, s$label)
     blk <- if (s$type == "multi") {
-      banner_block_multi(data, s$label, col_vars, cell, na_rm, drop, weights,
-                         pct_digits, group_levels)
+      banner_block_multi(data, s$label, s$members, col_vars, cell, na_rm, drop,
+                         weights, pct_digits, group_levels)
     } else if (banner_is_numeric(data, s$label, cell)) {
       banner_block_num(data, s$label, col_vars, stats, na_rm, weights,
                        group_levels, num_digits)
@@ -630,7 +643,15 @@ crosstab_banner <- function(data = NULL, rows, cols,
     return(tibble::as_tibble(long_df))
   }
 
-  wide <- banner_assemble_wide(long_df, row_keys, col_vars, group_levels, total)
+  # The members of a multi-select block across the top share one spanner, named
+  # after the block, instead of one spanner per column.
+  group_label <- stats::setNames(col_vars, col_vars)
+  col_multi <- detect_multiselect(data, col_vars)
+  for (p in names(col_multi)) {
+    group_label[col_multi[[p]]] <- multiselect_label(p)
+  }
+  wide <- banner_assemble_wide(long_df, row_keys, col_vars, group_levels,
+                               group_label, total)
   if (flextable) return(banner_flextable(wide))
   wide
 }

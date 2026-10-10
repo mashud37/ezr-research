@@ -266,6 +266,46 @@ test_that("crosstab_banner refuses a frame with no rows, in words", {
                "needs at least one row")
 })
 
+binary_survey <- function() {
+  data.frame(
+    g = c("a", "b", "a", "b", "a", "b"),
+    b_x = c("X", "", "X", "", "", "X"),
+    b_y = c("", "Y", "Y", "", "Y", ""),
+    solo = c("Solo", "", "", "Solo", "", "")
+  )
+}
+
+test_that("the same binary columns may be named in rows and cols", {
+  b <- crosstab_banner(binary_survey(), rows = c(g, b_x, b_y),
+                       cols = c(g, b_x, b_y))
+  expect_equal(names(b), c("variable", "item", "Overall", "a", "b", "X", "Y"))
+  multi <- b[b$variable == "b", ]
+  expect_equal(multi$Overall, c(60, 60))
+  # of those who ticked X, all ticked X and one in three also ticked Y
+  expect_equal(multi$X, c(100, 33))
+})
+
+test_that("auto selection puts binary columns across the top", {
+  sel <- banner_auto_select(binary_survey(), max_levels = 20)
+  expect_equal(sel$cols, c("g", "b_x", "b_y", "solo"))
+  expect_equal(sel$rows, "g")
+  expect_length(sel$skipped, 0)
+})
+
+test_that("a multi-select block across the top shares one spanner", {
+  b <- suppressMessages(crosstab_banner(binary_survey()))
+  sp <- attr(b, "banner_spanners")
+  expect_equal(sp$group[sp$label %in% c("X", "Y")], c("b", "b"))
+  expect_equal(sp$group[sp$label == "Solo"], "solo")
+})
+
+test_that("a multi-select stub ignores unrelated columns sharing its prefix", {
+  d <- binary_survey()
+  d$b_note <- c("long free text one", "two", "three", "four", "five", "six")
+  b <- crosstab_banner(d, rows = c(b_x, b_y), cols = g)
+  expect_setequal(b$item, c("x", "y"))
+})
+
 test_that("crosstab_banner copes with questions called value or n", {
   d <- data.frame(
     value = c("Low", "High", "High", "Low", "High", "Low"),

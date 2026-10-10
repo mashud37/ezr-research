@@ -20,20 +20,23 @@ col_kind <- function(x) {
   list(kind = "categorical", nd = nd)
 }
 
+# Internal: is this a binary-encoded column, holding one option label or blank?
+is_indicator <- function(x) {
+  v <- na_blank(x)
+  dplyr::n_distinct(v, na.rm = TRUE) == 1L && anyNA(v)
+}
+
 # Internal: detect check-all-that-apply (multi-select) blocks among `cols`:
 # columns sharing a prefix that each hold a single option label or blank (so
 # every member looks constant on its own, but together they form one question).
 # Returns a named list prefix -> member column names.
 detect_multiselect <- function(data, cols = names(data)) {
-  indicator <- function(col) {
-    v <- na_blank(data[[col]])
-    dplyr::n_distinct(v, na.rm = TRUE) == 1L && anyNA(v)
-  }
   pref <- col_prefix(cols)
   out <- list()
   for (p in unique(pref[nzchar(pref)])) {
     members <- cols[pref == p]
-    if (length(members) >= 2L && all(vapply(members, indicator, logical(1)))) {
+    ticked <- vapply(members, function(m) is_indicator(data[[m]]), logical(1))
+    if (length(members) >= 2L && all(ticked)) {
       out[[p]] <- members
     }
   }

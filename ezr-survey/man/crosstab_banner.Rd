@@ -64,7 +64,8 @@ counts, means and quartiles).}
 \item{max_levels}{When \code{rows} / \code{cols} are omitted, the largest number of
 distinct answers a categorical variable may have to be used automatically
 (default \code{20}). Bigger categorical variables, identifier columns and
-free-text are skipped; numeric scales are always kept as stub rows.}
+free-text are skipped; numeric scales are always kept as stub rows, and
+binary-encoded columns (an option label or blank) as banner groups.}
 
 \item{long}{If \code{TRUE}, return the tidy long form (\code{variable}, \code{item}, \code{group},
 \code{group_item}, \code{value}) instead of the wide master table. Default \code{FALSE}.}
@@ -121,8 +122,11 @@ an interactive session prints it and waits for a yes before starting the run
 a prefix that each hold one option or blank, such as \verb{motivations_*}) are
 recognised as a single multi-select stub question and tabulated with
 \code{\link[=calc_percentage_multi]{calc_percentage_multi()}}, whose base is the respondents who picked any option
-(so those rows can sum past 100). Multi-select blocks appear as stubs only, not
-banner groups, and are unweighted.
+(so those rows can sum past 100); those stub rows are unweighted. Across the
+top, a binary-encoded column gives one column of the respondents who ticked
+it, and the columns of a multi-select block share one spanner named after the
+block. Those columns overlap, since a respondent can tick several. A lone
+binary column is used across the top only, never as a stub.
 
 A full every-variable banner is one \code{\link[=crosstab]{crosstab()}} per question per grouping
 variable, so a wide survey takes minutes rather than seconds. In an
