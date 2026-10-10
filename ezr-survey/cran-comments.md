@@ -1,6 +1,35 @@
-# Submission
+# Resubmission
 
-This is a new submission.
+This is a resubmission. Thank you for the review. Each point is addressed below.
+
+* **References.** The Description field now cites the methods the package
+  implements: Deming and Stephan (1940) for raking, Kish (1965) for the design
+  effect, Johnson (2000) for relative weights, Breiman (2001) for random
+  forests, Reichheld (2003) for the Net Promoter Score, and Carbonell and
+  Goldstein (1998) for the maximal-marginal-relevance comment selection, with
+  DOIs where they exist.
+* **Missing `\value`.** `ezrsurvey_palettes.Rd` now documents the palettes as
+  named character vectors of hex colours. A package test now requires `\value`
+  on every exported object, not only on functions.
+* **Commented-out example code.** Removed from `clear_checkpoints.Rd`,
+  `report_deck.Rd`, `report_new.Rd`, `report_save.Rd` and `scaffold_report.Rd`;
+  the `report_new()` template example now runs against a template shipped with
+  the package. `pipe.Rd` has no examples section and `report_add_slide.Rd` has
+  no commented code in this version. A package test fails on any example line
+  that is a commented-out call.
+* **`\dontrun{}`.** Gone from every example. The four profile functions now run
+  their examples against a file in `tempdir()`.
+* **Writing to the user's filespace.** No function writes by default any more:
+  `save_plot()`, `save_data()`, `save_output()`, `export_xlsx()`,
+  `export_summary_xlsx()`, `report_save()`, `report_deck()`, `scaffold_report()`
+  and `example_report()` all require the caller to name the file or folder.
+  Examples, tests and vignettes write only to `tempdir()`. The one default
+  location left is `tools::R_user_dir("ezrsurvey")`: profile files the user
+  asks to create, and the opt-in `crosstab_banner(checkpoint = TRUE)` cache,
+  which a finished run deletes and `clear_checkpoints()` empties.
+* **Modifying `.GlobalEnv`.** The `seed` argument of `sample_comments()` and
+  `sample_comments_diverse()` now uses `withr::local_seed()`; no code in the
+  package touches the global environment.
 
 ## Test environments
 
@@ -24,21 +53,5 @@ in single lines; it wraps dplyr, ggplot2, tidyr, tibble, readr, stringr and
 purrr, and its users are expected to work in those packages alongside it, so
 `library(ezrsurvey)` attaches them rather than asking a beginner to attach each
 one. The seven are the packages the code itself calls, listed individually in
-preference to the `tidyverse` meta-package. `rlang`, which is used only
-internally, is in `Imports`.
-
-`crosstab_banner(checkpoint = TRUE)` is the package's only use of
-`tools::R_user_dir()`. It is off by default, holds one small `.rds` per
-interrupted run so a long cross-tab can resume, and deletes that file as soon
-as the run completes. `clear_checkpoints()` empties the folder if a run was
-interrupted and never repeated.
-
-Functions that save a result write only where the caller asks. A bare file name
-is placed in a project-local `ezrsurvey-outputs/` folder in the working
-directory, which the caller overrides with any path that names a directory; no
-example, test or vignette uses a bare name, so nothing is written outside
-`tempdir()` during `R CMD check`.
-
-`\dontrun{}` appears only on the four functions that write a profile into the
-user's own config directory, which cannot run unattended. Every other example
-runs, behind `@examplesIf` where it needs a suggested package.
+preference to the `tidyverse` meta-package. `rlang` and `withr`, which are used
+only internally, are in `Imports`.

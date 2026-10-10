@@ -21,10 +21,9 @@ edit to set persistent options. By default it is written to the per-user
 config directory (\code{\link[tools:R_user_dir]{tools::R_user_dir()}}), which is where ezrsurvey looks first.
 }
 \examples{
-\dontrun{
-use_ezrsurvey_profile()                    # ~/.../R/ezrsurvey/config/ezrsurvey.yml
-use_ezrsurvey_profile("~/.ezrsurvey.yml")
-}
+tmp <- tempfile(fileext = ".yml")
+use_ezrsurvey_profile(tmp)
+head(readLines(tmp))
 }
 \seealso{
 \code{\link[=load_ezrsurvey_profile]{load_ezrsurvey_profile()}}, \code{\link[=ezrsurvey_options]{ezrsurvey_options()}}.

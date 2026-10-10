@@ -62,8 +62,10 @@ suggested \code{officer} package.
 doc <- report_new("pptx")
 class(doc)
 
-# a corporate template replaces the built-in one:
-# report_new("pptx", template = "brand/org-template.pptx")
+# any .pptx of your own replaces the built-in template
+own <- system.file("templates", "ezrsurvey-16x9-plain.pptx",
+                   package = "ezrsurvey")
+doc <- report_new("pptx", template = own)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

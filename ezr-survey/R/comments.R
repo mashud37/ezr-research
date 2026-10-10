@@ -23,28 +23,6 @@ resolve_stopwords <- function(stopwords = NULL) {
   .stopwords_fallback
 }
 
-# Internal: set the RNG seed and return a restore function for the caller's
-# on.exit(); a NULL seed is a no-op.
-push_seed <- function(seed) {
-  if (is.null(seed)) {
-    return(function() invisible(NULL))
-  }
-  old_seed <- if (exists(".Random.seed", envir = globalenv())) {
-    get(".Random.seed", envir = globalenv())
-  } else {
-    NULL
-  }
-  set.seed(seed)
-  function() {
-    if (is.null(old_seed)) {
-      rm(".Random.seed", envir = globalenv())
-    } else {
-      assign(".Random.seed", old_seed, envir = globalenv())
-    }
-    invisible(NULL)
-  }
-}
-
 # Internal: tidy, filter and truncate the comment columns into one long table.
 prep_comments <- function(data, cols, min_chars, max_chars, exclude,
                           by = NULL) {
@@ -130,8 +108,7 @@ sample_comments <- function(data = NULL, ..., n = 8, min_chars = 30,
                             by = NULL, seed = NULL) {
   rd <- resolve_data_dots(rlang::enquo(data), rlang::enquos(...))
   data <- rd$data
-  restore_seed <- push_seed(seed)
-  on.exit(restore_seed(), add = TRUE)
+  if (!is.null(seed)) withr::local_seed(seed)
   cols <- names(dplyr::select(data, !!!rd$dots))
 
   by_q <- rlang::enquo(by)
@@ -272,8 +249,7 @@ sample_comments_diverse <- function(data = NULL, ..., n = 8, min_chars = 30,
   method <- match.arg(method)
   score <- match.arg(score)
 
-  restore_seed <- push_seed(seed)
-  on.exit(restore_seed(), add = TRUE)
+  if (!is.null(seed)) withr::local_seed(seed)
 
   cols <- names(dplyr::select(data, !!!rd$dots))
   long <- prep_comments(data, cols, min_chars, max_chars, exclude)

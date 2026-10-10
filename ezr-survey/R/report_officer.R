@@ -289,8 +289,10 @@ report_layouts <- function(template = NULL, style = c("elevated", "plain")) {
 #' doc <- report_new("pptx")
 #' class(doc)
 #'
-#' # a corporate template replaces the built-in one:
-#' # report_new("pptx", template = "brand/org-template.pptx")
+#' # any .pptx of your own replaces the built-in template
+#' own <- system.file("templates", "ezrsurvey-16x9-plain.pptx",
+#'                    package = "ezrsurvey")
+#' doc <- report_new("pptx", template = own)
 #' @export
 report_new <- function(format = c("pptx", "docx"), template = NULL,
                        style = c("elevated", "plain"), slide_numbers = TRUE,
@@ -659,18 +661,14 @@ report_title_slide <- function(doc, title, subtitle = NULL, layout = NULL,
 #' and returns the path it used, so a build pipeline can carry on from it.
 #'
 #' @details
-#' The format follows the document, not the file name: a deck writes `.pptx` and
-#' a Word document writes `.docx`, which is why `path` may be left out entirely.
-#' Where the file lands follows the same rule as every other ezrsurvey save, so a
-#' bare name collects in the outputs folder with the rest of a session's results
-#' and a path naming a directory goes exactly there.
+#' The format follows the document, not the file name: a deck is written as
+#' PowerPoint and a Word document as Word, so give `path` the matching `.pptx`
+#' or `.docx` extension.
 #'
 #' @param doc A document from [report_new()].
-#' @param path Output file path (`.pptx` or `.docx`). `NULL` (default) writes
-#'   `report.pptx` / `report.docx`.
-#'   A bare file name lands in `ezrsurvey-outputs/` (created on demand); a path
-#'   naming a directory (`"./x.pptx"`, `"charts/x.pptx"`, anything absolute) is used
-#'   exactly as given. See the `output_dir` option.
+#' @param path Output file path (`.pptx` or `.docx`). A bare file name is
+#'   written to the working directory, or into the folder set by the
+#'   `output_dir` option.
 #'
 #' @return Invisibly `path`.
 #' @family reporting
@@ -678,14 +676,10 @@ report_title_slide <- function(doc, title, subtitle = NULL, layout = NULL,
 #' tmp <- tempfile(fileext = ".pptx")
 #' report_new("pptx") %>% report_add_slide("Hi") %>% report_save(tmp)
 #' file.exists(tmp)
-#'
-#' # a bare name instead lands in ezrsurvey-outputs/:
-#' # report_new("pptx") %>% report_add_slide("Hi") %>% report_save("deck.pptx")
 #' @export
-report_save <- function(doc, path = NULL) {
+report_save <- function(doc, path) {
   check_doc(doc)
-  ext <- if (is_pptx(doc)) "pptx" else "docx"
-  path <- resolve_output_path(path %||% default_output_path("report", ext))
+  path <- resolve_output_path(path)
   print(doc, target = path)
   invisible(path)
 }

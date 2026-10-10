@@ -100,10 +100,8 @@ export_questions <- function(data, sel_cols, auto) {
 #'   `starts_with("ratings_")` or `demo_gender, satis_return`). One worksheet per
 #'   question. If omitted, every question is written: each eligible column plus
 #'   any multi-select block, skipping identifier and free-text columns.
-#' @param path Output `.xlsx` path. `NULL` (default) writes `summary.xlsx`.
-#'   A bare file name lands in `ezrsurvey-outputs/` (created on demand); a path
-#'   naming a directory (`"./x.xlsx"`, `"charts/x.xlsx"`, anything absolute) is used
-#'   exactly as given. See the `output_dir` option.
+#' @param path Output `.xlsx` path. A bare file name is written to the working
+#'   directory, or into the folder set by the `output_dir` option.
 #' @param by Optional grouping column(s) for the tables (passed to
 #'   [calc_percentage()] / [calc_summary()] / [calc_percentage_multi()]). The
 #'   chart is always the ungrouped distribution.
@@ -151,10 +149,14 @@ export_questions <- function(data, sel_cols, auto) {
 #' export_summary_xlsx(podracing_survey, path = tmp2)
 #' }
 #' @export
-export_summary_xlsx <- function(data = NULL, ..., path = NULL, by = NULL,
+export_summary_xlsx <- function(data = NULL, ..., path, by = NULL,
                                 chart = TRUE, sort = c("none", "desc", "asc"),
                                 digits = 0, weights = NULL,
                                 width = 6, height = 3.4, confirm = NULL) {
+  if (missing(path)) {
+    stop("Name the workbook to write, e.g. path = \"summary.xlsx\".",
+         call. = FALSE)
+  }
   if (!requireNamespace("openxlsx2", quietly = TRUE)) {
     stop("Exporting a summary workbook needs the 'openxlsx2' package. ",
          "Install it with install.packages('openxlsx2').", call. = FALSE)
@@ -190,7 +192,7 @@ export_summary_xlsx <- function(data = NULL, ..., path = NULL, by = NULL,
     }
   }
   by_q <- rlang::enquo(by)
-  path <- resolve_output_path(path %||% default_output_path("summary", "xlsx"))
+  path <- resolve_output_path(path)
   sheet_names <- sanitize_sheet_names(labels)
   total <- length(specs)
 

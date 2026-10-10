@@ -1,10 +1,11 @@
-test_that("the default output folder is ezrsurvey-outputs, written to flat", {
-  dir <- withr::local_tempdir()
-  withr::local_dir(dir)
-  expect_equal(resolve_output_path(default_output_path("plot", "png")),
-               file.path("ezrsurvey-outputs", "plot.png"))
-  save_data(calc_percentage(podracing_survey, demo_gender))
-  expect_true(file.exists(file.path("ezrsurvey-outputs", "data.csv")))
+test_that("every writer needs a path", {
+  tab <- calc_percentage(podracing_survey, demo_gender)
+  p <- plot_bars(tab)
+  expect_error(save_data(tab), "path")
+  expect_error(save_plot(p), "path")
+  expect_error(save_output(tab), "path")
+  expect_error(scaffold_report("html"), "path")
+  expect_error(example_report(), "dir")
 })
 
 test_that("save_data writes csv and tsv and returns its input", {
@@ -71,59 +72,47 @@ test_that("save_output dispatches on object type", {
   expect_error(save_output(42, csv))
 })
 
-test_that("a bare file name lands in the outputs folder", {
+test_that("a bare file name is written where it is named", {
   dir <- withr::local_tempdir()
   withr::local_dir(dir)
 
-  expect_equal(resolve_output_path("chart.png"),
-               file.path("ezrsurvey-outputs", "chart.png"))
-  expect_true(dir.exists("ezrsurvey-outputs"))
-
-  # naming a directory is how the caller overrides the default
+  expect_equal(resolve_output_path("chart.png"), "chart.png")
   expect_equal(resolve_output_path("./chart.png"), "./chart.png")
   expect_equal(resolve_output_path("charts/chart.png"), "charts/chart.png")
   expect_true(dir.exists("charts"))
 
   absolute <- file.path(dir, "chart.png")
   expect_equal(resolve_output_path(absolute), absolute)
-
-  withr::local_options(ezrsurvey.output_dir = ".")
-  expect_equal(resolve_output_path("chart.png"), "chart.png")
 })
 
-test_that("save_plot writes into the outputs folder by default", {
+test_that("an output_dir the user sets collects bare names", {
   dir <- withr::local_tempdir()
   withr::local_dir(dir)
+  withr::local_options(ezrsurvey.output_dir = "outputs")
   p <- ggplot2::ggplot(mtcars, ggplot2::aes(mpg, wt)) + ggplot2::geom_point()
 
-  save_plot(p, "chart.png", width = 3, height = 2)
-  expect_true(file.exists(file.path("ezrsurvey-outputs", "chart.png")))
+  suppressMessages(save_plot(p, "chart.png", width = 3, height = 2))
+  expect_true(file.exists(file.path("outputs", "chart.png")))
 
   save_data(head(mtcars), "cars.csv")
-  expect_true(file.exists(file.path("ezrsurvey-outputs", "cars.csv")))
+  expect_true(file.exists(file.path("outputs", "cars.csv")))
+
+  # naming a directory still wins over the option
+  expect_equal(resolve_output_path("./chart.png"), "./chart.png")
 })
 
 test_that("the outputs folder is announced once per session", {
   dir <- withr::local_tempdir()
   withr::local_dir(dir)
-  withr::local_options(ezrsurvey.output_dir = "ezrsurvey-outputs")
+  withr::local_options(ezrsurvey.output_dir = "outputs")
   # the announcement is session state, so start from a known point
   .ezrsurvey_output$announced <- NULL
   withr::defer(.ezrsurvey_output$announced <- NULL)
 
-  expect_message(resolve_output_path("a.png"), "ezrsurvey-outputs")
+  expect_message(resolve_output_path("a.png"), "outputs")
   expect_silent(resolve_output_path("b.png"))
 
   # a path the caller chose was never redirected, so it says nothing either way
   .ezrsurvey_output$announced <- NULL
   expect_silent(resolve_output_path("charts/c.png"))
-})
-
-test_that("scaffold_report writes into the outputs folder by default", {
-  dir <- withr::local_tempdir()
-  withr::local_dir(dir)
-
-  suppressMessages(scaffold_report("html"))
-  expect_true(file.exists(file.path("ezrsurvey-outputs",
-                                    "survey-report-html.qmd")))
 })

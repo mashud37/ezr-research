@@ -4,16 +4,14 @@
 \alias{export_xlsx}
 \title{Export several tables to one Excel workbook, a tab each}
 \usage{
-export_xlsx(..., path = NULL, sheet_names = NULL)
+export_xlsx(..., path, sheet_names = NULL)
 }
 \arguments{
 \item{...}{Data frames to write, one per tab. Name them to set tab names
 (e.g. \code{gender = calc_percentage(d, demo_gender)}).}
 
-\item{path}{Output \code{.xlsx} path. \code{NULL} (default) writes \code{tables.xlsx}.
-A bare file name lands in \verb{ezrsurvey-outputs/} (created on demand); a path
-naming a directory (\code{"./x.xlsx"}, \code{"charts/x.xlsx"}, anything absolute) is used
-exactly as given. See the \code{output_dir} option.}
+\item{path}{Output \code{.xlsx} path. A bare file name is written to the working
+directory, or into the folder set by the \code{output_dir} option.}
 
 \item{sheet_names}{Optional character vector of tab names (overrides argument
 names).}

@@ -4,16 +4,14 @@
 \alias{save_data}
 \title{Quick-save a table to CSV, TSV or XLSX}
 \usage{
-save_data(data, path = NULL, na = "", ...)
+save_data(data, path, na = "", ...)
 }
 \arguments{
 \item{data}{A data frame / tibble, or (for \code{.xlsx}) a named list of them.}
 
 \item{path}{Output path; the extension sets the format (\code{.csv}, \code{.tsv},
-\code{.xlsx}). \code{NULL} (default) writes \code{data.csv}.
-A bare file name lands in \verb{ezrsurvey-outputs/} (created on demand); a path
-naming a directory (\code{"./x.csv"}, \code{"charts/x.csv"}, anything absolute) is used
-exactly as given. See the \code{output_dir} option.}
+\code{.xlsx}). A bare file name is written to the working directory, or into
+the folder set by the \code{output_dir} option.}
 
 \item{na}{String to write for missing values. Default \code{""}.}
 

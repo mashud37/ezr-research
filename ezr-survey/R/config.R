@@ -30,7 +30,7 @@ ezrsurvey_defaults <- function() {
     brand_template_docx = NULL,   # default reference .docx for reports
     progress = "auto",         # "auto" = report progress when interactive()
     confirm = "auto",          # "auto" = confirm an automatic selection when interactive()
-    output_dir = "ezrsurvey-outputs"   # folder a bare output file name lands in
+    output_dir = "."           # folder a bare output file name lands in
   )
 }
 
@@ -107,13 +107,13 @@ ezrsurvey_default <- function(name) {
 #'     selection and waits for a yes before a long run. `"auto"` (default) asks
 #'     in an interactive session and never asks in a script; `TRUE` or `FALSE`
 #'     force it either way. See [crosstab_banner()].}
-#'   \item{`output_dir`}{Folder that a bare output file name lands in, created
-#'     on demand (default `"ezrsurvey-outputs"`, relative to the working
-#'     directory). `save_plot("chart.png")` writes
-#'     `ezrsurvey-outputs/chart.png`, so a script's results collect in one place.
-#'     A path that names a directory (`"./chart.png"`, `"charts/chart.png"`,
-#'     anything absolute) is written exactly where it says. Set to `"."` to put
-#'     bare names back in the working directory.}
+#'   \item{`output_dir`}{Folder that a bare output file name is written into,
+#'     created on demand. The default `"."` writes it where it is named: in the
+#'     working directory. Set a folder, say `"outputs"`, and
+#'     `save_plot(p, "chart.png")` writes `outputs/chart.png`, so a script's
+#'     results collect in one place. A path that names a directory
+#'     (`"./chart.png"`, `"charts/chart.png"`, anything absolute) is always
+#'     written exactly where it says.}
 #' }
 #'
 #' @param ... Either nothing (to read all values) or named `option = value`
@@ -218,10 +218,12 @@ ezrsurvey_profile_paths <- function() {
 #' @return Invisibly `TRUE` if any profile was applied, else `FALSE`.
 #' @family config
 #' @seealso [use_ezrsurvey_profile()] to create a template.
-#' @examples
-#' \dontrun{
-#' load_ezrsurvey_profile("~/.ezrsurvey.yml", quiet = FALSE)
-#' }
+#' @examplesIf requireNamespace("yaml", quietly = TRUE)
+#' tmp <- tempfile(fileext = ".yml")
+#' writeLines("pct_axis_max: 100", tmp)
+#' load_ezrsurvey_profile(tmp, quiet = FALSE)
+#' ezrsurvey_options()$pct_axis_max
+#' reset_ezrsurvey_options()
 #' @export
 load_ezrsurvey_profile <- function(path = NULL, quiet = TRUE) {
   if (!requireNamespace("yaml", quietly = TRUE)) {
@@ -263,10 +265,9 @@ load_ezrsurvey_profile <- function(path = NULL, quiet = TRUE) {
 #' @family config
 #' @seealso [load_ezrsurvey_profile()], [ezrsurvey_options()].
 #' @examples
-#' \dontrun{
-#' use_ezrsurvey_profile()                    # ~/.../R/ezrsurvey/config/ezrsurvey.yml
-#' use_ezrsurvey_profile("~/.ezrsurvey.yml")
-#' }
+#' tmp <- tempfile(fileext = ".yml")
+#' use_ezrsurvey_profile(tmp)
+#' head(readLines(tmp))
 #' @export
 use_ezrsurvey_profile <- function(path = NULL, overwrite = FALSE) {
   if (is.null(path)) {
@@ -290,7 +291,7 @@ use_ezrsurvey_profile <- function(path = NULL, overwrite = FALSE) {
     "# current_year: 2026      # reference year for age -> cohort",
     "# progress: auto          # auto | true | false: per-item progress lines",
     "# confirm: auto           # auto | true | false: confirm an automatic variable selection",
-    "# output_dir: ezrsurvey-outputs   # folder a bare output file name lands in",
+    "# output_dir: outputs     # folder a bare output file name lands in",
     "# na_answers:",
     "#   - Prefer not to answer",
     "#   - Don't know",
@@ -339,9 +340,8 @@ use_ezrsurvey_profile <- function(path = NULL, overwrite = FALSE) {
 #' @seealso [use_ezrsurvey_profile()], [save_ezrsurvey_profile()],
 #'   [load_ezrsurvey_profile()].
 #' @examples
-#' \dontrun{
-#' edit_ezrsurvey_profile()
-#' }
+#' tmp <- tempfile(fileext = ".yml")
+#' edit_ezrsurvey_profile(tmp)
 #' @export
 edit_ezrsurvey_profile <- function(path = NULL) {
   if (is.null(path)) {
@@ -375,12 +375,12 @@ edit_ezrsurvey_profile <- function(path = NULL) {
 #' @family config
 #' @seealso [load_ezrsurvey_profile()], [edit_ezrsurvey_profile()],
 #'   [register_order()].
-#' @examples
-#' \dontrun{
-#' register_order("education", c("low", "mid", "high"), vars = "demo_edu")
+#' @examplesIf requireNamespace("yaml", quietly = TRUE)
 #' ezrsurvey_options(pct_axis_max = 100)
-#' save_ezrsurvey_profile()
-#' }
+#' tmp <- tempfile(fileext = ".yml")
+#' save_ezrsurvey_profile(tmp, include_orders = FALSE)
+#' readLines(tmp)
+#' reset_ezrsurvey_options()
 #' @export
 save_ezrsurvey_profile <- function(path = NULL, include_options = TRUE,
                                   include_orders = TRUE) {

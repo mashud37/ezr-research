@@ -27,11 +27,13 @@ orders (see \code{\link[=register_order]{register_order()}}) to a YAML profile, 
 sessions. Requires the suggested \code{yaml} package.
 }
 \examples{
-\dontrun{
-register_order("education", c("low", "mid", "high"), vars = "demo_edu")
+\dontshow{if (requireNamespace("yaml", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 ezrsurvey_options(pct_axis_max = 100)
-save_ezrsurvey_profile()
-}
+tmp <- tempfile(fileext = ".yml")
+save_ezrsurvey_profile(tmp, include_orders = FALSE)
+readLines(tmp)
+reset_ezrsurvey_options()
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=load_ezrsurvey_profile]{load_ezrsurvey_profile()}}, \code{\link[=edit_ezrsurvey_profile]{edit_ezrsurvey_profile()}},

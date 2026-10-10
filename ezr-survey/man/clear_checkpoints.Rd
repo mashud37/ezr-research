@@ -21,13 +21,7 @@ you pointed somewhere yourself (\code{checkpoint = "my-run.rds"}) is your file a
 is never touched, by this function or by a completed run.
 }
 \examples{
-\dontshow{if (requireNamespace("withr", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-# in your own session this is the whole call:
-# clear_checkpoints()
-
-# here it runs against a throwaway cache, so the example leaves yours alone
 withr::with_envvar(c(R_USER_CACHE_DIR = tempdir()), clear_checkpoints())
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=crosstab_banner]{crosstab_banner()}}, \code{\link[=clear_weights_cache]{clear_weights_cache()}}.

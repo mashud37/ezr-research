@@ -4,16 +4,14 @@
 \alias{save_output}
 \title{Quick-save any ezrsurvey output (plot or table)}
 \usage{
-save_output(x, path = NULL, ...)
+save_output(x, path, ...)
 }
 \arguments{
 \item{x}{A ggplot, a data frame, or a (named) list of data frames.}
 
-\item{path}{Output path; the extension picks the format. \code{NULL} (default)
-writes \code{plot.png} or \code{data.csv}.
-A bare file name lands in \verb{ezrsurvey-outputs/} (created on demand); a path
-naming a directory (\code{"./x.png"}, \code{"charts/x.png"}, anything absolute) is used
-exactly as given. See the \code{output_dir} option.}
+\item{path}{Output path; the extension picks the format. A bare file name is
+written to the working directory, or into the folder set by the
+\code{output_dir} option.}
 
 \item{...}{Passed to \code{\link[=save_plot]{save_plot()}} or \code{\link[=save_data]{save_data()}}.}
 }

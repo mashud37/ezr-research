@@ -6,7 +6,7 @@
 \usage{
 save_plot(
   plot,
-  path = NULL,
+  path,
   width = 8,
   height = 4.5,
   dpi = 300,
@@ -18,10 +18,8 @@ save_plot(
 \item{plot}{A ggplot object.}
 
 \item{path}{Output path; the extension sets the format (\code{.png}, \code{.svg},
-\code{.pdf}, \code{.jpg}/\code{.jpeg}, \code{.tiff}). \code{NULL} (default) writes \code{plot.png}.
-A bare file name lands in \verb{ezrsurvey-outputs/} (created on demand); a path
-naming a directory (\code{"./x.png"}, \code{"charts/x.png"}, anything absolute) is used
-exactly as given. See the \code{output_dir} option.}
+\code{.pdf}, \code{.jpg}/\code{.jpeg}, \code{.tiff}). A bare file name is written to the
+working directory, or into the folder set by the \code{output_dir} option.}
 
 \item{width, height}{Size in inches. Default \verb{8 x 4.5}.}
 

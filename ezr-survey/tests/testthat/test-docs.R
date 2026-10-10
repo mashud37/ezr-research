@@ -1,6 +1,6 @@
-# Documentation completeness guard: every exported function must have a
-# \value section, at least one example, and be assigned to a family (\concept),
-# so the help and pkgdown reference stay complete as the package grows.
+# Documentation completeness guard: every exported object must have a \value
+# section, at least one example, and be assigned to a family (\concept), so the
+# help and pkgdown reference stay complete as the package grows.
 
 rd_sections <- function() {
   db <- tryCatch(tools::Rd_db("ezrsurvey"), error = function(e) NULL)
@@ -8,14 +8,9 @@ rd_sections <- function() {
   db
 }
 
-exported_function_topics <- function(db) {
-  ns <- asNamespace("ezrsurvey")
-  exports <- getNamespaceExports("ezrsurvey")
-  is_fun <- vapply(exports, function(x) is.function(get0(x, envir = ns)),
-                   logical(1))
-  funs <- exports[is_fun]
+exported_topics <- function(db) {
   # Re-exported operators (e.g. %>%) are documented elsewhere.
-  setdiff(funs, c("%>%"))
+  setdiff(getNamespaceExports("ezrsurvey"), c("%>%"))
 }
 
 rd_tag_values <- function(rd, tag) {
@@ -32,9 +27,9 @@ topic_for <- function(db, fn) {
   NULL
 }
 
-test_that("every exported function documents @return, @examples and @family", {
+test_that("every exported object documents @return, @examples and @family", {
   db <- rd_sections()
-  funs <- exported_function_topics(db)
+  funs <- exported_topics(db)
   expect_gt(length(funs), 40)
 
   missing_value <- character(0)
@@ -61,33 +56,34 @@ test_that("every exported function documents @return, @examples and @family", {
                                 paste(missing_family, collapse = ", ")))
 })
 
-# CONVENTIONS.md section 5 asks for runnable examples, and CRAN asks the same
-# question of every \dontrun{}. The only honest answer is a function that writes
-# to the user's own config; everything else runs under @examplesIf, \donttest or
-# tempfile(). Keeping the allow-list here makes adding a new one a decision
-# rather than an oversight.
-writes_user_config <- c(
-  "use_ezrsurvey_profile",
-  "save_ezrsurvey_profile",
-  "edit_ezrsurvey_profile",
-  "load_ezrsurvey_profile"
-)
+# CRAN asks for examples that run: never \dontrun{}, and never a call left
+# commented out. Anything gated on a suggested package uses @examplesIf,
+# anything slow \donttest, and anything that writes tempfile().
+example_lines <- function(rd) {
+  examples <- rd_tag_values(rd, "\\examples")
+  if (!length(examples)) return(character(0))
+  text <- paste(unlist(examples), collapse = "")
+  strsplit(text, "\n", fixed = TRUE)[[1]]
+}
 
-test_that("only the profile writers use dontrun", {
+test_that("no example uses dontrun or a commented-out call", {
   db <- rd_sections()
-  offenders <- character(0)
+  dontrun <- character(0)
+  commented <- character(0)
 
   for (nm in names(db)) {
     rd <- db[[nm]]
     text <- paste(as.character(rd), collapse = " ")
-    if (!grepl("dontrun", text, fixed = TRUE)) next
-    aliases <- unlist(lapply(rd_tag_values(rd, "\\alias"),
-                             function(a) trimws(paste(unlist(a), collapse = ""))))
-    if (any(aliases %in% writes_user_config)) next
-    offenders <- c(offenders, nm)
+    if (grepl("dontrun", text, fixed = TRUE)) dontrun <- c(dontrun, nm)
+    lines <- trimws(example_lines(rd))
+    if (any(grepl("^#+ *[A-Za-z_.][A-Za-z0-9_.:]*\\(", lines))) {
+      commented <- c(commented, nm)
+    }
   }
 
-  expect_identical(offenders, character(0),
-                   info = paste("unjustified dontrun:",
-                                paste(offenders, collapse = ", ")))
+  expect_identical(dontrun, character(0),
+                   info = paste("dontrun in:", paste(dontrun, collapse = ", ")))
+  expect_identical(commented, character(0),
+                   info = paste("commented-out call in:",
+                                paste(commented, collapse = ", ")))
 })

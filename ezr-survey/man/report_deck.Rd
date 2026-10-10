@@ -6,7 +6,7 @@
 \usage{
 report_deck(
   items,
-  path = NULL,
+  path,
   format = c("pptx", "docx"),
   title = NULL,
   template = NULL,
@@ -17,11 +17,8 @@ report_deck(
 \item{items}{A named list; names become slide titles. Each element is either
 a ggplot (added as a plot) or a data frame (added as a table).}
 
-\item{path}{Output file path. \code{NULL} (default) writes \code{report.pptx} /
-\code{report.docx}.
-A bare file name lands in \verb{ezrsurvey-outputs/} (created on demand); a path
-naming a directory (\code{"./x.pptx"}, \code{"charts/x.pptx"}, anything absolute) is used
-exactly as given. See the \code{output_dir} option.}
+\item{path}{Output file path. A bare file name is written to the working
+directory, or into the folder set by the \code{output_dir} option.}
 
 \item{format}{\code{"pptx"} (default) or \code{"docx"}.}
 
@@ -64,9 +61,6 @@ report_deck(
 )
 file.exists(tmp)
 }
-
-# a bare name instead lands in ezrsurvey-outputs/:
-# report_deck(items, path = "overview.pptx")
 \dontshow{\}) # examplesIf}
 }
 \seealso{

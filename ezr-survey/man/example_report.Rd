@@ -4,11 +4,10 @@
 \alias{example_report}
 \title{Copy the worked example report into a folder}
 \usage{
-example_report(dir = "ezrsurvey-example", overwrite = FALSE)
+example_report(dir, overwrite = FALSE)
 }
 \arguments{
-\item{dir}{Destination folder. Defaults to \code{"ezrsurvey-example"} in the
-working directory; created if missing.}
+\item{dir}{Destination folder, created if missing.}
 
 \item{overwrite}{Overwrite existing files of the same names. Defaults to
 \code{FALSE}.}
@@ -36,9 +35,6 @@ adapting it.
 dir <- file.path(tempdir(), "ezrsurvey-example")
 example_report(dir)
 list.files(dir)
-
-# then render it:
-# quarto::quarto_render("ezrsurvey-example/podracing-report.qmd")
 }
 \seealso{
 \code{\link[=scaffold_report]{scaffold_report()}} for blank skeletons, \code{\link[=report_deck]{report_deck()}}.

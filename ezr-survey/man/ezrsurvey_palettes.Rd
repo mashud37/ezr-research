@@ -28,6 +28,12 @@ pal_sequential_blue
 
 pal_neutral
 }
+\value{
+Each palette is a character vector of hex colour strings, named by
+the value it colours where that matters (\code{pal_rating} by rating \code{"1"} to
+\code{"5"}, \code{pal_nps} by NPS group \code{"-1"}, \code{"0"}, \code{"1"}), ready to pass as
+\code{values} to a ggplot2 manual scale.
+}
 \description{
 A small set of named, semantic palettes for survey reporting. Each is a
 plain character vector of hex colours (some named) that you

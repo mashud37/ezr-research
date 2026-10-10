@@ -85,16 +85,15 @@ Any function that writes a file routes its `path` through one resolver
 (`resolve_output_path()` in `ezr-survey/R/export.R`), never through a bare
 `ggsave()` / `write_csv()` call:
 
-- **A bare file name lands in the package's output folder**, created on demand,
-  so a session's results collect in one place instead of scattering through the
-  working directory. The folder is an option (`output_dir`, default
-  `"ezrsurvey-outputs"`), not a constant. A scaffold counts: `scaffold_report()`
-  puts its `.qmd` there so the source and its render sit together.
-- **The first redirect of a session says so**, once, through `message()`.
-  Silently moving a file the caller named is the kind of surprise that ends in a
-  bug report; forty charts in a loop still say it once.
+- **The caller always names the file.** `path` (or `dir`) has no default. CRAN
+  forbids a writing function that picks a location in the user's filespace, so
+  no function invents a file name.
+- **A bare file name is written where it is named**, unless the user sets the
+  `output_dir` option (default `"."`), which sends bare names into that folder,
+  created on demand. The first redirect of a session says so, once, through
+  `message()`; forty charts in a loop still say it once.
 - **A path that names a directory is used exactly as written.** `"./x.png"`,
-  `"charts/x.png"` and any absolute path are the user's override, which is what
+  `"charts/x.png"` and any absolute path ignore `output_dir`, which is what
   keeps `tempfile()` in examples and tests unaffected (and so keeps §7 satisfied:
   nothing is written outside `tempdir()` during `R CMD check`).
 - **The rule is in every `@param path`**, in the same words, because a reader
@@ -135,11 +134,13 @@ or `@family`. Provide a getting-started vignette and a family-grouped
   attaches them. Depending on the meta-package instead ties the release to every
   package in that tree, which is both a reviewer's objection and a standing
   archival risk. Packages used only internally (`rlang`) stay in `Imports`.
-- **`\dontrun{}` needs a reason a reviewer would accept**, which in practice
-  means only a function that writes into the user's own config directory.
-  Anything gated on a `Suggests` package uses `@examplesIf`, anything slow uses
-  `\donttest`, and anything that writes uses `tempfile()`. `test-docs.R` holds
-  the allow-list, so adding one is a decision rather than an oversight.
+- **No `\dontrun{}`, and no example call left commented out.** Anything gated
+  on a `Suggests` package uses `@examplesIf`, anything slow uses `\donttest`,
+  and anything that writes uses `tempfile()`, including a function whose
+  default is the user's config directory: its example passes a temporary path.
+  `test-docs.R` fails on either.
+- **Every exported object has `\value`**, data objects such as palettes
+  included, not only functions.
 - **A cache under `tools::R_user_dir()` is actively managed**, which CRAN policy
   requires in as many words. A finished run deletes its own checkpoint, and the
   package exports a verb that empties the folder (`clear_checkpoints()`). A path
@@ -148,7 +149,8 @@ or `@family`. Provide a getting-started vignette and a family-grouped
   `skip_if_not_installed()` in tests, `@examplesIf` in examples) and the package
   works without them, failing gracefully with an install hint.
 - Never write outside `tempfile()`/`tempdir()` or `tools::R_user_dir()`; restore
-  global state (RNG seed, `options()`) that you change.
+  global state (`options()`) that you change. Never touch `.GlobalEnv`: a `seed`
+  argument uses `withr::local_seed()`.
 - Examples run in a few seconds each; wrap slow/IO/key-dependent ones in
   `\donttest` or `@examplesIf`.
 - **No inter-package dependencies** between `ezr*` packages; each is

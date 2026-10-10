@@ -24,9 +24,13 @@ file. Requires the suggested \code{yaml} package; without it, the function is a
 no-op.
 }
 \examples{
-\dontrun{
-load_ezrsurvey_profile("~/.ezrsurvey.yml", quiet = FALSE)
-}
+\dontshow{if (requireNamespace("yaml", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+tmp <- tempfile(fileext = ".yml")
+writeLines("pct_axis_max: 100", tmp)
+load_ezrsurvey_profile(tmp, quiet = FALSE)
+ezrsurvey_options()$pct_axis_max
+reset_ezrsurvey_options()
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=use_ezrsurvey_profile]{use_ezrsurvey_profile()}} to create a template.

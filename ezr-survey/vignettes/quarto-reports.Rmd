@@ -24,8 +24,7 @@ this quarter and a PDF the next, wants a document you can edit rather than a
 script that emits one. `scaffold_report()` writes that document: a Quarto file
 already wired to your data, with the analysis in it, ready to render.
 
-Everything below writes into a temporary folder. In your own work a bare file
-name lands in `ezrsurvey-outputs/`.
+Everything below writes into a temporary folder.
 
 ```{r}
 report_dir <- tempdir()
@@ -51,10 +50,10 @@ Four formats are supported, and the difference between them is the YAML header
 and the chunk settings, not the analysis:
 
 ```r
-scaffold_report("html")   # a web page
-scaffold_report("pdf")    # print
-scaffold_report("docx")   # a Word document to be edited further
-scaffold_report("pptx")   # slides
+scaffold_report("html", path = "report.qmd")   # a web page
+scaffold_report("pdf", path = "report.qmd")    # print
+scaffold_report("docx", path = "report.qmd")   # a Word document to be edited further
+scaffold_report("pptx", path = "report.qmd")   # slides
 ```
 
 What the file contains is a working report rather than an empty skeleton:
@@ -71,7 +70,7 @@ writeLines(head(readLines(path), 25))
 Rendering needs Quarto itself, which is not an R package:
 
 ```r
-quarto::quarto_render("ezrsurvey-outputs/survey-report.qmd")
+quarto::quarto_render("survey-report.qmd")
 ```
 
 The scaffold takes the data file as a parameter, so the same report runs
@@ -89,7 +88,7 @@ The pptx and docx scaffolds accept a reference document, which is how the
 report inherits your organisation's look:
 
 ```r
-scaffold_report("pptx", title = "Q2 Customer Survey",
+scaffold_report("pptx", path = "report.qmd", title = "Q2 Customer Survey",
                 reference_doc = "brand/org-template.pptx")
 ```
 

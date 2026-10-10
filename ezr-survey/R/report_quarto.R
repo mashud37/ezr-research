@@ -25,12 +25,8 @@ list_report_templates <- function() {
 #'
 #' @param format Output format: one of [list_report_templates()] (`"pptx"`,
 #'   `"html"`, `"pdf"`, `"docx"`). Defaults to `"pptx"`.
-#' @param path Destination `.qmd` path. `NULL` (default) writes
-#'   `survey-report-<format>.qmd`. A bare file name lands in
-#'   `ezrsurvey-outputs/` (created on demand), so the scaffold sits where its
-#'   rendered output will; a path naming a directory (`"./x.qmd"`,
-#'   `"reports/x.qmd"`, anything absolute) is used exactly as given. See the
-#'   `output_dir` option.
+#' @param path Destination `.qmd` path. A bare file name is written to the
+#'   working directory, or into the folder set by the `output_dir` option.
 #' @param title Title inserted into the template's YAML header.
 #' @param author Author name for the YAML header. `NULL` leaves a placeholder.
 #' @param reference_doc Path to a PowerPoint / Word template used as the
@@ -60,13 +56,9 @@ list_report_templates <- function() {
 #' tmp <- tempfile(fileext = ".qmd")
 #' scaffold_report("html", path = tmp, title = "Q2 Customer Survey")
 #' file.exists(tmp)
-#'
-#' # a bare name instead lands in ezrsurvey-outputs/, beside its render:
-#' # scaffold_report("html", title = "Q2 Customer Survey")
-#' # quarto::quarto_render("ezrsurvey-outputs/survey-report-html.qmd")
 #' @export
 scaffold_report <- function(format = c("pptx", "html", "pdf", "docx"),
-                            path = NULL, title = "Survey Report",
+                            path, title = "Survey Report",
                             author = NULL, reference_doc = NULL,
                             overwrite = FALSE) {
   format <- match.arg(format)
@@ -75,8 +67,7 @@ scaffold_report <- function(format = c("pptx", "html", "pdf", "docx"),
   if (!nzchar(src)) {
     stop("No bundled template for format '", format, "'.", call. = FALSE)
   }
-  path <- resolve_output_path(path %||% paste0("survey-report-", format,
-                                               ".qmd"))
+  path <- resolve_output_path(path)
   if (file.exists(path) && !overwrite) {
     stop("'", path, "' already exists. Use overwrite = TRUE to replace it.",
          call. = FALSE)
@@ -117,8 +108,7 @@ scaffold_report <- function(format = c("pptx", "html", "pdf", "docx"),
 #' narrative) plus the matching slide-deck script on the officer path. Render
 #' / run them as they are, then swap in your own data.
 #'
-#' @param dir Destination folder. Defaults to `"ezrsurvey-example"` in the
-#'   working directory; created if missing.
+#' @param dir Destination folder, created if missing.
 #' @param overwrite Overwrite existing files of the same names. Defaults to
 #'   `FALSE`.
 #'
@@ -140,11 +130,8 @@ scaffold_report <- function(format = c("pptx", "html", "pdf", "docx"),
 #' dir <- file.path(tempdir(), "ezrsurvey-example")
 #' example_report(dir)
 #' list.files(dir)
-#'
-#' # then render it:
-#' # quarto::quarto_render("ezrsurvey-example/podracing-report.qmd")
 #' @export
-example_report <- function(dir = "ezrsurvey-example", overwrite = FALSE) {
+example_report <- function(dir, overwrite = FALSE) {
   src <- system.file("examples", package = "ezrsurvey")
   files <- list.files(src, full.names = TRUE)
   if (!length(files)) {

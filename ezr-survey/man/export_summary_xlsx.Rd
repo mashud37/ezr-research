@@ -7,7 +7,7 @@
 export_summary_xlsx(
   data = NULL,
   ...,
-  path = NULL,
+  path,
   by = NULL,
   chart = TRUE,
   sort = c("none", "desc", "asc"),
@@ -27,10 +27,8 @@ used.}
 question. If omitted, every question is written: each eligible column plus
 any multi-select block, skipping identifier and free-text columns.}
 
-\item{path}{Output \code{.xlsx} path. \code{NULL} (default) writes \code{summary.xlsx}.
-A bare file name lands in \verb{ezrsurvey-outputs/} (created on demand); a path
-naming a directory (\code{"./x.xlsx"}, \code{"charts/x.xlsx"}, anything absolute) is used
-exactly as given. See the \code{output_dir} option.}
+\item{path}{Output \code{.xlsx} path. A bare file name is written to the working
+directory, or into the folder set by the \code{output_dir} option.}
 
 \item{by}{Optional grouping column(s) for the tables (passed to
 \code{\link[=calc_percentage]{calc_percentage()}} / \code{\link[=calc_summary]{calc_summary()}} / \code{\link[=calc_percentage_multi]{calc_percentage_multi()}}). The

@@ -21,9 +21,8 @@ first if it does not exist. After saving, reload it with
 \code{\link[=load_ezrsurvey_profile]{load_ezrsurvey_profile()}} or by restarting the session.
 }
 \examples{
-\dontrun{
-edit_ezrsurvey_profile()
-}
+tmp <- tempfile(fileext = ".yml")
+edit_ezrsurvey_profile(tmp)
 }
 \seealso{
 \code{\link[=use_ezrsurvey_profile]{use_ezrsurvey_profile()}}, \code{\link[=save_ezrsurvey_profile]{save_ezrsurvey_profile()}},

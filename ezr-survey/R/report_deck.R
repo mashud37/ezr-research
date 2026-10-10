@@ -6,11 +6,8 @@
 #'
 #' @param items A named list; names become slide titles. Each element is either
 #'   a ggplot (added as a plot) or a data frame (added as a table).
-#' @param path Output file path. `NULL` (default) writes `report.pptx` /
-#'   `report.docx`.
-#'   A bare file name lands in `ezrsurvey-outputs/` (created on demand); a path
-#'   naming a directory (`"./x.pptx"`, `"charts/x.pptx"`, anything absolute) is used
-#'   exactly as given. See the `output_dir` option.
+#' @param path Output file path. A bare file name is written to the working
+#'   directory, or into the folder set by the `output_dir` option.
 #' @param format `"pptx"` (default) or `"docx"`.
 #' @param title Optional title-slide / document-title text.
 #' @param template Optional reference document; `NULL` (default) uses the brand
@@ -44,13 +41,13 @@
 #' )
 #' file.exists(tmp)
 #' }
-#'
-#' # a bare name instead lands in ezrsurvey-outputs/:
-#' # report_deck(items, path = "overview.pptx")
 #' @export
-report_deck <- function(items, path = NULL, format = c("pptx", "docx"),
+report_deck <- function(items, path, format = c("pptx", "docx"),
                         title = NULL, template = NULL,
                         style = c("elevated", "plain")) {
+  if (missing(path)) {
+    stop("Name the file to write, e.g. path = \"deck.pptx\".", call. = FALSE)
+  }
   format <- match.arg(format)
   style <- match.arg(style)
   doc <- report_new(format, template = template, style = style)

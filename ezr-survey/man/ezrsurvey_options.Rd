@@ -74,13 +74,13 @@ way. See \code{\link[=crosstab_banner]{crosstab_banner()}}.}
 selection and waits for a yes before a long run. \code{"auto"} (default) asks
 in an interactive session and never asks in a script; \code{TRUE} or \code{FALSE}
 force it either way. See \code{\link[=crosstab_banner]{crosstab_banner()}}.}
-\item{\code{output_dir}}{Folder that a bare output file name lands in, created
-on demand (default \code{"ezrsurvey-outputs"}, relative to the working
-directory). \code{save_plot("chart.png")} writes
-\code{ezrsurvey-outputs/chart.png}, so a script's results collect in one place.
-A path that names a directory (\code{"./chart.png"}, \code{"charts/chart.png"},
-anything absolute) is written exactly where it says. Set to \code{"."} to put
-bare names back in the working directory.}
+\item{\code{output_dir}}{Folder that a bare output file name is written into,
+created on demand. The default \code{"."} writes it where it is named: in the
+working directory. Set a folder, say \code{"outputs"}, and
+\code{save_plot(p, "chart.png")} writes \code{outputs/chart.png}, so a script's
+results collect in one place. A path that names a directory
+(\code{"./chart.png"}, \code{"charts/chart.png"}, anything absolute) is always
+written exactly where it says.}
 }
 
 Options are ordinary R options under the \code{ezrsurvey.} prefix, so anything you

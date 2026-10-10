@@ -1,4 +1,29 @@
-# ezrsurvey (development version)
+# ezrsurvey 0.7.1
+
+## Binary columns across the top of a banner
+
+* **`crosstab_banner()`** no longer stops with "Element ... doesn't exist" when
+  the same binary-encoded columns (an option label or blank) are named in both
+  `rows` and `cols`. The multi-select block reshaped its own member column away
+  before grouping by it. Each block is now tabulated from its own columns, which
+  also keeps an unrelated column that happens to share the prefix out of it.
+* **Binary-encoded columns become banner groups** when `crosstab_banner()`
+  chooses its own variables, whatever `max_levels` is. Each gives one column of
+  the respondents who ticked it, and the columns of a multi-select block share
+  one spanner named after the block. A lone binary column is used across the
+  top only; as a stub every cell would read 100.
+
+## Files are written where you name them
+
+* **Every function that writes now needs a path**: `save_plot()`,
+  `save_data()`, `save_output()`, `export_xlsx()`, `export_summary_xlsx()`,
+  `report_save()`, `report_deck()`, `scaffold_report()`, and `dir` in
+  `example_report()`.
+* **The `output_dir` option defaults to `"."`**, so a bare file name is written
+  in the working directory as named. Set it to a folder, in a session or in
+  your profile, to collect bare names there as before.
+* `sample_comments()` and `sample_comments_diverse()` set their `seed` through
+  withr, which is now imported, and no longer touch the global environment.
 
 ## Answer order that survives into the table
 
