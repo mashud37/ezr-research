@@ -8,8 +8,6 @@
 ^report template viewer\.qmd$
 ^country_region\.csv$
 ^\.git$
-^PHASE-3-PLAN\.md$
 ^_pkgdown\.yml$
 ^docs$
-^cran-comments\.md$
 ^pkgdown$

@@ -42,3 +42,6 @@ Thumbs.db
 *~
 .vscode/
 Rplots.pdf
+
+# Process documents live in the workspace TODO.md, never in this repo
+cran-comments.md
