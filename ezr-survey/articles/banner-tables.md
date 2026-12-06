@@ -1,4 +1,16 @@
-# Crosstabs and banner tables in R
+# How to make a crosstab or banner table from survey data in R
+
+A banner table is a crosstab of many questions at once. It has every
+question down the side, every way of splitting the sample across the
+top, and one column for the sample as a whole.
+[`crosstab_banner()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab_banner.md)
+from the ezrsurvey package writes it in one call. We name the questions
+as `rows` and the splits as `cols`.
+
+``` r
+
+install.packages("ezrsurvey")
+```
 
 ``` r
 
@@ -20,26 +32,11 @@ library(ezrsurvey)
 #> Loading required package: purrr
 ```
 
-The banner is the table a client actually works from: every question
-down the side, every way of splitting the sample across the top, and one
-column for the sample as a whole. It is the first deliverable of most
-projects and the one that takes longest to build by hand, because it is
-the same cross-tab written out dozens of times.
-
-[`crosstab_banner()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab_banner.md)
-writes it in one call.
-
-## The shape of it
-
-Name the questions as `rows` and the splits as `cols`.
-
 ``` r
 
-crosstab_banner(
-  podracing_survey,
-  rows = c(satis_return, demo_edu),
-  cols = c(demo_gender, region)
-)
+crosstab_banner(podracing_survey,
+                rows = c(satis_return, demo_edu),
+                cols = c(demo_gender, region))
 #> # A tibble: 12 × 11
 #>    variable item  Overall Female  Male `Non-binary`  Asia Europe `Latin America`
 #>    <chr>    <chr>   <dbl>  <dbl> <dbl>        <dbl> <dbl>  <dbl>           <dbl>
@@ -58,23 +55,33 @@ crosstab_banner(
 #> # ℹ 2 more variables: `North America` <dbl>, Oceania <dbl>
 ```
 
+`podracing_survey` is a practice dataset that comes with the package. It
+holds the answers of 1,000 simulated fans of a racing series, with one
+row for each respondent.
+
+The banner is the table that a client actually works from. It is the
+first deliverable of most projects. It is also the one that takes
+longest to build by hand, because it is the same cross-tab written out
+dozens of times.
+
+## The shape of it
+
 Three things are worth noticing in that output. Every question keeps its
 own answers as rows, so questions with different scales stack in one
-table. The `Overall` column is the whole sample, which is what a reader
-compares each group against. And the percentages are column percentages:
-they run down each group, so they answer “what does this group look
-like”, not “where do this answer’s respondents come from”.
+table. The `Overall` column is the whole sample, and a reader compares
+each group against it. And the percentages are column percentages. They
+run down each group, so they answer the question “what does this group
+look like”. They do not answer the question “where do the respondents
+who gave this answer come from”.
 
-`tidyselect` helpers work, which is how a block of rating questions goes
-in:
+`tidyselect` helpers work, and that is how a block of rating questions
+goes in.
 
 ``` r
 
-crosstab_banner(
-  podracing_survey,
-  rows = dplyr::starts_with("ratings_"),
-  cols = demo_gender
-)
+crosstab_banner(podracing_survey,
+                rows = starts_with("ratings_"),
+                cols = demo_gender)
 #> # A tibble: 30 × 6
 #>    variable           item      Overall Female  Male `Non-binary`
 #>    <chr>              <chr>       <dbl>  <dbl> <dbl>        <dbl>
@@ -93,17 +100,16 @@ crosstab_banner(
 
 ## Numbers and categories in one table
 
-A numeric question has no answers to count, so counting it would produce
-a row per distinct value. Handed one, the banner switches to a
-statistics block instead, and says so by labelling the rows:
+A numeric question has no answers to count. Counting it would produce
+one row for each distinct value. When the banner is handed a numeric
+question, it switches to a block of statistics instead, and it says so
+in the labels of the rows.
 
 ``` r
 
-crosstab_banner(
-  podracing_survey,
-  rows = c(nps_value, demo_age),
-  cols = demo_gender
-)
+crosstab_banner(podracing_survey,
+                rows = c(nps_value, demo_age),
+                cols = demo_gender)
 #> # A tibble: 10 × 6
 #>    variable  item   Overall Female  Male `Non-binary`
 #>    <chr>     <chr>    <dbl>  <dbl> <dbl>        <dbl>
@@ -119,19 +125,17 @@ crosstab_banner(
 #> 10 nps_value p75       9      9     9            8
 ```
 
-`cell` overrides the choice when you want something specific: `"pct"`,
-`"count"`, `"mean"`, or `"diff"` for each group’s distance from
-`Overall`, which is the version to read when you are hunting for what
-makes a group different.
+`cell` overrides that choice when we want something specific. It takes
+`"pct"`, `"count"`, `"mean"` or `"diff"`. `"diff"` gives the distance of
+each group from `Overall`. It is the version to read when we are looking
+for what makes a group different from the others.
 
 ``` r
 
-crosstab_banner(
-  podracing_survey,
-  rows = satis_return,
-  cols = demo_gender,
-  cell = "diff"
-)
+crosstab_banner(podracing_survey,
+                rows = satis_return,
+                cols = demo_gender,
+                cell = "diff")
 #> # A tibble: 5 × 6
 #>   variable     item          Overall Female  Male `Non-binary`
 #>   <chr>        <chr>           <dbl>  <dbl> <dbl>        <dbl>
@@ -144,20 +148,21 @@ crosstab_banner(
 
 ## Weighting
 
-A banner built on a weighted sample has to be weighted in every cell,
-not corrected afterwards. Set the scheme once and it applies throughout:
+A banner that is built on a weighted sample has to be weighted in every
+cell, and it cannot be corrected afterwards. We set the weights once,
+and they apply throughout.
 
 ``` r
 
 set_weights(c(variable = "demo_gender",
-              "Male" = 0.49, "Female" = 0.50, "Non-binary" = 0.01))
+                         "Male" = 0.49,
+                         "Female" = 0.50,
+                         "Non-binary" = 0.01))
 #> Weighting scheme stored for: demo_gender. It applies once a dataset is in play.
 
-crosstab_banner(
-  podracing_survey,
-  rows = satis_return,
-  cols = region
-)
+crosstab_banner(podracing_survey,
+                rows = satis_return,
+                cols = region)
 #> # A tibble: 5 × 8
 #>   variable    item  Overall  Asia Europe `Latin America` `North America` Oceania
 #>   <chr>       <chr>   <dbl> <dbl>  <dbl>           <dbl>           <dbl>   <dbl>
@@ -170,17 +175,19 @@ crosstab_banner(
 clear_weights()
 ```
 
-Weights are computed once per dataset and scheme and then reused, rather
-than re-running the raking loop for every cell.
+The weights are worked out once for each dataset and each set of
+targets, and they are then reused. The raking therefore does not run
+again for every cell.
 [`clear_weights_cache()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/clear_weights_cache.md)
-empties that store if you need to force a recalculation.
+empties that store if we need to force a recalculation.
 
 ## Letting it choose the variables
 
-Called with no `rows` or `cols`, the banner picks them itself: every
-question that looks like a question, crossed by every variable that
-looks like a split. That choice decides the entire table, so in an
-interactive session it shows the choice and waits:
+When we call the banner with no `rows` or `cols`, it picks them itself.
+It takes every column that looks like a question and crosses it with
+every variable that looks like a split. That choice decides the entire
+table, so in an interactive session the banner shows the choice and
+waits for our answer.
 
     Banner variables chosen automatically: 34 question(s) across 12 grouping variable(s).
       Questions (34): satis_return, demo_gender, ...
@@ -189,58 +196,61 @@ interactive session it shows the choice and waits:
       Name `rows` / `cols` yourself, or raise `max_levels` (now 20), to change this.
     Continue? [Y/n]
 
-Identifier columns, free text and anything with more distinct answers
-than `max_levels` are left out. Naming the variables yourself is your
-own decision and is never questioned. The prompt only appears when
-someone is there to answer it, so an unattended script cannot stall on
-it; `ezrsurvey_options(confirm = FALSE)` removes it and `TRUE` forces
-it.
+Identifier columns, free text and any column with more distinct answers
+than `max_levels` are left out. When we name the variables ourselves,
+that is our own decision, and it is never questioned. The prompt only
+appears when someone is there to answer it, so an unattended script
+cannot stall on it. `ezrsurvey_options(confirm = FALSE)` removes the
+prompt, and `TRUE` forces it.
 
 ## Runs long enough to worry about
 
-A full every-variable banner on a wide survey is minutes of work. While
-it runs it says where it is, with an estimate built from the throughput
-measured so far rather than a guess:
+A full banner of every variable on a wide survey takes minutes. While it
+runs, it says where it is. Its estimate of the time that is left is
+built from the speed that was measured so far, and it is not a guess.
 
     Banner table: 34 question(s) across 12 grouping variable(s)
     [7/34] satis_return  (about 2m left)
 
-Progress reporting is on in an interactive session and silent in
+Progress is reported in an interactive session, and it stays silent in
 scripts, vignettes and `R CMD check`.
 `ezrsurvey_options(progress = FALSE)` turns it off everywhere.
 
-For a table long enough that losing it would hurt, ask for a checkpoint:
+For a table that is long enough that losing it would hurt, we ask for a
+checkpoint. `checkpoint = TRUE` lets the package manage the file. A path
+chooses the location of the file ourselves.
 
 ``` r
 
-crosstab_banner(survey, checkpoint = TRUE)           # managed for you
-crosstab_banner(survey, checkpoint = "banner.rds")   # or choose the location
+crosstab_banner(survey, checkpoint = TRUE)
+crosstab_banner(survey, checkpoint = "banner.rds")
 ```
 
-Each question is saved as it finishes, so re-running the identical call
-after a crash carries on from where it stopped. The managed file is
-named after the run’s own fingerprint, so a call finds its own
-interrupted run and never sees one belonging to different data or
-different arguments: a stale file cannot quietly corrupt a table. A
-finished run deletes the file `checkpoint = TRUE` made for it, and
+Each question is saved as it finishes. When we run the identical call
+again after a crash, it carries on from where it stopped. The managed
+file is named after a fingerprint of the run. A call therefore finds its
+own interrupted run, and it never sees a run that belongs to different
+data or different arguments. A stale file cannot quietly corrupt a
+table. A finished run deletes the file that `checkpoint = TRUE` made for
+it, and
 [`clear_checkpoints()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/clear_checkpoints.md)
-clears anything left behind by a run that was never repeated. A path you
-chose yourself is your file: the package leaves it in place when the run
-finishes, so delete it when you no longer need it.
+clears anything that was left behind by a run that was never repeated. A
+path that we chose ourselves is our file. The package leaves it in place
+when the run finishes, so we delete it when we no longer need it.
 
 ## Getting it out
 
-A banner is usually delivered as a spreadsheet, and `long = TRUE` gives
-the tidy form to pivot or join instead of the printed one.
+A banner is usually delivered as a spreadsheet. `long = TRUE` gives the
+tidy form, which we can pivot or join, in place of the printed form.
 
 ``` r
 
-banner <- crosstab_banner(survey, rows = ..., cols = ...)
+banner = crosstab_banner(survey, rows = ..., cols = ...)
 
 export_xlsx("Banner" = banner, path = "banner.xlsx")
 save_data(banner, "banner.csv")
 ```
 
-`flextable = TRUE` returns a formatted table ready to drop on a slide or
-into a Word document through
+`flextable = TRUE` returns a formatted table that is ready to go on a
+slide or into a Word document through
 [`report_add_table()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_table.md).

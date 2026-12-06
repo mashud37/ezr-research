@@ -48,10 +48,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -84,10 +84,11 @@
 
     
     
-<p>A Likert scale question asks for a rating on an ordered scale of
-words, such as “Very bad” to “Very good”. Surveys usually ask a whole
-block of them, one per feature. <code><a href="../reference/plot_rating_grid.html">plot_rating_grid()</a></code> from the
-ezrsurvey package draws such a block as stacked bars in one line.</p>
+<p>A Likert scale question asks people for a rating on an ordered scale
+of words, such as “Very bad” to “Very good”. Surveys usually ask a whole
+block of these questions, with one question for each feature.
+<code><a href="../reference/plot_rating_grid.html">plot_rating_grid()</a></code> from the ezrsurvey package draws such a
+block as stacked bars in one line.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -96,17 +97,18 @@ ezrsurvey package draws such a block as stacked bars in one line.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_rating_grid.html">plot_rating_grid</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="st">"ratings_"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="survey-likert-scales_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="Stacked bar chart of six rated features in the practice survey, best first: atmosphere 3.57, speed 3.48, venue 3.08, safety 2.88, value 2.86, commentary 2.58. Each bar is split into the shares answering very good, good, ok, bad and very bad." width="672"></p>
 <p><code>podracing_survey</code> is a practice dataset that comes with
-the package: 1,000 simulated fans of a racing series, one row per
-respondent. They rated six features of the races from “Very bad” to
-“Very good”. Each bar is one feature, and each segment is the share of
-respondents who gave that answer. The number after the name is the mean
-rating on a scale from 1 to 5, and the feature with the highest mean is
-at the top.</p>
+the package. It holds the answers of 1,000 simulated fans of a racing
+series, with one row for each respondent. The fans rated six features of
+the races from “Very bad” to “Very good”. Each bar is one feature, and
+each segment is the share of respondents who gave that answer. The
+number after the name is the mean rating on a scale from 1 to 5, and the
+feature with the highest mean is at the top.</p>
 <div class="section level2">
 <h2 id="how-the-data-has-to-look">How the data has to look<a class="anchor" aria-label="anchor" href="#how-the-data-has-to-look"></a>
 </h2>
-<p>The block is a set of columns, one per feature, whose names start the
-same way. Each cell holds the answer in words.</p>
+<p>The block is a set of columns, with one column for each feature, and
+the names of these columns start in the same way. Each cell holds the
+answer in words.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">podracing_survey</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">starts_with</a></span><span class="op">(</span><span class="st">"ratings_"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -124,18 +126,19 @@ the names. The rest of each name becomes the label on the chart.</p>
 <div class="section level2">
 <h2 id="a-different-scale">A different scale<a class="anchor" aria-label="anchor" href="#a-different-scale"></a>
 </h2>
-<p>Without further word the scale is “Very bad”, “Bad”, “Ok”, “Good”,
-“Very good”. For any other wording, <code>levels</code> lists the
-answers from worst to best.</p>
+<p>Unless we say otherwise, the scale is “Very bad”, “Bad”, “Ok”,
+“Good”, “Very good”. For any other wording, <code>levels</code> lists
+the answers from worst to best.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_rating_grid.html">plot_rating_grid</a></span><span class="op">(</span></span>
-<span>  <span class="va">podracing_survey</span>, <span class="st">"partner_likeability_"</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikeable"</span>, <span class="st">"Unlikeable"</span>, <span class="st">"Likeable"</span>, <span class="st">"Very likeable"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_rating_grid.html">plot_rating_grid</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="st">"partner_likeability_"</span>,</span>
+<span>                 levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikeable"</span>,</span>
+<span>                            <span class="st">"Unlikeable"</span>,</span>
+<span>                            <span class="st">"Likeable"</span>,</span>
+<span>                            <span class="st">"Very likeable"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="survey-likert-scales_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="Stacked bar chart of how likeable three partner brands are on a four-point scale: JawaJuice 2.84, BanthaBrew 2.82, PodTech 2.76." width="672"></p>
-<p>An answer that is not on the scale is reported, not dropped without
-notice. To set a scale once and have every later chart and table use it,
-see <code><a href="../reference/register_order.html">register_order()</a></code>.</p>
+<p>An answer that is not on the scale is reported to us, and it is not
+dropped without notice. To set a scale once and have every later chart
+and table use it, see <code><a href="../reference/register_order.html">register_order()</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="the-percentages-behind-one-bar">The percentages behind one bar<a class="anchor" aria-label="anchor" href="#the-percentages-behind-one-bar"></a>
@@ -143,7 +146,11 @@ see <code><a href="../reference/register_order.html">register_order()</a></code>
 <p><code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> gives the numbers for one question.
 <code>levels</code> puts the answers in the order of the scale.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">scale</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very bad"</span>, <span class="st">"Bad"</span>, <span class="st">"Ok"</span>, <span class="st">"Good"</span>, <span class="st">"Very good"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">scale</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very bad"</span>,</span>
+<span>          <span class="st">"Bad"</span>,</span>
+<span>          <span class="st">"Ok"</span>,</span>
+<span>          <span class="st">"Good"</span>,</span>
+<span>          <span class="st">"Very good"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">ratings_venue</span>, levels <span class="op">=</span> <span class="va">scale</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
@@ -159,7 +166,7 @@ see <code><a href="../reference/register_order.html">register_order()</a></code>
 <h2 id="top-2-box">Top 2 box<a class="anchor" aria-label="anchor" href="#top-2-box"></a>
 </h2>
 <p>The top 2 box score is the share of respondents who gave one of the
-two best answers, here “Good” or “Very good”.
+two best answers, which are “Good” and “Very good” here.
 <code><a href="../reference/recode_likert.html">recode_likert()</a></code> turns the words into the numbers 1 to 5, so
 the two best answers are the scores of 4 and above.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -168,20 +175,21 @@ the two best answers are the scores of 4 and above.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">scored</span><span class="op">$</span><span class="va">venue_score</span> <span class="op">&gt;=</span> <span class="fl">4</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 38</span></span></code></pre></div>
-<p>38% rated the venue good or very good, which is the 27% and the 11%
-of the table above.</p>
+<p>38% of the respondents rated the venue good or very good. That is the
+sum of the 27% and the 11% in the table above.</p>
 <p>For the whole block, the same two steps run across every column that
 starts with <code>ratings_</code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">podracing_survey</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">starts_with</a></span><span class="op">(</span><span class="st">"ratings_"</span><span class="op">)</span>, <span class="va">recode_likert</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">starts_with</a></span><span class="op">(</span><span class="st">"ratings_"</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">.x</span> <span class="op">&gt;=</span> <span class="fl">4</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">starts_with</a></span><span class="op">(</span><span class="st">"ratings_"</span><span class="op">)</span>,</span>
+<span>                   <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">.x</span> <span class="op">&gt;=</span> <span class="fl">4</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">#&gt;   ratings_atmosphere ratings_commentary ratings_safety ratings_speed</span></span>
 <span><span class="co">#&gt;                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>                 56                 19             29            52</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 more variables: ratings_value &lt;dbl&gt;, ratings_venue &lt;dbl&gt;</span></span></span></code></pre></div>
-<p>For a bottom 2 box score, replace <code>&gt;= 4</code> with
+<p>For a bottom 2 box score, we replace <code>&gt;= 4</code> with
 <code>&lt;= 2</code>.</p>
 </div>
 <div class="section level2">
@@ -200,26 +208,25 @@ standard deviation of the scores.</p>
 <div class="section level2">
 <h2 id="answers-worded-differently">Answers worded differently<a class="anchor" aria-label="anchor" href="#answers-worded-differently"></a>
 </h2>
-<p>Exports from different survey tools rarely word a scale the same way.
-<code><a href="../reference/recode_likert.html">recode_likert()</a></code> ignores capital letters and reads numbered
-answers such as “4 - Good”. An answer it cannot place becomes
-<code>NA</code>.</p>
+<p>Different survey tools do not very often word a scale in the same way
+in their exports. <code><a href="../reference/recode_likert.html">recode_likert()</a></code> ignores capital letters
+and reads numbered answers such as “4 - Good”. An answer that it cannot
+place becomes <code>NA</code>.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_likert.html">recode_likert</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"4 - Good"</span>, <span class="st">"very good"</span>, <span class="st">"Excellent"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  4  5 NA</span></span></code></pre></div>
 <p><code>synonyms</code> maps other wordings onto the scale.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_likert.html">recode_likert</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Dissatisfied"</span>, <span class="st">"Satisfied"</span><span class="op">)</span>,</span>
-<span>  synonyms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Bad <span class="op">=</span> <span class="st">"Dissatisfied"</span>, Good <span class="op">=</span> <span class="st">"Satisfied"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_likert.html">recode_likert</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Dissatisfied"</span>, <span class="st">"Satisfied"</span><span class="op">)</span>,</span>
+<span>              synonyms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Bad <span class="op">=</span> <span class="st">"Dissatisfied"</span>,</span>
+<span>                              Good <span class="op">=</span> <span class="st">"Satisfied"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2 4</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="the-same-table-by-hand">The same table by hand<a class="anchor" aria-label="anchor" href="#the-same-table-by-hand"></a>
 </h2>
 <p>A hand-written <code><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code> gives
-the same percentages, with the answers in alphabetical order.</p>
+us the same percentages, with the answers in alphabetical order.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">podracing_survey</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">ratings_venue</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -236,10 +243,10 @@ the same percentages, with the answers in alphabetical order.</p>
 <div class="section level2">
 <h2 id="checking-the-result">Checking the result<a class="anchor" aria-label="anchor" href="#checking-the-result"></a>
 </h2>
-<p>Three things show whether the numbers can be trusted. The percentages
-of one question add up to 100 (99 or 101 can happen through rounding).
-The top 2 box score is the sum of the two best rows. And no answer was
-left without a score.</p>
+<p>Three things show us whether we can trust the numbers. The
+percentages of one question add up to 100 (99 or 101 can happen through
+rounding). The top 2 box score is the sum of the two best rows. And no
+answer was left without a score.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">=</span> <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">ratings_venue</span>, levels <span class="op">=</span> <span class="va">scale</span><span class="op">)</span></span>
 <span></span>

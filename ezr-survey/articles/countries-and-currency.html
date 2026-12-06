@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Countries, regions and currency in survey data • ezrsurvey</title>
+<title>How to clean country names and convert currencies in survey data in R • ezrsurvey</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Countries, regions and currency in survey data">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="How to clean country names and convert currencies in survey data in R">
 <meta name="description" content="Clean a typed country column, add regions and ISO codes, and convert amounts answered in different currencies, in R.
 ">
 <meta property="og:description" content="Clean a typed country column, add regions and ISO codes, and convert amounts answered in different currencies, in R.
@@ -50,10 +50,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -77,7 +77,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Countries, regions and currency in survey data</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>How to clean country names and convert currencies in survey data in R</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/mashud37/ezr-research/blob/HEAD/ezr-survey/vignettes/countries-and-currency.Rmd" class="external-link"><code>vignettes/countries-and-currency.Rmd</code></a></small>
@@ -86,7 +86,17 @@
 
     
     
+<p>Two columns make a study in many countries harder than a study in a
+single market. The country question is usually free text, so it comes
+back holding every spelling that a person can produce. And if people
+answered a question about money in their own currency, we cannot average
+the column of amounts at all. <code><a href="../reference/recode_region.html">recode_region()</a></code> from the
+ezrsurvey package reads the country names as people typed them, and
+<code><a href="../reference/convert_currency.html">convert_currency()</a></code> brings the amounts into one
+currency.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mashud37.github.io/ezr-research/ezr-survey/">ezrsurvey</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; Loading required package: dplyr</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -103,55 +113,71 @@
 <span><span class="co">#&gt; Loading required package: readr</span></span>
 <span><span class="co">#&gt; Loading required package: stringr</span></span>
 <span><span class="co">#&gt; Loading required package: purrr</span></span></code></pre></div>
-<p>Two columns make a multi-country study harder than a single-market
-one. The country question is usually free text, so it comes back holding
-every spelling a person can produce. And if respondents answered about
-money in their own currency, the amounts column cannot be averaged at
-all.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"United States"</span>,</span>
+<span>                <span class="st">"USA"</span>,</span>
+<span>                <span class="st">"U.S."</span>,</span>
+<span>                <span class="st">"Estados Unidos"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "North America" "North America" "North America" "North America"</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/convert_currency.html">convert_currency</a></span><span class="op">(</span><span class="fl">50000</span>, from <span class="op">=</span> <span class="st">"GBP"</span>, to <span class="op">=</span> <span class="st">"USD"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 63291.14</span></span></code></pre></div>
+<p>All four spellings are read as the same country, and each one gives
+its region. The 50,000 pounds come back as an amount in dollars.</p>
 <div class="section level2">
 <h2 id="the-country-column-people-typed">The country column people typed<a class="anchor" aria-label="anchor" href="#the-country-column-people-typed"></a>
 </h2>
-<p>On one real open salary survey of 26,232 people, nine thousand wrote
-“United States”, eight thousand wrote “USA”, two and a half thousand
-wrote “US”, and several hundred more wrote “U.S.”, “Usa” or “usa”.
-Matching on the name as typed resolved about half the column.</p>
-<p><code><a href="../reference/recode_region.html">recode_region()</a></code> folds the answer down before looking it
-up. Case, punctuation, accents and a leading “the” all stop mattering,
-and then a table of the spellings people actually use is tried.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"United States"</span>, <span class="st">"USA"</span>, <span class="st">"U.S."</span>, <span class="st">"Estados Unidos"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "North America" "North America" "North America" "North America"</span></span></code></pre></div>
-<p>It carries the constituent countries of the United Kingdom, which a
-UK respondent is as likely to write as the country itself:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"England"</span>, <span class="st">"Scotland"</span>, <span class="st">"Wales"</span>, <span class="st">"Northern Ireland"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Europe" "Europe" "Europe" "Europe"</span></span></code></pre></div>
-<p>Endonyms, because a survey fielded in more than one language collects
-them:</p>
+<p>In one real open salary survey of 26,232 people, nine thousand people
+wrote “United States”, eight thousand wrote “USA”, two and a half
+thousand wrote “US”, and several hundred more wrote “U.S.”, “Usa” or
+“usa”. Matching on the name as it was typed resolved about half of the
+column.</p>
+<p><code><a href="../reference/recode_region.html">recode_region()</a></code> simplifies the answer before it looks it
+up. Capital letters, punctuation, accents and a leading “the” all stop
+mattering. Then a table of the spellings that people actually use is
+tried.</p>
+<p>The table carries the constituent countries of the United Kingdom. A
+respondent from the United Kingdom is as likely to write one of them as
+the country itself.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Deutschland"</span>, <span class="st">"Brasil"</span>, <span class="st">"Espana"</span>, <span class="st">"Osterreich"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Europe"        "South America" "Europe"        "Europe"</span></span></code></pre></div>
-<p>And the official ISO 3166-1 names, which is what a questionnaire
-built on the standard puts in front of a respondent, in either word
-order:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"England"</span>,</span>
+<span>                <span class="st">"Scotland"</span>,</span>
+<span>                <span class="st">"Wales"</span>,</span>
+<span>                <span class="st">"Northern Ireland"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Europe" "Europe" "Europe" "Europe"</span></span></code></pre></div>
+<p>It carries the names of countries in their own languages, because a
+survey that runs in more than one language collects them.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Viet Nam"</span>, <span class="st">"Syrian Arab Republic"</span>, <span class="st">"Republic of Moldova"</span>,</span>
-<span>                <span class="st">"Cabo Verde"</span>, <span class="st">"Eswatini"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Asia"        "Middle East" "Europe"      "Africa"      "Africa"</span></span></code></pre></div>
-<p>The fold is done letter by letter rather than left to the platform’s
-transliteration, so a name carrying an accent matches the same way on
-Windows, macOS and Linux:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Deutschland"</span>,</span>
+<span>                <span class="st">"Brasil"</span>,</span>
+<span>                <span class="st">"Espana"</span>,</span>
+<span>                <span class="st">"Osterreich"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Europe"        "South America" "Europe"        "Europe"</span></span></code></pre></div>
+<p>And it carries the official ISO 3166-1 names in either word order.
+These are the names that a questionnaire built on the standard puts in
+front of a respondent.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Viet Nam"</span>,</span>
+<span>                <span class="st">"Syrian Arab Republic"</span>,</span>
+<span>                <span class="st">"Republic of Moldova"</span>,</span>
+<span>                <span class="st">"Cabo Verde"</span>,</span>
+<span>                <span class="st">"Eswatini"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Asia"        "Middle East" "Europe"      "Africa"      "Africa"</span></span></code></pre></div>
+<p>Accents are removed letter by letter by the package itself, and this
+is not left to the operating system. A name with an accent therefore
+matches in the same way on Windows, macOS and Linux.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Côte d'Ivoire"</span>, <span class="st">"Réunion"</span>, <span class="st">"Türkiye"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Africa" "Africa" "Europe"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="adding-the-column">Adding the column<a class="anchor" aria-label="anchor" href="#adding-the-column"></a>
 </h2>
-<p><code><a href="../reference/add_region.html">add_region()</a></code> does the same thing to a data frame, and
-<code>subregion = TRUE</code> adds the finer grouping alongside:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">survey</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/add_region.html">add_region</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_country</span>, subregion <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<p><code><a href="../reference/add_region.html">add_region()</a></code> does the same thing to a data frame.
+<code>subregion = TRUE</code> adds the finer grouping beside the
+region.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">survey</span> <span class="op">=</span> <span class="fu"><a href="../reference/add_region.html">add_region</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_country</span>, subregion <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">survey</span>, <span class="va">region</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
@@ -162,7 +188,7 @@ Windows, macOS and Linux:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> South America    82     8</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Asia             59     6</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Oceania          42     4</span></span></code></pre></div>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">survey</span>, <span class="va">subregion</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 3</span></span></span>
 <span><span class="co">#&gt;   subregion                 n   pct</span></span>
@@ -173,31 +199,37 @@ Windows, macOS and Linux:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> East Asia                59     6</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Australia New Zealand    42     4</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Northern Europe          28     3</span></span></code></pre></div>
-<p>Anything that did not match comes back <code>NA</code> with a warning
-naming the values, because at that point what is left is genuine typos
-worth seeing rather than spellings worth supporting.</p>
+<p>Anything that did not match comes back as <code>NA</code>, with a
+warning that names the values. What is left at that point are genuine
+typing mistakes, and we want to see those.</p>
 </div>
 <div class="section level2">
 <h2 id="reporting-against-the-standard">Reporting against the standard<a class="anchor" aria-label="anchor" href="#reporting-against-the-standard"></a>
 </h2>
-<p>A client who consolidates research across agencies wants countries
-coded to ISO 3166-1, not to whatever names this analyst happened to
-pick. A column already coded that way needs no preparation:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"US"</span>, <span class="st">"GBR"</span>, <span class="st">"DE"</span>, <span class="st">"JPN"</span>, <span class="st">"AUS"</span><span class="op">)</span><span class="op">)</span></span>
+<p>A client who brings research from several agencies together wants
+countries coded to ISO 3166-1, and not to whatever names one analyst
+happened to pick. A column that is already coded in that way needs no
+preparation.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"US"</span>,</span>
+<span>                <span class="st">"GBR"</span>,</span>
+<span>                <span class="st">"DE"</span>,</span>
+<span>                <span class="st">"JPN"</span>,</span>
+<span>                <span class="st">"AUS"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "North America" "Europe"        "Europe"        "Asia"         </span></span>
 <span><span class="co">#&gt; [5] "Oceania"</span></span></code></pre></div>
-<p>A two-letter code that is also an ordinary English word is only read
-as a country when it was typed in capitals, so <code>"NO"</code> is
-Norway and <code>"no"</code> is somebody answering a different
-question:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<p>Some two-letter codes are also ordinary English words. Such a code is
+only read as a country when it was typed in capitals. <code>"NO"</code>
+is therefore Norway, and <code>"no"</code> is somebody who answered a
+different question.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/recode_region.html">recode_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NO"</span>, <span class="st">"no"</span><span class="op">)</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Europe" NA</span></span></code></pre></div>
-<p>The bundled table carries both codes, so a country name can be
-replaced by its code on the way out. That is the table to join to,
-because country names differ between sources and codes do not:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p>The table that comes with the package carries both kinds of code, so
+we can replace a country name by its code on the way out. This is the
+table to join to, because country names differ between sources and codes
+do not.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">country_region</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
 <span><span class="co">#&gt;   country      iso2  iso3  region subregion</span></span>
@@ -208,11 +240,13 @@ because country names differ between sources and codes do not:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Botswana     BW    BWA   Africa Africa   </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Burkina Faso BF    BFA   Africa Africa   </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Burundi      BI    BDI   Africa Africa</span></span></code></pre></div>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">survey</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">country_region</span>, <span class="va">country</span>, <span class="va">iso2</span>, <span class="va">iso3</span><span class="op">)</span>,</span>
-<span>                   by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"demo_country"</span> <span class="op">=</span> <span class="st">"country"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">region</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">codes</span> <span class="op">=</span> <span class="va">country_region</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">country</span>, <span class="va">iso2</span>, <span class="va">iso3</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">survey</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">codes</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"demo_country"</span> <span class="op">=</span> <span class="st">"country"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">iso3</span>, <span class="va">region</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 8 × 3</span></span></span>
 <span><span class="co">#&gt;   iso3  region            n</span></span>
@@ -226,36 +260,41 @@ because country names differ between sources and codes do not:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> CAN   North America    74</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> JPN   Asia             59</span></span></code></pre></div>
 <blockquote>
-<p>Namibia’s alpha-2 code is the two letters <code>NA</code>, not a
-missing value. It is worth knowing before filtering that column, and
-before reading a country file with anything other than
+<p>The two-letter code of Namibia is <code>NA</code>, and it is not a
+missing value. This is worth knowing before we filter that column, and
+before we read a country file with anything other than
 <code>na.strings = ""</code>.</p>
 </blockquote>
-<p>The regions themselves follow the UN M49 sub-regions with two
-deliberate departures, because they are how consumer research buys these
-markets: the Middle East is a region of its own rather than part of Asia
-and Africa, and the Americas are split north and south.</p>
+<p>The regions follow the UN M49 sub-regions with two deliberate
+departures, because consumer research buys these markets in this way.
+The Middle East is a region of its own and is not part of Asia and
+Africa. The Americas are split into north and south.</p>
 </div>
 <div class="section level2">
 <h2 id="money-in-eleven-currencies">Money in eleven currencies<a class="anchor" aria-label="anchor" href="#money-in-eleven-currencies"></a>
 </h2>
-<p>A single amount converts with <code><a href="../reference/convert_currency.html">convert_currency()</a></code>:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/convert_currency.html">convert_currency</a></span><span class="op">(</span><span class="fl">50000</span>, from <span class="op">=</span> <span class="st">"GBP"</span>, to <span class="op">=</span> <span class="st">"USD"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 63291.14</span></span>
-<span><span class="fu"><a href="../reference/convert_currency.html">convert_currency</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50000</span>, <span class="fl">60000</span><span class="op">)</span>, from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"EUR"</span>, <span class="st">"CAD"</span><span class="op">)</span>, to <span class="op">=</span> <span class="st">"USD"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 54347.83 44117.65</span></span></code></pre></div>
-<p>A whole column converts with <code><a href="../reference/add_currency.html">add_currency()</a></code>, which takes
-the currency from a second column, so each row is converted at its own
-rate:</p>
+<p><code><a href="../reference/convert_currency.html">convert_currency()</a></code> converts a single amount, as at the
+top of this page. It also converts several amounts, each from its own
+currency.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">pay</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  respondent <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,</span>
-<span>  salary <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">52000</span>, <span class="fl">61000</span>, <span class="fl">48000</span>, <span class="fl">75000</span>, <span class="fl">39000</span><span class="op">)</span>,</span>
-<span>  currency <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GBP"</span>, <span class="st">"EUR"</span>, <span class="st">"USD"</span>, <span class="st">"CAD"</span>, <span class="st">"AUD"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/convert_currency.html">convert_currency</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50000</span>, <span class="fl">60000</span><span class="op">)</span>, from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"EUR"</span>, <span class="st">"CAD"</span><span class="op">)</span>, to <span class="op">=</span> <span class="st">"USD"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 54347.83 44117.65</span></span></code></pre></div>
+<p><code><a href="../reference/add_currency.html">add_currency()</a></code> converts a whole column. It takes the
+currency from a second column, so each row is converted at its own
+rate.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pay</span> <span class="op">=</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>respondent <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,</span>
+<span>             salary <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">52000</span>, <span class="fl">61000</span>, <span class="fl">48000</span>, <span class="fl">75000</span>, <span class="fl">39000</span><span class="op">)</span>,</span>
+<span>             currency <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GBP"</span>,</span>
+<span>                          <span class="st">"EUR"</span>,</span>
+<span>                          <span class="st">"USD"</span>,</span>
+<span>                          <span class="st">"CAD"</span>,</span>
+<span>                          <span class="st">"AUD"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/add_currency.html">add_currency</a></span><span class="op">(</span><span class="va">pay</span>, <span class="va">salary</span>, from <span class="op">=</span> <span class="va">currency</span>, to <span class="op">=</span> <span class="st">"EUR"</span>, into <span class="op">=</span> <span class="st">"salary_eur"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/add_currency.html">add_currency</a></span><span class="op">(</span><span class="va">pay</span>, <span class="va">salary</span>,</span>
+<span>             from <span class="op">=</span> <span class="va">currency</span>,</span>
+<span>             to <span class="op">=</span> <span class="st">"EUR"</span>,</span>
+<span>             into <span class="op">=</span> <span class="st">"salary_eur"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 4</span></span></span>
 <span><span class="co">#&gt;   respondent salary currency salary_eur</span></span>
 <span><span class="co">#&gt;        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -264,21 +303,24 @@ rate:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>          3  <span style="text-decoration: underline;">48</span>000 USD          <span style="text-decoration: underline;">44</span>160 </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>          4  <span style="text-decoration: underline;">75</span>000 CAD          <span style="text-decoration: underline;">50</span>735.</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>          5  <span style="text-decoration: underline;">39</span>000 AUD          <span style="text-decoration: underline;">23</span>605.</span></span></code></pre></div>
-<p>The rates are bundled rather than fetched, so a figure computed today
-is the same figure next year. That is what a published number needs, and
-it is also why they are a dated snapshot rather than live rates.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<p>The rates come with the package and are not fetched from the
+internet, so a figure that we work out today is the same figure next
+year. A published number needs that. It is also why the rates are a
+dated snapshot and not live rates.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/list_currencies.html">list_currencies</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "USD" "EUR" "GBP" "JPY" "CNY" "CHF"</span></span></code></pre></div>
-<p>When accuracy matters more than reproducibility, pass your own:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">own_rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>USD <span class="op">=</span> <span class="fl">1</span>, GBP <span class="op">=</span> <span class="fl">0.79</span>, EUR <span class="op">=</span> <span class="fl">0.92</span><span class="op">)</span></span>
+<p>When accuracy matters more to us than getting the same figure again,
+we pass our own rates.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">own_rates</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>USD <span class="op">=</span> <span class="fl">1</span>, GBP <span class="op">=</span> <span class="fl">0.79</span>, EUR <span class="op">=</span> <span class="fl">0.92</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu"><a href="../reference/convert_currency.html">convert_currency</a></span><span class="op">(</span><span class="fl">50000</span>, from <span class="op">=</span> <span class="st">"GBP"</span>, to <span class="op">=</span> <span class="st">"EUR"</span>, rates <span class="op">=</span> <span class="va">own_rates</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 58227.85</span></span></code></pre></div>
-<p>A code the table does not hold is reported rather than guessed at.
-Real currency columns contain things like <code>"AUD/NZD"</code> and
-<code>"Other"</code>, and those rows come back <code>NA</code> with a
-warning naming the codes.</p>
+<p>A code that the table does not hold is reported and is not guessed
+at. Real currency columns contain entries like <code>"AUD/NZD"</code>
+and <code>"Other"</code>. Those rows come back as <code>NA</code>, with
+a warning that names the codes.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -48,10 +48,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -84,10 +84,10 @@
 
     
     
-<p>The Net Promoter Score (NPS) comes from one question: “How likely are
-you to recommend us?”, answered from 0 to 10. <code><a href="../reference/calc_nps.html">calc_nps()</a></code>
-from the ezrsurvey package works it out in one line, together with the
-three groups behind it.</p>
+<p>The Net Promoter Score (NPS) comes from a single question, “How
+likely are you to recommend us?”, which people answer on a scale from 0
+to 10. <code><a href="../reference/calc_nps.html">calc_nps()</a></code> from the ezrsurvey package works out the
+score in one line, together with the three groups behind it.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -99,37 +99,41 @@ three groups behind it.</p>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">1</span>000     7             25           43            32        252      426       322</span></span></code></pre></div>
 <p><code>podracing_survey</code> is a practice dataset that comes with
-the package: 1,000 simulated fans of a racing series, one row per
-respondent. <code>nps_value</code> holds their answers from 0 to 10.</p>
+the package. It holds the answers of 1,000 simulated fans of a racing
+series, with one row for each respondent. <code>nps_value</code> holds
+their answers from 0 to 10.</p>
 <div class="section level2">
 <h2 id="how-the-score-is-made">How the score is made<a class="anchor" aria-label="anchor" href="#how-the-score-is-made"></a>
 </h2>
-<p>Respondents who answer 9 or 10 are promoters, 7 or 8 passives, and 0
-to 6 detractors. The score is the percentage of promoters minus the
+<p>Respondents who answer 9 or 10 are called promoters. Those who answer
+7 or 8 are called passives, and those who answer 0 to 6 are called
+detractors. The score is the percentage of promoters minus the
 percentage of detractors, so it runs from -100 to 100. Here 32%
-promoters minus 25% detractors gives 7.</p>
+promoters minus 25% detractors gives a score of 7.</p>
 <p><code>n</code> is the number of valid answers. The three
-<code>pct_</code> columns are the shares of the groups, and the last
-three columns are the counts behind them. The shares are part of the
-result because one score can hide different pictures: 7 from 32% and 25%
-is not the same as 7 from 12% and 5%.</p>
+<code>pct_</code> columns are the shares of the three groups, and the
+last three columns are the counts behind them. The shares are part of
+the result because one score can hide different pictures. A score of 7
+that comes from 32% and 25% is not the same as a score of 7 that comes
+from 12% and 5%.</p>
 </div>
 <div class="section level2">
 <h2 id="with-your-own-data">With your own data<a class="anchor" aria-label="anchor" href="#with-your-own-data"></a>
 </h2>
-<p>Any table with one row per respondent works. Read the file, then name
-the table and the column that holds the 0 to 10 answers.</p>
+<p>Any table that has one row for each respondent works. We read the
+file first, and then we name the table and the column that holds the
+answers from 0 to 10.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">answers</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="st">"my-survey.csv"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/calc_nps.html">calc_nps</a></span><span class="op">(</span><span class="va">answers</span>, <span class="va">recommend</span><span class="op">)</span></span></code></pre></div>
-<p>Answers stored as text, such as “9 - very likely”, are read as their
-number. Blanks and values outside 0 to 10 are left out.</p>
+<p>Answers that are stored as text, such as “9 - very likely”, are read
+as their number. Blanks and values outside 0 to 10 are left out.</p>
 </div>
 <div class="section level2">
 <h2 id="score-by-group">Score by group<a class="anchor" aria-label="anchor" href="#score-by-group"></a>
 </h2>
-<p><code>by</code> gives one score per group.</p>
+<p><code>by</code> gives one score for each group.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_nps.html">calc_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span>, by <span class="op">=</span> <span class="va">region</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 9</span></span></span>
@@ -141,14 +145,15 @@ number. Blanks and values outside 0 to 10 are left out.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> North America   503     4             28           40            32        141      202       160</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Oceania          42    10             24           43            33         10       18        14</span></span></code></pre></div>
 <p>The <code>n</code> column shows how many respondents each score rests
-on. Asia’s 25 comes from 59 people, so it can move a long way with a few
-answers.</p>
+on. The score of 25 for Asia comes from 59 people, so a few answers can
+move it a long way.</p>
 </div>
 <div class="section level2">
 <h2 id="score-for-part-of-the-sample">Score for part of the sample<a class="anchor" aria-label="anchor" href="#score-for-part-of-the-sample"></a>
 </h2>
-<p>To look at some of the respondents only, <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code> them
-first and pass the result on with the pipe (<code>%&gt;%</code>).</p>
+<p>To look at only some of the respondents, we <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code>
+them first and pass the result on with the pipe
+(<code>%&gt;%</code>).</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">podracing_survey</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">region</span> <span class="op">==</span> <span class="st">"Europe"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -178,8 +183,9 @@ scale from -100 to 100.</p>
 <h2 id="which-group-a-respondent-is-in">Which group a respondent is in<a class="anchor" aria-label="anchor" href="#which-group-a-respondent-is-in"></a>
 </h2>
 <p><code><a href="../reference/nps_group.html">nps_group()</a></code> sorts single answers into the three groups.
-With <code>labels = TRUE</code> it returns the group names, which can be
-kept as a column of their own and counted like any other question.</p>
+With <code>labels = TRUE</code> it returns the names of the groups. We
+can keep these names as a column of their own and count them like any
+other question.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">podracing_survey</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu"><a href="../reference/nps_group.html">nps_group</a></span><span class="op">(</span><span class="va">nps_value</span>, labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -196,7 +202,7 @@ kept as a column of their own and counted like any other question.</p>
 </h2>
 <p>Without <code>labels</code>, <code><a href="../reference/nps_group.html">nps_group()</a></code> returns -1 for
 a detractor, 0 for a passive and 1 for a promoter. The mean of those
-numbers, times 100, is the score.</p>
+numbers, multiplied by 100, is the score.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/nps_group.html">nps_group</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">7</span>, <span class="fl">8</span>, <span class="fl">9</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -1 -1  0  0  1  1</span></span>
@@ -207,7 +213,7 @@ numbers, times 100, is the score.</p>
 <div class="section level2">
 <h2 id="checking-the-result">Checking the result<a class="anchor" aria-label="anchor" href="#checking-the-result"></a>
 </h2>
-<p>Three sums show whether the result can be trusted. The three shares
+<p>Three sums show us whether we can trust the result. The three shares
 add up to 100 (99 or 101 can happen through rounding). The three counts
 add up to <code>n</code>. And promoters minus detractors is the score,
 or one point away from it, because each number is rounded by itself.</p>

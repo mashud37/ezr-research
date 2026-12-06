@@ -1,4 +1,17 @@
-# PowerPoint decks from survey results in R
+# How to make a PowerPoint deck from survey results in R
+
+A survey project ends with the deck, and much of our time goes into
+building that deck again by hand for every wave.
+[`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
+from the ezrsurvey package writes a PowerPoint deck in one call. We give
+it a named list. The names become the titles of the slides, and each
+item becomes the content of its slide. Decks also need the officer and
+flextable packages.
+
+``` r
+
+install.packages(c("ezrsurvey", "officer", "flextable"))
+```
 
 ``` r
 
@@ -20,58 +33,54 @@ library(ezrsurvey)
 #> Loading required package: purrr
 ```
 
-The deck is where a survey project ends, and rebuilding it by hand every
-wave is where the time goes. Two routes are provided: one call for a
-deck with no particular shape, and a slide-at-a-time builder for a deck
-that has one. Both write a real `.pptx` through `officer`, so the result
-opens in PowerPoint, Keynote and Google Slides.
-
-Everything below writes into a temporary folder.
+Everything on this page writes into a temporary folder.
 
 ``` r
 
-deck_dir <- tempdir()
+deck_dir = tempdir()
 ```
+
+``` r
+
+gender_chart = calc_percentage(podracing_survey, demo_gender) %>%
+  plot_bars()
+nps_table = calc_nps(podracing_survey, nps_value)
+
+report_deck(list("Who follows pod racing?" = gender_chart,
+                 "How likely are they to recommend it?" = nps_table),
+            path = file.path(deck_dir, "overview.pptx"),
+            title = "Pod-Racing Fan Survey")
+```
+
+`podracing_survey` is a practice dataset that comes with the package. It
+holds the answers of 1,000 simulated fans of a racing series, with one
+row for each respondent.
+
+The package offers two routes to a deck. The one call above builds a
+deck that needs no particular shape. A builder that works one slide at a
+time makes a deck that has a shape. Both routes write a real `.pptx`
+file through `officer`, so the result opens in PowerPoint, Keynote and
+Google Slides.
 
 ## One call
 
-Give
-[`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
-a named list. The names become slide titles, and each item becomes the
-slide’s content.
-
-``` r
-
-report_deck(
-  list(
-    "Who follows pod racing?" = plot_bars(
-      calc_percentage(podracing_survey, demo_gender)),
-    "How likely are they to recommend it?" = calc_nps(
-      podracing_survey, nps_value)
-  ),
-  path = file.path(deck_dir, "overview.pptx"),
-  title = "Pod-Racing Fan Survey"
-)
-```
-
-The content dispatches on what it is. A ggplot becomes a chart sized to
-the layout’s content placeholder, a data frame becomes a table sized to
-fill the slide, and a character vector becomes a bullet list.
+What happens to an item depends on what it is. A ggplot becomes a chart
+that is sized to the content area of the layout. A data frame becomes a
+table that is sized to fill the slide. A character vector becomes a list
+of bullet points.
 
 ## A slide at a time
 
-A deck with chapters, dividers and commentary is assembled step by step.
-Each call returns the document, so the whole deck is one pipe.
+A deck with chapters, dividers and commentary is put together step by
+step. Each call returns the document, so the whole deck is one pipe.
 
 ``` r
 
-drivers <- ipm_model(podracing_survey, nps_value, "ratings_")
+drivers = ipm_model(podracing_survey, nps_value, "ratings_")
 
 report_new("pptx") %>%
-  report_title_slide(
-    "Pod-Racing Fan Survey",
-    subtitle = "1,000 fans | Fieldwork 2026"
-  ) %>%
+  report_title_slide("Pod-Racing Fan Survey",
+                     subtitle = "1,000 fans | Fieldwork 2026") %>%
   report_section("RECOMMENDATION") %>%
   report_slide("How likely are you to recommend pod racing?",
                plot_nps(podracing_survey, nps_value)) %>%
@@ -79,25 +88,23 @@ report_new("pptx") %>%
   report_slide("Which aspects matter most, and which fall short?",
                plot_ipm(drivers)) %>%
   report_add_slide("What we should fix first") %>%
-  report_add_text(c(
-    "Value and commentary sit lowest and matter most.",
-    "Atmosphere is already strong; further gains there move nothing."
-  )) %>%
+  report_add_text(c("Value and commentary sit lowest and matter most.",
+                    "Atmosphere is already strong. Gains there move nothing.")) %>%
   report_save(file.path(deck_dir, "deck.pptx"))
 ```
 
 [`report_slide()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_slide.md)
-is title plus one thing, which is most slides.
+makes a slide with a title and one thing, and most slides are like that.
 [`report_add_slide()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_slide.md)
-opens a slide you then add to with
+opens a slide that we then add to with
 [`report_add_plot()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_plot.md),
 [`report_add_table()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_table.md)
 and
-[`report_add_text()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_text.md),
-for the slides that carry more than one element.
+[`report_add_text()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_text.md).
+It is for the slides that carry more than one element.
 
-The same calls produce a Word document. Sections become headings rather
-than dividers:
+The same calls produce a Word document. Sections then become headings
+and not dividers.
 
 ``` r
 
@@ -110,27 +117,28 @@ report_new("docx") %>%
 
 ## Your organisation’s template
 
-Point ezrsurvey at a template once and everything downstream matches it:
+We point ezrsurvey at a template once, and everything that follows
+matches that template.
 
 ``` r
 
 use_brand("brand/org-template.pptx")
 ```
 
-That reads the template’s theme: accent colours become the palette
-behind
+This call reads the theme of the template. The accent colours become the
+palette behind
 [`plot_bars()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/plot_bars.md),
 [`pal_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/pal_brand.md)
 and
-[`scale_fill_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scale_brand.md),
-the body typeface becomes the default for
-[`theme_ezrsurvey()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/theme_ezrsurvey.md),
-and the file itself becomes the reference document for
+[`scale_fill_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scale_brand.md).
+The body typeface becomes the default for
+[`theme_ezrsurvey()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/theme_ezrsurvey.md).
+The file itself becomes the reference document for
 [`report_new()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_new.md),
 [`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
 and
 [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md).
-With no template to hand, set the values directly:
+When we have no template to hand, we set the values directly.
 
 ``` r
 
@@ -140,23 +148,23 @@ pal_brand()
 clear_brand()
 ```
 
-Both live in an `.ezrsurvey.yml` profile if you want them for every
-project. The semantic palettes keep their meaning whatever the brand:
-`pal_rating` and `pal_nps` stay red-amber-green, because recolouring a
-detractor to match a logo would make the chart lie.
+Both can live in an `.ezrsurvey.yml` profile if we want them for every
+project. The palettes that carry a meaning keep that meaning whatever
+the brand is. `pal_rating` and `pal_nps` stay red, amber and green,
+because a detractor in the colour of a logo would make the chart lie.
 
 > A brand typeface only reaches the page through a graphics device that
-> reads the machine’s fonts.
+> reads the fonts of the machine.
 > [`save_plot()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_plot.md)
-> uses one. The `pdf` device, which is the default in a plain `Rscript`
-> run, does not, and
+> uses such a device. The `pdf` device, which is the default in a plain
+> `Rscript` run, does not, and
 > [`use_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/use_brand.md)
 > says so when it sets a font in such a session.
 
-Layouts are chosen by inspecting a template’s placeholders rather than
-their names, so a template written in any language works.
+Layouts are chosen by looking at the placeholders of a template and not
+at their names, so a template that was written in any language works.
 [`report_layouts()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_layouts.md)
-shows what yours offers:
+shows what our template offers.
 
 ``` r
 
@@ -179,34 +187,40 @@ report_layouts()
 
 ## Without a template
 
-Decks default to the package’s own 16:9 template: a full-bleed cover
-with a large title and a subtitle strapline, full-bleed section
-dividers, and content slides carrying a left-aligned title over a slim
-rule with a live slide number in the corner.
+Without a template, decks use the 16:9 template of the package. It has a
+cover that fills the slide, with a large title and a subtitle. It has
+section dividers that fill the slide. Its content slides carry a
+left-aligned title over a slim rule, with a live slide number in the
+corner.
+
+The first call below gives this styled deck. The second call keeps the
+palette and leaves out the decoration. The third call drops the slide
+numbers.
 
 ``` r
 
-report_deck(items, path = "deck.pptx")                   # styled, the default
-report_deck(items, path = "deck.pptx", style = "plain")  # same palette, no decoration
-report_new("pptx", slide_numbers = FALSE)                # drop the numbering
+report_deck(items, path = "deck.pptx")
+report_deck(items, path = "deck.pptx", style = "plain")
+report_new("pptx", slide_numbers = FALSE)
 ```
 
-Charts are drawn at a constant bar thickness whatever the answer count,
-so a three-answer chart and a ten-answer chart sit together in a deck
-instead of the first one’s bars turning into slabs. `bar_width` and
-`bar_ref_items` in
+Bars are drawn at the same thickness whatever the number of answers is.
+A chart with three answers and a chart with ten answers therefore sit
+well together in a deck, and the bars of the first chart do not turn
+into slabs. `bar_width` and `bar_ref_items` in
 [`ezrsurvey_options()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/ezrsurvey_options.md)
-control it.
+control this.
 
 ## Google Slides
 
-Google Slides imports PowerPoint natively, so the route above is also
-the Google Slides route: build the deck, then use **File \> Import
-slides**, or open the `.pptx` straight from Drive.
+Google Slides imports PowerPoint files, so the route above is also the
+route to Google Slides. We build the deck and then use **File \> Import
+slides**, or we open the `.pptx` file straight from Drive.
 
-Chart images, text boxes, bullets, speaker notes and theme colours all
-survive the import. Two things to watch. Fonts outside Google’s
-catalogue are substituted, so if Slides is the destination, brand with
-one that is in it (`use_brand(..., fonts = "Roboto")`). And intricate
-table borders simplify. Charts are saved as transparent-background PNGs,
-so they sit cleanly on any Slides background.
+Chart images, text boxes, bullet points, speaker notes and theme colours
+all survive the import. Two things need our attention. Fonts that are
+not in the catalogue of Google are replaced by other fonts. If Slides is
+the destination, we therefore brand with a font that is in the catalogue
+(`use_brand(..., fonts = "Roboto")`). And intricate table borders become
+simpler. Charts are saved as PNG files with a transparent background, so
+they sit cleanly on any Slides background.

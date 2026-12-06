@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Survey reports with Quarto in R • ezrsurvey</title>
+<title>How to write a survey report with Quarto in R • ezrsurvey</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Survey reports with Quarto in R">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="How to write a survey report with Quarto in R">
 <meta name="description" content="A survey report you edit once and render again each wave, as HTML, PDF, Word or PowerPoint.
 ">
 <meta property="og:description" content="A survey report you edit once and render again each wave, as HTML, PDF, Word or PowerPoint.
@@ -50,10 +50,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -77,7 +77,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Survey reports with Quarto in R</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>How to write a survey report with Quarto in R</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/mashud37/ezr-research/blob/HEAD/ezr-survey/vignettes/quarto-reports.Rmd" class="external-link"><code>vignettes/quarto-reports.Rmd</code></a></small>
@@ -86,7 +86,13 @@
 
     
     
+<p><code><a href="../reference/scaffold_report.html">scaffold_report()</a></code> from the ezrsurvey package writes a
+survey report as a Quarto file. The file is already connected to our
+data, with the analysis in it, ready to render. We pick the output
+format and get a <code>.qmd</code> file that is set up for it.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mashud37.github.io/ezr-research/ezr-survey/">ezrsurvey</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; Loading required package: dplyr</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -103,42 +109,41 @@
 <span><span class="co">#&gt; Loading required package: readr</span></span>
 <span><span class="co">#&gt; Loading required package: stringr</span></span>
 <span><span class="co">#&gt; Loading required package: purrr</span></span></code></pre></div>
-<p>Building a deck from R suits a deliverable whose shape you already
-know. A report you will rewrite between waves, or one that has to go out
-as a web page this quarter and a PDF the next, wants a document you can
-edit rather than a script that emits one. <code><a href="../reference/scaffold_report.html">scaffold_report()</a></code>
-writes that document: a Quarto file already wired to your data, with the
-analysis in it, ready to render.</p>
-<p>Everything below writes into a temporary folder.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">report_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="the-scaffold">The scaffold<a class="anchor" aria-label="anchor" href="#the-scaffold"></a>
-</h2>
-<p>Pick the output format and you get a <code>.qmd</code> set up for
-it.</p>
+<p>Everything on this page writes into a temporary folder.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span></span>
-<span>  <span class="st">"html"</span>,</span>
-<span>  path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">report_dir</span>, <span class="st">"survey-report.qmd"</span><span class="op">)</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"Q2 Customer Survey"</span>,</span>
-<span>  author <span class="op">=</span> <span class="st">"Research team"</span>,</span>
-<span>  overwrite <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">report_dir</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">path</span> <span class="op">=</span> <span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"html"</span>,</span>
+<span>                       path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">report_dir</span>, <span class="st">"survey-report.qmd"</span><span class="op">)</span>,</span>
+<span>                       title <span class="op">=</span> <span class="st">"Q2 Customer Survey"</span>,</span>
+<span>                       author <span class="op">=</span> <span class="st">"Research team"</span>,</span>
+<span>                       overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<p>Four formats are supported, and the difference between them is the
-YAML header and the chunk settings, not the analysis:</p>
+<p>Building a deck from R suits a deliverable whose shape we already
+know. Some reports are different. We rewrite them between waves, or they
+have to go out as a web page this quarter and as a PDF the next. Such a
+report needs a document that we can edit, and not a script that produces
+one.</p>
+<div class="section level2">
+<h2 id="the-scaffold">The scaffold<a class="anchor" aria-label="anchor" href="#the-scaffold"></a>
+</h2>
+<p>Four formats are supported. <code>"html"</code> gives a web page,
+<code>"pdf"</code> gives a document for print, <code>"docx"</code> gives
+a Word document that can be edited further, and <code>"pptx"</code>
+gives slides. The formats differ in the YAML header and the chunk
+settings, and they do not differ in the analysis.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"html"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span>   <span class="co"># a web page</span></span>
-<span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"pdf"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span>    <span class="co"># print</span></span>
-<span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"docx"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span>   <span class="co"># a Word document to be edited further</span></span>
-<span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"pptx"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span>   <span class="co"># slides</span></span></code></pre></div>
-<p>What the file contains is a working report rather than an empty
-skeleton: setup, the data read in, a respondent profile, the headline
-measures, a driver model, a chart or two and a precision appendix, with
-placeholder narrative between them saying what each section is for.</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"html"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"pdf"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"docx"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"pptx"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span><span class="op">)</span></span></code></pre></div>
+<p>The file contains a working report and not an empty skeleton. It has
+the setup, the reading of the data, a profile of the respondents, the
+headline measures, a driver model, a chart or two and an appendix on
+precision. Between them stands placeholder text that says what each
+section is for.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="va">path</span><span class="op">)</span>, <span class="fl">25</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; ---</span></span>
@@ -170,49 +175,54 @@ placeholder narrative between them saying what each section is for.</p>
 <div class="section level2">
 <h2 id="rendering-it">Rendering it<a class="anchor" aria-label="anchor" href="#rendering-it"></a>
 </h2>
-<p>Rendering needs Quarto itself, which is not an R package:</p>
+<p>Rendering needs Quarto itself, which is not an R package.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html" class="external-link">quarto_render</a></span><span class="op">(</span><span class="st">"survey-report.qmd"</span><span class="op">)</span></span></code></pre></div>
 <p>The scaffold takes the data file as a parameter, so the same report
-runs against the next wave without being edited:</p>
+runs against the next wave without being edited.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html" class="external-link">quarto_render</a></span><span class="op">(</span><span class="st">"survey-report.qmd"</span>, execute_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>data <span class="op">=</span> <span class="st">"wave-3.csv"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>From the command line that is <code>-P data:wave-3.csv</code>.</p>
+<code class="sourceCode R"><span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html" class="external-link">quarto_render</a></span><span class="op">(</span><span class="st">"survey-report.qmd"</span>,</span>
+<span>                      execute_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>data <span class="op">=</span> <span class="st">"wave-3.csv"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>From the command line, the same parameter is
+<code>-P data:wave-3.csv</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="on-your-own-template">On your own template<a class="anchor" aria-label="anchor" href="#on-your-own-template"></a>
 </h2>
-<p>The pptx and docx scaffolds accept a reference document, which is how
-the report inherits your organisation’s look:</p>
+<p>The pptx and docx scaffolds accept a reference document, and through
+it the report takes on the look of our organisation.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"pptx"</span>, path <span class="op">=</span> <span class="st">"report.qmd"</span>, title <span class="op">=</span> <span class="st">"Q2 Customer Survey"</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/scaffold_report.html">scaffold_report</a></span><span class="op">(</span><span class="st">"pptx"</span>,</span>
+<span>                path <span class="op">=</span> <span class="st">"report.qmd"</span>,</span>
+<span>                title <span class="op">=</span> <span class="st">"Q2 Customer Survey"</span>,</span>
 <span>                reference_doc <span class="op">=</span> <span class="st">"brand/org-template.pptx"</span><span class="op">)</span></span></code></pre></div>
-<p>With <code><a href="../reference/use_brand.html">use_brand()</a></code> already set, the template it carries is
-used by default and the argument can be left out.</p>
+<p>When <code><a href="../reference/use_brand.html">use_brand()</a></code> is already set, the template that it
+carries is used, and we can leave the argument out.</p>
 <blockquote>
-<p>Quarto’s <code>reference-doc</code> requires the standard layout
-names (“Title Slide”, “Title and Content” and so on). If your
-organisation’s template renamed its layouts, Quarto will not find them;
+<p>The <code>reference-doc</code> of Quarto requires the standard layout
+names (“Title Slide”, “Title and Content” and so on). If the template of
+our organisation renamed its layouts, Quarto will not find them. We then
 build that deck with <code><a href="../reference/report_deck.html">report_deck()</a></code> instead, which reads
-placeholders rather than names. See <a href="powerpoint-decks.html">PowerPoint decks</a>.</p>
+placeholders and not names. See <a href="powerpoint-decks.html">PowerPoint decks</a>.</p>
 </blockquote>
 </div>
 <div class="section level2">
 <h2 id="a-finished-example-to-copy">A finished example to copy<a class="anchor" aria-label="anchor" href="#a-finished-example-to-copy"></a>
 </h2>
-<p>The scaffold is a starting point. For a complete worked report on the
-bundled data, with every chart type, real narrative rather than
-placeholders, and the matching deck script beside it:</p>
+<p>The scaffold is a starting point. <code><a href="../reference/example_report.html">example_report()</a></code>
+writes a complete worked report on the practice data. It has every chart
+type, real text in place of the placeholders, and the matching deck
+script beside it.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">example_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">report_dir</span>, <span class="st">"ezrsurvey-example"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">example_dir</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">report_dir</span>, <span class="st">"ezrsurvey-example"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/example_report.html">example_report</a></span><span class="op">(</span><span class="va">example_dir</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Example written to /tmp/RtmpAAtABb/ezrsurvey-example/ -- start with podracing-report.qmd.</span></span>
+<span><span class="co">#&gt; Example written to /tmp/RtmpHL23iC/ezrsurvey-example/ -- start with podracing-report.qmd.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">example_dir</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "podracing-deck.R"     "podracing-report.qmd"</span></span></code></pre></div>
-<p>Copy that into a project and adapt it. It is the fastest way to see
-how the pieces fit together in a document rather than one call at a
-time.</p>
+<p>We can copy that folder into a project and adapt it. It is the
+fastest way to see how the pieces fit together in a document, and not
+just one call at a time.</p>
 </div>
 <div class="section level2">
 <h2 id="which-route-to-take">Which route to take<a class="anchor" aria-label="anchor" href="#which-route-to-take"></a>

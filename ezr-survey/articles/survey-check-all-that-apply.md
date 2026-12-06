@@ -5,9 +5,9 @@ options as they like, so one person can appear under several answers. It
 is also called a multiple response, multi-select or “select all that
 apply” question.
 [`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md)
-from the ezrsurvey package counts it in one line: for each option, the
-number of respondents who ticked it and their share of everyone who
-ticked anything.
+from the ezrsurvey package counts such a question in one line. For each
+option, it gives the number of respondents who ticked it and their share
+of everyone who ticked anything.
 
 ``` r
 
@@ -32,18 +32,20 @@ calc_percentage_multi(podracing_survey, "motivations_", sort = "desc")
 #> 5 betting     295    30
 ```
 
-`podracing_survey` is a practice dataset that comes with the package:
-1,000 simulated fans of a racing series, one row per respondent. They
-were asked why they follow the races and could tick any of five reasons.
-`n` is the number of respondents who ticked the option, and `pct` is
-their share in percent. The percentages add up to more than 100, because
-most people ticked more than one reason.
+`podracing_survey` is a practice dataset that comes with the package. It
+holds the answers of 1,000 simulated fans of a racing series, with one
+row for each respondent. The fans were asked why they follow the races,
+and they could tick any of five reasons. `n` is the number of
+respondents who ticked the option, and `pct` is their share in percent.
+The percentages add up to more than 100, because most people ticked more
+than one reason.
 
 ## How the data has to look
 
-Most survey tools export such a question as a block of columns, one per
-option, whose names start the same way. A cell holds text where the
-respondent ticked the option and is empty where they did not.
+Most survey tools export such a question as a block of columns, with one
+column for each option, and the names of these columns start in the same
+way. A cell holds text where the respondent ticked the option, and it is
+empty where they did not tick it.
 
 ``` r
 
@@ -62,32 +64,36 @@ podracing_survey %>%
 
 The second argument, `"motivations_"`, is that shared start of the
 names. Every column that starts with it is taken as one option, and the
-rest of the name becomes the label in the table. What the filled cells
-say does not matter (text, “Yes” or 1), only that the others are empty.
+rest of the name becomes the label in the table. It does not matter what
+the filled cells say (text, “Yes” or 1). It only matters that the other
+cells are empty.
 
 ## What the percentage is out of
 
 Each percentage is out of the respondents who ticked at least one
-option. In the practice data that is 978 of the 1,000: the other 22
-ticked nothing and are treated as not having answered the question. So
-“speed” is 772 of 978, or 79%.
+option. In the practice data, these are 978 of the 1,000 respondents.
+The other 22 people ticked nothing, and we treat them as not having
+answered the question. So “speed” is 772 of 978, or 79%.
 
-Two other sums are easy to make by mistake. Dividing by all 1,000 rows
-counts people who skipped the question as if they had said no to every
-option, and gives 77%. Dividing by the 2,386 ticks gives 32%, which is
-the share of ticks, not of people.
+Two other sums are easy to make by mistake. If we divide by all 1,000
+rows, we count the people who skipped the question as if they had said
+no to every option, and we get 77%. If we divide by the 2,386 ticks, we
+get 32%, which is the share of ticks and not the share of people.
 
 ## Answers packed into one cell
 
-Google Forms and many spreadsheet exports put everything a respondent
-ticked into a single cell, separated by semicolons or commas. Name that
-one column and the answers are split apart before counting.
+Google Forms and many spreadsheet exports put everything that a
+respondent ticked into a single cell, separated by semicolons or commas.
+We name that one column, and the answers are split apart before the
+counting.
 
 ``` r
 
 answers = data.frame(
-  reasons = c("Price; Quality", "Price", "", "Service; Price")
-)
+  reasons = c("Price; Quality",
+              "Price",
+              "",
+              "Service; Price"))
 
 calc_percentage_multi(answers, "reasons", sort = "desc")
 #> # A tibble: 3 × 3
@@ -98,14 +104,14 @@ calc_percentage_multi(answers, "reasons", sort = "desc")
 #> 3 Service     1    33
 ```
 
-Three people answered, all three named the price, and the empty row is
-left out. The separator is found by itself (`;`, `|` or `,`, tried in
-that order). When an answer contains a comma of its own, name the
-separator: `split = ";"`.
+Three people answered, all three of them named the price, and the empty
+row is left out. The function finds the separator by itself. It tries
+`;`, then `|` and then `,`. When an answer contains a comma of its own,
+we name the separator with `split = ";"`.
 
 [`split_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/split_multi.md)
-does the splitting only. It adds one column per answer to the table, for
-use in later steps.
+does the splitting only. It adds one column for each answer to the
+table, which we can use in later steps.
 
 ``` r
 
@@ -121,8 +127,8 @@ split_multi(answers, reasons)
 
 ## With your own data
 
-Read the file, then name the table and the start of the column names (or
-the one packed column).
+We read the file first, and then we name the table and the start of the
+column names (or the one packed column).
 
 ``` r
 
@@ -131,10 +137,14 @@ answers = read.csv("my-survey.csv")
 calc_percentage_multi(answers, "reasons_", sort = "desc")
 ```
 
-The table needs one row per respondent. If a respondent can take up
+The table needs one row for each respondent. If a respondent can take up
 several rows, `id` names the column that identifies them, so that each
-person is counted once:
-`calc_percentage_multi(answers, "reasons_", id = respondent_id)`.
+person is counted once.
+
+``` r
+
+calc_percentage_multi(answers, "reasons_", id = respondent_id)
+```
 
 ## Decimal places
 
@@ -143,7 +153,9 @@ decimal places.
 
 ``` r
 
-calc_percentage_multi(podracing_survey, "motivations_", sort = "desc", digits = 1)
+calc_percentage_multi(podracing_survey, "motivations_",
+                      sort = "desc",
+                      digits = 1)
 #> # A tibble: 5 × 3
 #>   option        n   pct
 #>   <fct>     <int> <dbl>
@@ -156,13 +168,15 @@ calc_percentage_multi(podracing_survey, "motivations_", sort = "desc", digits = 
 
 ## Leaving an option out
 
-`drop` removes an option before counting. Respondents who ticked nothing
-else then no longer count as having answered, so the other percentages
-can rise a little.
+`drop` removes an option before the counting. Respondents who ticked
+nothing else then no longer count as having answered, so the other
+percentages can rise a little.
 
 ``` r
 
-calc_percentage_multi(podracing_survey, "motivations_", sort = "desc", drop = "betting")
+calc_percentage_multi(podracing_survey, "motivations_",
+                      sort = "desc",
+                      drop = "betting")
 #> # A tibble: 4 × 3
 #>   option        n   pct
 #>   <fct>     <int> <dbl>
@@ -213,7 +227,7 @@ calc_percentage_multi(podracing_survey, "motivations_", by = region) %>%
 
 ## Percentages for part of the sample
 
-To look at some of the respondents only,
+To look at only some of the respondents, we
 [`filter()`](https://dplyr.tidyverse.org/reference/filter.html) them
 first and pass the result on with the pipe (`%>%`).
 
@@ -246,19 +260,22 @@ calc_percentage_multi(podracing_survey, "motivations_", sort = "desc") %>%
 ![Horizontal bar chart of the reasons for following the races in the
 practice survey, largest first: speed 79%, drivers 54%, social 45%,
 tradition 36%, betting
-30%.](survey-check-all-that-apply_files/figure-html/unnamed-chunk-12-1.png)
+30%.](survey-check-all-that-apply_files/figure-html/unnamed-chunk-13-1.png)
 
 ## The same table by hand
 
-The steps behind the one line, written out with dplyr and tidyr: put
-every cell of the block on a row of its own, keep the ticked ones, count
-them by option, and divide by the number of different respondents left.
+These are the steps behind the one line, written out with dplyr and
+tidyr. We put every cell of the block on a row of its own and keep the
+cells that are ticked. Then we count them by option and divide by the
+number of different respondents who are left.
 
 ``` r
 
 ticks = podracing_survey %>%
   select(respondent_id, starts_with("motivations_")) %>%
-  pivot_longer(starts_with("motivations_"), names_to = "option", values_to = "answer") %>%
+  pivot_longer(starts_with("motivations_"),
+               names_to = "option",
+               values_to = "answer") %>%
   filter(answer != "")
 
 answered = n_distinct(ticks$respondent_id)
@@ -280,7 +297,7 @@ ticks %>%
 
 ## Checking the result
 
-Three things show whether the table can be trusted. The percentages add
+Three things show us whether we can trust the table. The percentages add
 up to more than 100. No count is larger than the number of respondents
 who answered. And that number is never more than the number of rows.
 

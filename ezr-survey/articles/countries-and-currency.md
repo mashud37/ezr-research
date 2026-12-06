@@ -1,4 +1,20 @@
-# Countries, regions and currency in survey data
+# How to clean country names and convert currencies in survey data in R
+
+Two columns make a study in many countries harder than a study in a
+single market. The country question is usually free text, so it comes
+back holding every spelling that a person can produce. And if people
+answered a question about money in their own currency, we cannot average
+the column of amounts at all.
+[`recode_region()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/recode_region.md)
+from the ezrsurvey package reads the country names as people typed them,
+and
+[`convert_currency()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/convert_currency.md)
+brings the amounts into one currency.
+
+``` r
+
+install.packages("ezrsurvey")
+```
 
 ``` r
 
@@ -20,61 +36,76 @@ library(ezrsurvey)
 #> Loading required package: purrr
 ```
 
-Two columns make a multi-country study harder than a single-market one.
-The country question is usually free text, so it comes back holding
-every spelling a person can produce. And if respondents answered about
-money in their own currency, the amounts column cannot be averaged at
-all.
+``` r
+
+recode_region(c("United States",
+                "USA",
+                "U.S.",
+                "Estados Unidos"))
+#> [1] "North America" "North America" "North America" "North America"
+
+convert_currency(50000, from = "GBP", to = "USD")
+#> [1] 63291.14
+```
+
+All four spellings are read as the same country, and each one gives its
+region. The 50,000 pounds come back as an amount in dollars.
 
 ## The country column people typed
 
-On one real open salary survey of 26,232 people, nine thousand wrote
-“United States”, eight thousand wrote “USA”, two and a half thousand
-wrote “US”, and several hundred more wrote “U.S.”, “Usa” or “usa”.
-Matching on the name as typed resolved about half the column.
+In one real open salary survey of 26,232 people, nine thousand people
+wrote “United States”, eight thousand wrote “USA”, two and a half
+thousand wrote “US”, and several hundred more wrote “U.S.”, “Usa” or
+“usa”. Matching on the name as it was typed resolved about half of the
+column.
 
 [`recode_region()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/recode_region.md)
-folds the answer down before looking it up. Case, punctuation, accents
-and a leading “the” all stop mattering, and then a table of the
-spellings people actually use is tried.
+simplifies the answer before it looks it up. Capital letters,
+punctuation, accents and a leading “the” all stop mattering. Then a
+table of the spellings that people actually use is tried.
+
+The table carries the constituent countries of the United Kingdom. A
+respondent from the United Kingdom is as likely to write one of them as
+the country itself.
 
 ``` r
 
-recode_region(c("United States", "USA", "U.S.", "Estados Unidos"))
-#> [1] "North America" "North America" "North America" "North America"
-```
-
-It carries the constituent countries of the United Kingdom, which a UK
-respondent is as likely to write as the country itself:
-
-``` r
-
-recode_region(c("England", "Scotland", "Wales", "Northern Ireland"))
+recode_region(c("England",
+                "Scotland",
+                "Wales",
+                "Northern Ireland"))
 #> [1] "Europe" "Europe" "Europe" "Europe"
 ```
 
-Endonyms, because a survey fielded in more than one language collects
-them:
+It carries the names of countries in their own languages, because a
+survey that runs in more than one language collects them.
 
 ``` r
 
-recode_region(c("Deutschland", "Brasil", "Espana", "Osterreich"))
+recode_region(c("Deutschland",
+                "Brasil",
+                "Espana",
+                "Osterreich"))
 #> [1] "Europe"        "South America" "Europe"        "Europe"
 ```
 
-And the official ISO 3166-1 names, which is what a questionnaire built
-on the standard puts in front of a respondent, in either word order:
+And it carries the official ISO 3166-1 names in either word order. These
+are the names that a questionnaire built on the standard puts in front
+of a respondent.
 
 ``` r
 
-recode_region(c("Viet Nam", "Syrian Arab Republic", "Republic of Moldova",
-                "Cabo Verde", "Eswatini"))
+recode_region(c("Viet Nam",
+                "Syrian Arab Republic",
+                "Republic of Moldova",
+                "Cabo Verde",
+                "Eswatini"))
 #> [1] "Asia"        "Middle East" "Europe"      "Africa"      "Africa"
 ```
 
-The fold is done letter by letter rather than left to the platform’s
-transliteration, so a name carrying an accent matches the same way on
-Windows, macOS and Linux:
+Accents are removed letter by letter by the package itself, and this is
+not left to the operating system. A name with an accent therefore
+matches in the same way on Windows, macOS and Linux.
 
 ``` r
 
@@ -85,12 +116,12 @@ recode_region(c("Côte d'Ivoire", "Réunion", "Türkiye"))
 ## Adding the column
 
 [`add_region()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/add_region.md)
-does the same thing to a data frame, and `subregion = TRUE` adds the
-finer grouping alongside:
+does the same thing to a data frame. `subregion = TRUE` adds the finer
+grouping beside the region.
 
 ``` r
 
-survey <- add_region(podracing_survey, demo_country, subregion = TRUE)
+survey = add_region(podracing_survey, demo_country, subregion = TRUE)
 
 calc_percentage(survey, region, sort = "desc")
 #> # A tibble: 5 × 3
@@ -117,26 +148,32 @@ calc_percentage(survey, subregion, sort = "desc")
 #> 6 Northern Europe          28     3
 ```
 
-Anything that did not match comes back `NA` with a warning naming the
-values, because at that point what is left is genuine typos worth seeing
-rather than spellings worth supporting.
+Anything that did not match comes back as `NA`, with a warning that
+names the values. What is left at that point are genuine typing
+mistakes, and we want to see those.
 
 ## Reporting against the standard
 
-A client who consolidates research across agencies wants countries coded
-to ISO 3166-1, not to whatever names this analyst happened to pick. A
-column already coded that way needs no preparation:
+A client who brings research from several agencies together wants
+countries coded to ISO 3166-1, and not to whatever names one analyst
+happened to pick. A column that is already coded in that way needs no
+preparation.
 
 ``` r
 
-recode_region(c("US", "GBR", "DE", "JPN", "AUS"))
+recode_region(c("US",
+                "GBR",
+                "DE",
+                "JPN",
+                "AUS"))
 #> [1] "North America" "Europe"        "Europe"        "Asia"         
 #> [5] "Oceania"
 ```
 
-A two-letter code that is also an ordinary English word is only read as
-a country when it was typed in capitals, so `"NO"` is Norway and `"no"`
-is somebody answering a different question:
+Some two-letter codes are also ordinary English words. Such a code is
+only read as a country when it was typed in capitals. `"NO"` is
+therefore Norway, and `"no"` is somebody who answered a different
+question.
 
 ``` r
 
@@ -144,9 +181,10 @@ recode_region(c("NO", "no"), quiet = TRUE)
 #> [1] "Europe" NA
 ```
 
-The bundled table carries both codes, so a country name can be replaced
-by its code on the way out. That is the table to join to, because
-country names differ between sources and codes do not:
+The table that comes with the package carries both kinds of code, so we
+can replace a country name by its code on the way out. This is the table
+to join to, because country names differ between sources and codes do
+not.
 
 ``` r
 
@@ -164,10 +202,12 @@ head(country_region)
 
 ``` r
 
+codes = country_region %>%
+  select(country, iso2, iso3)
+
 survey %>%
-  dplyr::left_join(dplyr::select(country_region, country, iso2, iso3),
-                   by = c("demo_country" = "country")) %>%
-  dplyr::count(iso3, region, sort = TRUE) %>%
+  left_join(codes, by = c("demo_country" = "country")) %>%
+  count(iso3, region, sort = TRUE) %>%
   head(8)
 #> # A tibble: 8 × 3
 #>   iso3  region            n
@@ -182,42 +222,45 @@ survey %>%
 #> 8 JPN   Asia             59
 ```
 
-> Namibia’s alpha-2 code is the two letters `NA`, not a missing value.
-> It is worth knowing before filtering that column, and before reading a
-> country file with anything other than `na.strings = ""`.
+> The two-letter code of Namibia is `NA`, and it is not a missing value.
+> This is worth knowing before we filter that column, and before we read
+> a country file with anything other than `na.strings = ""`.
 
-The regions themselves follow the UN M49 sub-regions with two deliberate
-departures, because they are how consumer research buys these markets:
-the Middle East is a region of its own rather than part of Asia and
-Africa, and the Americas are split north and south.
+The regions follow the UN M49 sub-regions with two deliberate
+departures, because consumer research buys these markets in this way.
+The Middle East is a region of its own and is not part of Asia and
+Africa. The Americas are split into north and south.
 
 ## Money in eleven currencies
 
-A single amount converts with
-[`convert_currency()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/convert_currency.md):
+[`convert_currency()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/convert_currency.md)
+converts a single amount, as at the top of this page. It also converts
+several amounts, each from its own currency.
 
 ``` r
 
-convert_currency(50000, from = "GBP", to = "USD")
-#> [1] 63291.14
 convert_currency(c(50000, 60000), from = c("EUR", "CAD"), to = "USD")
 #> [1] 54347.83 44117.65
 ```
 
-A whole column converts with
-[`add_currency()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/add_currency.md),
-which takes the currency from a second column, so each row is converted
-at its own rate:
+[`add_currency()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/add_currency.md)
+converts a whole column. It takes the currency from a second column, so
+each row is converted at its own rate.
 
 ``` r
 
-pay <- tibble::tibble(
-  respondent = 1:5,
-  salary = c(52000, 61000, 48000, 75000, 39000),
-  currency = c("GBP", "EUR", "USD", "CAD", "AUD")
-)
+pay = tibble(respondent = 1:5,
+             salary = c(52000, 61000, 48000, 75000, 39000),
+             currency = c("GBP",
+                          "EUR",
+                          "USD",
+                          "CAD",
+                          "AUD"))
 
-add_currency(pay, salary, from = currency, to = "EUR", into = "salary_eur")
+add_currency(pay, salary,
+             from = currency,
+             to = "EUR",
+             into = "salary_eur")
 #> # A tibble: 5 × 4
 #>   respondent salary currency salary_eur
 #>        <int>  <dbl> <chr>         <dbl>
@@ -228,9 +271,10 @@ add_currency(pay, salary, from = currency, to = "EUR", into = "salary_eur")
 #> 5          5  39000 AUD          23605.
 ```
 
-The rates are bundled rather than fetched, so a figure computed today is
-the same figure next year. That is what a published number needs, and it
-is also why they are a dated snapshot rather than live rates.
+The rates come with the package and are not fetched from the internet,
+so a figure that we work out today is the same figure next year. A
+published number needs that. It is also why the rates are a dated
+snapshot and not live rates.
 
 ``` r
 
@@ -238,15 +282,17 @@ head(list_currencies())
 #> [1] "USD" "EUR" "GBP" "JPY" "CNY" "CHF"
 ```
 
-When accuracy matters more than reproducibility, pass your own:
+When accuracy matters more to us than getting the same figure again, we
+pass our own rates.
 
 ``` r
 
-own_rates <- c(USD = 1, GBP = 0.79, EUR = 0.92)
+own_rates = c(USD = 1, GBP = 0.79, EUR = 0.92)
+
 convert_currency(50000, from = "GBP", to = "EUR", rates = own_rates)
 #> [1] 58227.85
 ```
 
-A code the table does not hold is reported rather than guessed at. Real
-currency columns contain things like `"AUD/NZD"` and `"Other"`, and
-those rows come back `NA` with a warning naming the codes.
+A code that the table does not hold is reported and is not guessed at.
+Real currency columns contain entries like `"AUD/NZD"` and `"Other"`.
+Those rows come back as `NA`, with a warning that names the codes.

@@ -48,10 +48,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -84,8 +84,9 @@
 
     
     
-<p>A survey asks a sample, so each percentage would come out a little
-differently with another sample. The margin of error says by how much.
+<p>A survey asks a sample of people and not everyone. Each percentage
+would therefore come out a little differently if we asked another
+sample. The margin of error tells us by how much.
 <code><a href="../reference/diagnose.html">diagnose()</a></code> from the ezrsurvey package works it out in one
 line.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
@@ -99,30 +100,31 @@ line.</p>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> demo_gender prop  ppt     951   951     55.2  1.61  2.92  3.16 high precision</span></span></code></pre></div>
 <p><code>podracing_survey</code> is a practice dataset that comes with
-the package: 1,000 simulated fans of a racing series, one row per
-respondent. The row reads: of the 951 respondents who gave their gender
-(<code>n</code>), 55.2% gave the most common answer
-(<code>estimate</code>), and the margin of error (<code>moe</code>) is
-3.16 percentage points. With 95% confidence the share among all fans
-lies between 52.0% and 58.4%.</p>
-<p><code>se</code> is the standard error, the margin before it is
-multiplied by 1.96. <code>rse</code> is the relative standard error: the
-standard error in percent of the estimate. <code>precision</code> puts
-the relative standard error into words.</p>
+the package. It holds the answers of 1,000 simulated fans of a racing
+series, with one row for each respondent. The row reads as follows. Of
+the 951 respondents who gave their gender (<code>n</code>), 55.2% gave
+the most common answer (<code>estimate</code>). The margin of error
+(<code>moe</code>) is 3.16 percentage points. With 95% confidence, the
+share among all fans lies between 52.0% and 58.4%.</p>
+<p><code>se</code> is the standard error, which is the margin before it
+is multiplied by 1.96. <code>rse</code> is the relative standard error,
+which is the standard error in percent of the estimate.
+<code>precision</code> puts the relative standard error into words.</p>
 <p>For a question with answers in words, the estimate is always the
 share of the most common answer.</p>
 <div class="section level2">
 <h2 id="from-a-percentage-and-a-sample-size">From a percentage and a sample size<a class="anchor" aria-label="anchor" href="#from-a-percentage-and-a-sample-size"></a>
 </h2>
-<p>For a percentage taken from a report, two numbers are enough: the
-percentage and the number of respondents behind it.
-<code><a href="../reference/se_prop.html">se_prop()</a></code> gives the standard error and
+<p>For a percentage that we take from a report, two numbers are enough.
+We need the percentage and the number of respondents behind it.
+<code><a href="../reference/se_prop.html">se_prop()</a></code> gives the standard error, and
 <code><a href="../reference/margin_of_error.html">margin_of_error()</a></code> turns it into the margin.
 <code>pctp = TRUE</code> asks for percentage points.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/margin_of_error.html">margin_of_error</a></span><span class="op">(</span><span class="fu"><a href="../reference/se_prop.html">se_prop</a></span><span class="op">(</span><span class="fl">0.55</span>, <span class="fl">951</span>, pctp <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 3.161938</span></span></code></pre></div>
-<p>A share of 26% among 1,000 respondents:</p>
+<p>The next call does the same for a share of 26% among 1,000
+respondents.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/margin_of_error.html">margin_of_error</a></span><span class="op">(</span><span class="fu"><a href="../reference/se_prop.html">se_prop</a></span><span class="op">(</span><span class="fl">0.26</span>, <span class="fl">1000</span>, pctp <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2.718683</span></span></code></pre></div>
@@ -130,8 +132,8 @@ percentage and the number of respondents behind it.
 <div class="section level2">
 <h2 id="another-confidence-level">Another confidence level<a class="anchor" aria-label="anchor" href="#another-confidence-level"></a>
 </h2>
-<p>The margin is the standard error times <code>z</code>. The usual 1.96
-gives 95% confidence, and 2.58 gives 99%.</p>
+<p>The margin is the standard error multiplied by <code>z</code>. The
+usual value of 1.96 gives 95% confidence, and 2.58 gives 99%.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/margin_of_error.html">margin_of_error</a></span><span class="op">(</span><span class="fu"><a href="../reference/se_prop.html">se_prop</a></span><span class="op">(</span><span class="fl">0.55</span>, <span class="fl">951</span>, pctp <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, z <span class="op">=</span> <span class="fl">2.58</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 4.162143</span></span></code></pre></div>
@@ -140,9 +142,9 @@ gives 95% confidence, and 2.58 gives 99%.</p>
 <div class="section level2">
 <h2 id="the-margin-of-a-mean">The margin of a mean<a class="anchor" aria-label="anchor" href="#the-margin-of-a-mean"></a>
 </h2>
-<p>For a column of numbers the estimate is the mean, and the margin is
-in the units of the question. The recommendation question is answered
-from 0 to 10.</p>
+<p>For a column of numbers, the estimate is the mean, and the margin is
+in the units of the question. People answer the recommendation question
+on a scale from 0 to 10.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/diagnose.html">diagnose</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 10</span></span></span>
@@ -182,16 +184,16 @@ the start of their names.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Latin America demo_gender prop  ppt      75    75     56    5.73 10.2  11.2  satisfactory  </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> North America demo_gender prop  ppt     475   475     53.3  2.29  4.3   4.49 high precision</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Oceania       demo_gender prop  ppt      40    40     55    7.87 14.3  15.4  satisfactory</span></span></code></pre></div>
-<p>The margin grows as the group shrinks. For the 40 respondents from
-Oceania it is 15.4 points, so their 55% could be anything from 40% to
-70%.</p>
+<p>The margin grows as the group gets smaller. For the 40 respondents
+from Oceania the margin is 15.4 points, so their 55% could be anything
+from 40% to 70%.</p>
 </div>
 <div class="section level2">
 <h2 id="relative-standard-error">Relative standard error<a class="anchor" aria-label="anchor" href="#relative-standard-error"></a>
 </h2>
-<p><code><a href="../reference/rse.html">rse()</a></code> divides a standard error by its estimate. It makes
-a percentage and a rating comparable, and it is the number behind the
-<code>precision</code> column.</p>
+<p><code><a href="../reference/rse.html">rse()</a></code> divides a standard error by its estimate. This
+makes a percentage and a rating comparable, and it is the number behind
+the <code>precision</code> column.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rse.html">rse</a></span><span class="op">(</span><span class="fl">55.2</span>, <span class="fu"><a href="../reference/se_prop.html">se_prop</a></span><span class="op">(</span><span class="fl">0.552</span>, <span class="fl">951</span>, pctp <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2.921321</span></span></code></pre></div>
@@ -200,7 +202,8 @@ a percentage and a rating comparable, and it is the number behind the
 <h2 id="the-whole-survey-in-a-few-lines">The whole survey in a few lines<a class="anchor" aria-label="anchor" href="#the-whole-survey-in-a-few-lines"></a>
 </h2>
 <p><code><a href="../reference/precision_summary.html">precision_summary()</a></code> looks at every suitable column and
-writes the result as sentences for a report’s notes.</p>
+writes the result as sentences that can go into the notes of a
+report.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/precision_summary.html">precision_summary</a></span><span class="op">(</span><span class="va">podracing_survey</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Survey precision summary</span></span>
@@ -213,9 +216,9 @@ writes the result as sentences for a report’s notes.</p>
 <h2 id="the-same-margin-by-hand">The same margin by hand<a class="anchor" aria-label="anchor" href="#the-same-margin-by-hand"></a>
 </h2>
 <p>The standard error of a share <code>p</code> among <code>n</code>
-respondents is the square root of <code>p * (1 - p) / n</code>. Times
-1.96, and times 100 for percentage points, it is the margin of the first
-table.</p>
+respondents is the square root of <code>p * (1 - p) / n</code>. We
+multiply it by 1.96, and by 100 for percentage points, and we get the
+margin of the first table.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">=</span> <span class="fl">0.552</span></span>
 <span><span class="va">n</span> <span class="op">=</span> <span class="fl">951</span></span>
@@ -226,15 +229,15 @@ table.</p>
 <div class="section level2">
 <h2 id="checking-the-result">Checking the result<a class="anchor" aria-label="anchor" href="#checking-the-result"></a>
 </h2>
-<p>No percentage has a wider margin than a share of 50% on the same
+<p>No percentage has a wider margin than a share of 50% has on the same
 number of respondents. For the full sample of 1,000 that ceiling is 3.1
-points, and every margin worked out on all respondents has to be below
-it.</p>
+points, and every margin that is worked out on all respondents has to be
+below it.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/margin_of_error.html">margin_of_error</a></span><span class="op">(</span><span class="fu"><a href="../reference/se_prop.html">se_prop</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">1000</span>, pctp <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 3.099032</span></span></code></pre></div>
-<p>These formulas are for a simple random sample. For weighted data,
-pass the effective sample size as <code>n</code>; the weighting article
+<p>These formulas are for a simple random sample. For weighted data, we
+pass the effective sample size as <code>n</code>. The weighting article
 shows where to read it.</p>
 </div>
 <div class="section level2">

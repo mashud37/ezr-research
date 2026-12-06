@@ -48,10 +48,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -84,11 +84,13 @@
 
     
     
-<p>A sample rarely matches the population it stands for: one region
-answers more often, one gender less. Weighting makes each respondent
-count for more or less until the sample has the shares the population is
-known to have. <code><a href="../reference/set_weights.html">set_weights()</a></code> from the ezrsurvey package
-takes those target shares once, and every later table is weighted.</p>
+<p>Samples do not very often match the populations that they represent.
+People from one region answer more often than others, people who
+identify with one gender less than others. Weighting a survey makes each
+respondent count for more or less within our calculations until the
+sample has the shares the real population is known to have.
+<code><a href="../reference/set_weights.html">set_weights()</a></code> from the ezrsurvey package takes those target
+shares once, and every later table is weighted.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -97,13 +99,16 @@ takes those target shares once, and every later table is weighted.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/use_dataset.html">use_dataset</a></span><span class="op">(</span><span class="va">podracing_survey</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/set_weights.html">set_weights</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"demo_gender"</span>, <span class="st">"Male"</span> <span class="op">=</span> <span class="fl">0.49</span>, <span class="st">"Female"</span> <span class="op">=</span> <span class="fl">0.49</span>, <span class="st">"Non-binary"</span> <span class="op">=</span> <span class="fl">0.02</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    variable <span class="op">=</span> <span class="st">"region"</span>,</span>
-<span>    <span class="st">"Asia"</span> <span class="op">=</span> <span class="fl">0.30</span>, <span class="st">"Europe"</span> <span class="op">=</span> <span class="fl">0.25</span>, <span class="st">"Latin America"</span> <span class="op">=</span> <span class="fl">0.15</span>,</span>
-<span>    <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.25</span>, <span class="st">"Oceania"</span> <span class="op">=</span> <span class="fl">0.05</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"demo_gender"</span>,</span>
+<span>               <span class="st">"Male"</span> <span class="op">=</span> <span class="fl">0.49</span>,</span>
+<span>               <span class="st">"Female"</span> <span class="op">=</span> <span class="fl">0.49</span>,</span>
+<span>               <span class="st">"Non-binary"</span> <span class="op">=</span> <span class="fl">0.02</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"region"</span>,</span>
+<span>               <span class="st">"Asia"</span> <span class="op">=</span> <span class="fl">0.30</span>,</span>
+<span>               <span class="st">"Europe"</span> <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>               <span class="st">"Latin America"</span> <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>               <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>               <span class="st">"Oceania"</span> <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Weighting on 2 variable(s): demo_gender, region. Design effect 2.24, effective n = 446 of 1000.</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">region</span><span class="op">)</span></span>
@@ -116,37 +121,41 @@ takes those target shares once, and every later table is weighted.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> North America   503    50    25</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Oceania          42     4     5</span></span></code></pre></div>
 <p><code>podracing_survey</code> is a practice dataset that comes with
-the package: 1,000 simulated fans of a racing series, one row per
-respondent. Half of them are from North America. Suppose the fans are in
-fact spread as the targets say. <code>pct</code> is the share in the
-sample, and <code>wpct</code> is the weighted share, which now equals
-the target.</p>
+the package. It holds the answers of 1,000 simulated fans of a racing
+series, with one row for each respondent. Half of these respondents are
+from North America. Let us suppose that the fans are in fact spread
+across the regions as the targets say. <code>pct</code> is the share of
+each region in the sample. <code>wpct</code> is the weighted share, and
+it now equals the target.</p>
 <div class="section level2">
 <h2 id="what-the-call-does">What the call does<a class="anchor" aria-label="anchor" href="#what-the-call-does"></a>
 </h2>
-<p>Each target names a column (<code>variable</code>) and the share
-every answer in it should have. With one column, a respondent’s weight
-is the target share divided by the share in the sample. With several
-columns no single division fits them all, so the weights are adjusted
-for one column after the other, round after round, until every column
-matches its targets. That is raking, also called rim weighting or
-iterative proportional fitting.</p>
-<p><code><a href="../reference/use_dataset.html">use_dataset()</a></code> names the table the session works on. With
-it set, <code><a href="../reference/set_weights.html">set_weights()</a></code> reports at once what the weighting
-costs (see below).</p>
-<p>Every answer that occurs in the column needs a share; a missing one
-is an error. Respondents with a blank in a weighting column keep their
-weight unadjusted for that column.</p>
+<p>Each target names a column (<code>variable</code>) and the share that
+every answer in that column should have. With one column, the weight of
+a respondent is the target share of their answer divided by the share of
+that answer in the sample. With several columns, no single division fits
+all of them. The weights are then adjusted for one column after the
+other, round after round, until every column matches its targets. This
+method is called raking. It is also known as rim weighting or iterative
+proportional fitting.</p>
+<p><code><a href="../reference/use_dataset.html">use_dataset()</a></code> names the table that we work on during the
+session. Once it is set, <code><a href="../reference/set_weights.html">set_weights()</a></code> reports straight
+away what the weighting costs us in precision (see below).</p>
+<p>Every answer that occurs in the column needs a share, and a missing
+share is an error. Respondents who left a weighting column blank keep
+their weight unadjusted for that column.</p>
 </div>
 <div class="section level2">
 <h2 id="every-later-table-is-weighted">Every later table is weighted<a class="anchor" aria-label="anchor" href="#every-later-table-is-weighted"></a>
 </h2>
 <p>Tables of percentages gain the <code>wpct</code> column.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span></span>
-<span>  <span class="va">podracing_survey</span>, <span class="va">satis_return</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikely"</span>, <span class="st">"Unlikely"</span>, <span class="st">"Not sure"</span>, <span class="st">"Likely"</span>, <span class="st">"Very likely"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span>,</span>
+<span>                levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikely"</span>,</span>
+<span>                           <span class="st">"Unlikely"</span>,</span>
+<span>                           <span class="st">"Not sure"</span>,</span>
+<span>                           <span class="st">"Likely"</span>,</span>
+<span>                           <span class="st">"Very likely"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 4</span></span></span>
 <span><span class="co">#&gt;   satis_return      n   pct  wpct</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -156,8 +165,8 @@ weight unadjusted for that column.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Likely          270    27    27</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Very likely     255    26    28</span></span></code></pre></div>
 <p>Other results are weighted in place. The Net Promoter Score is 12
-with the weights. <code>weights = FALSE</code> leaves them out for one
-call, and the score is 7.</p>
+with the weights. <code>weights = FALSE</code> leaves the weights out
+for one call, and the score is then 7.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_nps.html">calc_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 8</span></span></span>
@@ -177,22 +186,25 @@ weights in the same way.</p>
 <h2 id="what-the-weighting-costs">What the weighting costs<a class="anchor" aria-label="anchor" href="#what-the-weighting-costs"></a>
 </h2>
 <p>Weighted respondents no longer count equally, and that makes every
-result less precise. The message from <code><a href="../reference/set_weights.html">set_weights()</a></code> puts a
-number on it: a design effect of 2.24, and an effective sample size of
-446. The 1,000 weighted respondents are worth as much as 446 unweighted
-ones. Targets far from the sample cost the most: here Asia goes from 6%
-to 30%.</p>
+result less precise than it was before. The message from
+<code><a href="../reference/set_weights.html">set_weights()</a></code> puts a number on this loss. It reports a
+design effect of 2.24 and an effective sample size of 446. This means
+that our 1,000 weighted respondents are worth as much as 446 unweighted
+respondents. Targets that are far from the shares in the sample cost the
+most. Here people from Asia make up 6% of the sample and 30% of the
+target.</p>
 <p><code><a href="../reference/weight_vector.html">weight_vector()</a></code> returns the weight of each respondent,
-to look at or to keep as a column.</p>
+which we can look at or keep as a column.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">weights</span> <span class="op">=</span> <span class="fu"><a href="../reference/weight_vector.html">weight_vector</a></span><span class="op">(</span><span class="va">podracing_survey</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">weights</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
 <span><span class="co">#&gt;  0.2981  0.4365  0.5844  1.0000  0.9461  6.0755</span></span></code></pre></div>
-<p>The mean weight is always 1. The largest weight here is about 6: one
-such respondent counts as six. A few very large weights are a sign that
-a target group is too thin in the sample to carry its share.</p>
+<p>The mean weight is always 1. The largest weight here is about 6,
+which means that one such respondent counts as six people. A few very
+large weights are a sign that too few people from a target group are in
+the sample to carry the share of that group.</p>
 <p>The effective sample size is the squared sum of the weights divided
 by the sum of their squares.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -203,12 +215,13 @@ by the sum of their squares.</p>
 <h2 id="weights-for-one-call-only">Weights for one call only<a class="anchor" aria-label="anchor" href="#weights-for-one-call-only"></a>
 </h2>
 <p>Any of the tables takes a target in <code>weights</code> and uses it
-for that call alone, whatever the session holds.</p>
+for that call alone, whatever weights the session holds.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span></span>
-<span>  <span class="va">podracing_survey</span>, <span class="va">demo_gender</span>,</span>
-<span>  weights <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"demo_gender"</span>, <span class="st">"Male"</span> <span class="op">=</span> <span class="fl">0.49</span>, <span class="st">"Female"</span> <span class="op">=</span> <span class="fl">0.49</span>, <span class="st">"Non-binary"</span> <span class="op">=</span> <span class="fl">0.02</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>,</span>
+<span>                weights <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"demo_gender"</span>,</span>
+<span>                                       <span class="st">"Male"</span> <span class="op">=</span> <span class="fl">0.49</span>,</span>
+<span>                                       <span class="st">"Female"</span> <span class="op">=</span> <span class="fl">0.49</span>,</span>
+<span>                                       <span class="st">"Non-binary"</span> <span class="op">=</span> <span class="fl">0.02</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 4</span></span></span>
 <span><span class="co">#&gt;   demo_gender     n   pct  wpct</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -220,7 +233,7 @@ for that call alone, whatever the session holds.</p>
 <h2 id="switching-the-weights-off">Switching the weights off<a class="anchor" aria-label="anchor" href="#switching-the-weights-off"></a>
 </h2>
 <p><code><a href="../reference/weights_scheme.html">clear_weights()</a></code> removes the weights from the session,
-and <code><a href="../reference/weights_scheme.html">has_weights()</a></code> says whether any are set.</p>
+and <code><a href="../reference/weights_scheme.html">has_weights()</a></code> says whether any weights are set.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/weights_scheme.html">clear_weights</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -230,13 +243,15 @@ and <code><a href="../reference/weights_scheme.html">has_weights()</a></code> sa
 <div class="section level2">
 <h2 id="the-same-weights-by-hand">The same weights by hand<a class="anchor" aria-label="anchor" href="#the-same-weights-by-hand"></a>
 </h2>
-<p>For one column the weight is the target share divided by the share in
-the sample. The package returns the same numbers.</p>
+<p>For one column, the weight is the target share divided by the share
+in the sample. The package returns the same numbers as our calculation
+by hand.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">targets</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Asia"</span> <span class="op">=</span> <span class="fl">0.30</span>, <span class="st">"Europe"</span> <span class="op">=</span> <span class="fl">0.25</span>, <span class="st">"Latin America"</span> <span class="op">=</span> <span class="fl">0.15</span>,</span>
-<span>  <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.25</span>, <span class="st">"Oceania"</span> <span class="op">=</span> <span class="fl">0.05</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">targets</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Asia"</span> <span class="op">=</span> <span class="fl">0.30</span>,</span>
+<span>            <span class="st">"Europe"</span> <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>            <span class="st">"Latin America"</span> <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>            <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>            <span class="st">"Oceania"</span> <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
 <span><span class="va">in_sample</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/proportions.html" class="external-link">prop.table</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">podracing_survey</span><span class="op">$</span><span class="va">region</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">targets</span> <span class="op">/</span> <span class="va">in_sample</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">targets</span><span class="op">)</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span>
@@ -253,10 +268,10 @@ the sample. The package returns the same numbers.</p>
 <div class="section level2">
 <h2 id="checking-the-result">Checking the result<a class="anchor" aria-label="anchor" href="#checking-the-result"></a>
 </h2>
-<p>Two things show whether the weighting worked. The weighted shares of
-each weighting column equal its targets, as in the first table. And the
-weights have a mean of 1, so the weighted number of respondents is the
-number of rows.</p>
+<p>Two things show us whether the weighting worked. First, the weighted
+shares of each weighting column equal its targets, as in the first
+table. Second, the weights have a mean of 1, so the weighted number of
+respondents is the number of rows.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">weights</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 1</span></span>
@@ -264,9 +279,10 @@ number of rows.</p>
 <span><span class="co">#&gt; [1] 1000</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">podracing_survey</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 1000</span></span></code></pre></div>
-<p>The weights correct the shares of the columns named in the targets
-and nothing else. A sample drawn in strata or clusters needs a
-design-based analysis, for which the survey package is the tool.</p>
+<p>The weights correct the shares of the columns that are named in the
+targets, and they correct nothing else. A sample that was drawn in
+strata or clusters needs a design-based analysis, and the survey package
+is the tool for that.</p>
 </div>
 <div class="section level2">
 <h2 id="where-to-next">Where to next<a class="anchor" aria-label="anchor" href="#where-to-next"></a>

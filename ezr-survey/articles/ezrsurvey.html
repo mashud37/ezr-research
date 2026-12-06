@@ -50,10 +50,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -86,11 +86,12 @@
 
     
     
-<p><code>ezrsurvey</code> turns the things consumer-survey analysts do
-over and over into single-line helpers. This vignette walks through a
-typical analysis of the bundled <code>podracing_survey</code> dataset:
-from raw answers to percentages, models, diagnostics and a chart you
-could drop on a slide.</p>
+<p><code>ezrsurvey</code> turns the tasks that analysts of consumer
+surveys do over and over again into helpers of a single line. This
+vignette walks through a typical analysis of the
+<code>podracing_survey</code> dataset, which comes with the package. We
+go from the raw answers to percentages, models, diagnostics and a chart
+that could go on a slide.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mashud37.github.io/ezr-research/ezr-survey/">ezrsurvey</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; Loading required package: dplyr</span></span>
@@ -111,9 +112,11 @@ could drop on a slide.</p>
 <div class="section level2">
 <h2 id="the-data">The data<a class="anchor" aria-label="anchor" href="#the-data"></a>
 </h2>
-<p><code>podracing_survey</code> is 1,000 simulated respondents with
-demographics, a 0–10 NPS question, worded feature ratings, multi-select
-motivations, brand questions and open-text comments.</p>
+<p><code>podracing_survey</code> holds the answers of 1,000 simulated
+respondents. It has demographics, a recommendation question that people
+answer from 0 to 10, ratings of features in words, a
+check-all-that-apply question about motivations, questions about brands
+and comments in open text.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">podracing_survey</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"respondent_id"</span>, <span class="st">"demo_gender"</span>, <span class="st">"demo_age"</span>, <span class="st">"nps_value"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1,000 × 4</span></span></span>
@@ -132,12 +135,12 @@ motivations, brand questions and open-text comments.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 990 more rows</span></span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="percentages-without-the-countmutatepivot_wider-dance">Percentages without the
-<code>count</code>/<code>mutate</code>/<code>pivot_wider</code>
-dance<a class="anchor" aria-label="anchor" href="#percentages-without-the-countmutatepivot_wider-dance"></a>
+<h2 id="percentages-without-count-mutate-and-pivot_wider">Percentages without <code>count()</code>, <code>mutate()</code> and
+<code>pivot_wider()</code><a class="anchor" aria-label="anchor" href="#percentages-without-count-mutate-and-pivot_wider"></a>
 </h2>
-<p><code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> is the workhorse: counts, percentages
-and ordering in one call.</p>
+<p><code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> is the function that we use most. It
+gives the counts, the percentages and the order of the answers in one
+call.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
@@ -146,8 +149,8 @@ and ordering in one call.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Male          525    55</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Female        399    42</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Non-binary     27     3</span></span></code></pre></div>
-<p>Group with <code>by</code>, and pivot to a wide cross-tab with
-<code>wide = TRUE</code>:</p>
+<p><code>by</code> splits the respondents into groups, and
+<code>wide = TRUE</code> turns the result into a wide cross-tab.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span>, by <span class="op">=</span> <span class="va">region</span>, wide <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 6</span></span></span>
@@ -158,12 +161,15 @@ and ordering in one call.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Latin America     30         21       11            28              10</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> North America     26         24       17            24               8</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Oceania           31         12       24            24              10</span></span></code></pre></div>
-<p>Check-all-that-apply questions live in a block of columns sharing a
-prefix; <code><a href="../reference/calc_percentage_multi.html">calc_percentage_multi()</a></code> handles the per-respondent
-denominator for you:</p>
+<p>A check-all-that-apply question lives in a block of columns, and the
+names of these columns start in the same way.
+<code><a href="../reference/calc_percentage_multi.html">calc_percentage_multi()</a></code> works out each percentage on the
+respondents who ticked at least one option, so we do not have to do that
+ourselves.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage_multi.html">calc_percentage_multi</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="st">"motivations_"</span>,</span>
-<span>                      id <span class="op">=</span> <span class="va">respondent_id</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
+<span>                      id <span class="op">=</span> <span class="va">respondent_id</span>,</span>
+<span>                      sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
 <span><span class="co">#&gt;   option        n   pct</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -172,27 +178,30 @@ denominator for you:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> social      437    45</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> tradition   349    36</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> betting     295    30</span></span></code></pre></div>
-<p>Spreadsheet exports, Google Forms among them, instead pack every
-answer a respondent ticked into a single cell. The same function
-recognises that shape and separates the answers, so you do not have to
-reshape anything first:</p>
+<p>Spreadsheet exports, with Google Forms among them, put every answer
+that a respondent ticked into a single cell instead. The same function
+recognises that shape and separates the answers, so we do not have to
+reshape anything first.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">packed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  respondent <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
-<span>  motivations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Speed; Drivers"</span>, <span class="st">"Speed"</span>, <span class="st">""</span>, <span class="st">"Betting; Speed"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">packed</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>respondent <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
+<span>                    motivations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Speed; Drivers"</span>,</span>
+<span>                                    <span class="st">"Speed"</span>,</span>
+<span>                                    <span class="st">""</span>,</span>
+<span>                                    <span class="st">"Betting; Speed"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/calc_percentage_multi.html">calc_percentage_multi</a></span><span class="op">(</span><span class="va">packed</span>, <span class="st">"motivations"</span>, id <span class="op">=</span> <span class="va">respondent</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/calc_percentage_multi.html">calc_percentage_multi</a></span><span class="op">(</span><span class="va">packed</span>, <span class="st">"motivations"</span>,</span>
+<span>                      id <span class="op">=</span> <span class="va">respondent</span>,</span>
+<span>                      sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
 <span><span class="co">#&gt;   option      n   pct</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Speed       3   100</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Betting     1    33</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Drivers     1    33</span></span></code></pre></div>
-<p>Note the denominator: three respondents ticked something, so “Speed”
-is 3 of 3. When you need those answers as columns rather than as a
-table, for a crosstab or a filter, <code><a href="../reference/split_multi.html">split_multi()</a></code> widens
-them:</p>
+<p>Note what the percentages are out of. Three respondents ticked
+something, so “Speed” is 3 of 3. Sometimes we need those answers as
+columns and not as a table, for example for a crosstab or a filter.
+<code><a href="../reference/split_multi.html">split_multi()</a></code> then turns them into columns.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/split_multi.html">split_multi</a></span><span class="op">(</span><span class="va">packed</span>, <span class="va">motivations</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 5</span></span></span>
@@ -207,17 +216,19 @@ them:</p>
 <div class="section level2">
 <h2 id="reusable-level-orders">Reusable level orders<a class="anchor" aria-label="anchor" href="#reusable-level-orders"></a>
 </h2>
-<p>Rather than retyping <code>levels = c(...)</code>, register an order
-once and link it to a variable; <code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> then
-applies it automatically.</p>
+<p>We do not have to retype <code>levels = c(...)</code> every time. We
+register an order once and link it to a variable, and
+<code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> then applies that order by itself.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/register_order.html">register_order</a></span><span class="op">(</span></span>
-<span>  <span class="st">"education"</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Primary or less"</span>, <span class="st">"Lower secondary"</span>, <span class="st">"Upper secondary"</span>,</span>
-<span>             <span class="st">"Short-cycle tertiary"</span>, <span class="st">"Bachelor or equivalent"</span>,</span>
-<span>             <span class="st">"Master or equivalent"</span>, <span class="st">"Doctoral or equivalent"</span><span class="op">)</span>,</span>
-<span>  vars <span class="op">=</span> <span class="st">"demo_edu"</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/register_order.html">register_order</a></span><span class="op">(</span><span class="st">"education"</span>,</span>
+<span>               levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Primary or less"</span>,</span>
+<span>                          <span class="st">"Lower secondary"</span>,</span>
+<span>                          <span class="st">"Upper secondary"</span>,</span>
+<span>                          <span class="st">"Short-cycle tertiary"</span>,</span>
+<span>                          <span class="st">"Bachelor or equivalent"</span>,</span>
+<span>                          <span class="st">"Master or equivalent"</span>,</span>
+<span>                          <span class="st">"Doctoral or equivalent"</span><span class="op">)</span>,</span>
+<span>               vars <span class="op">=</span> <span class="st">"demo_edu"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_edu</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 3</span></span></span>
@@ -234,6 +245,8 @@ applies it automatically.</p>
 <div class="section level2">
 <h2 id="net-promoter-score">Net Promoter Score<a class="anchor" aria-label="anchor" href="#net-promoter-score"></a>
 </h2>
+<p><code><a href="../reference/calc_nps.html">calc_nps()</a></code> works out the Net Promoter Score from the
+recommendation question, and <code><a href="../reference/plot_nps.html">plot_nps()</a></code> draws it.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_nps.html">calc_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 8</span></span></span>
@@ -246,15 +259,18 @@ applies it automatically.</p>
 <p><img src="ezrsurvey_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="672"></p>
 </div>
 <div class="section level2">
-<h2 id="importance-performance">Importance / performance<a class="anchor" aria-label="anchor" href="#importance-performance"></a>
+<h2 id="importance-and-performance">Importance and performance<a class="anchor" aria-label="anchor" href="#importance-and-performance"></a>
 </h2>
-<p><code><a href="../reference/ipm_model.html">ipm_model()</a></code> combines driver importance (by default,
-relative weights against the NPS score) with feature performance;
-<code><a href="../reference/plot_ipm.html">plot_ipm()</a></code> draws the matrix. Pass
-<code>method = "forest"</code> for a random-forest cross-check, which
-sees non-linear effects that relative weights cannot.</p>
+<p><code><a href="../reference/ipm_model.html">ipm_model()</a></code> combines how important each feature is with
+how well people rate it. Unless we say otherwise, the importance comes
+from relative weights against the recommendation score.
+<code><a href="../reference/plot_ipm.html">plot_ipm()</a></code> draws the two against each other.
+<code>method = "forest"</code> runs a random forest as a second check. A
+random forest also sees effects that are not straight lines, which
+relative weights cannot see.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ipm_model.html">ipm_model</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span>, <span class="st">"ratings_"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">model</span> <span class="op">=</span> <span class="fu"><a href="../reference/ipm_model.html">ipm_model</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span>, <span class="st">"ratings_"</span><span class="op">)</span></span>
+<span></span>
 <span><span class="va">model</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
 <span><span class="co">#&gt;   feature    importance performance perf_class</span></span>
@@ -269,13 +285,13 @@ sees non-linear effects that relative weights cannot.</p>
 <div class="section level2">
 <h2 id="comparing-two-events">Comparing two events<a class="anchor" aria-label="anchor" href="#comparing-two-events"></a>
 </h2>
-<p>For event surveys you often compare this wave with the last.
-<code><a href="../reference/compare_values.html">compare_values()</a></code> computes the differences and
-<code><a href="../reference/plot_diff.html">plot_diff()</a></code> draws the change chart.</p>
+<p>In event surveys we often compare this wave with the last one.
+<code><a href="../reference/compare_values.html">compare_values()</a></code> works out the differences, and
+<code><a href="../reference/plot_diff.html">plot_diff()</a></code> draws the chart of the changes.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">previous</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">model</span>, performance <span class="op">=</span> <span class="va">performance</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.3</span>, <span class="op">-</span><span class="fl">.1</span>, <span class="fl">.2</span>, <span class="fl">0</span>, <span class="fl">.1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in performance - c(0.3, -0.1, 0.2, 0, 0.1): longer object length is not</span></span>
-<span><span class="co">#&gt; a multiple of shorter object length</span></span>
+<code class="sourceCode R"><span><span class="va">changes</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.3</span>, <span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0</span>, <span class="fl">0.1</span>, <span class="fl">0.3</span><span class="op">)</span></span>
+<span><span class="va">previous</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">model</span>, performance <span class="op">=</span> <span class="va">performance</span> <span class="op">-</span> <span class="va">changes</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu"><a href="../reference/compare_values.html">compare_values</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">previous</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/plot_diff.html">plot_diff</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ezrsurvey_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="672"></p>
@@ -283,9 +299,10 @@ sees non-linear effects that relative weights cannot.</p>
 <div class="section level2">
 <h2 id="how-precise-is-it">How precise is it?<a class="anchor" aria-label="anchor" href="#how-precise-is-it"></a>
 </h2>
-<p><code><a href="../reference/diagnose.html">diagnose()</a></code> reports the standard error, relative standard
-error and margin of error for any column – numeric (point) or
-categorical (proportion).</p>
+<p><code><a href="../reference/diagnose.html">diagnose()</a></code> reports the standard error, the relative
+standard error and the margin of error for any column. For a column of
+numbers it reports them for the mean. For a column of answers in words
+it reports them for a share.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/diagnose.html">diagnose</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, <span class="va">nps_value</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 10</span></span></span>
@@ -293,10 +310,10 @@ categorical (proportion).</p>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> demo_gender prop  ppt      951   951    55.2   1.61  2.92  3.16 high precision</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> nps_value   mean  points  <span style="text-decoration: underline;">1</span>000  <span style="text-decoration: underline;">1</span>000     7.56  0.06  0.74  0.11 high precision</span></span></code></pre></div>
-<p>For a one-shot, plain-language read on the whole study,
-<code><a href="../reference/precision_summary.html">precision_summary()</a></code> picks the point-scale and proportion
-variables for you and writes the bullet points you would otherwise
-hand-craft for a report appendix:</p>
+<p><code><a href="../reference/precision_summary.html">precision_summary()</a></code> gives us a reading of the whole
+study in plain language in one call. It picks the rating variables and
+the share variables by itself. It writes the bullet points that we would
+otherwise write by hand for the appendix of a report.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/precision_summary.html">precision_summary</a></span><span class="op">(</span><span class="va">podracing_survey</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Survey precision summary</span></span>
@@ -307,19 +324,18 @@ hand-craft for a report appendix:</p>
 <div class="section level3">
 <h3 id="why-relative-standard-error">Why relative standard error?<a class="anchor" aria-label="anchor" href="#why-relative-standard-error"></a>
 </h3>
-<p>A standard error on its own is hard to judge – is <code>±0.05</code>
-good? It depends on the scale. The <strong>relative standard
-error</strong> (RSE) divides the standard error by the estimate, so
-precision becomes comparable across a 1–5 rating and a percentage alike.
-Rating estimates by their RSE is the approach national statistical
-agencies use to decide whether a number is solid enough to publish. The
-<a href="https://www.abs.gov.au/statistics/microdata-tablebuilder/tablebuilder/confidentiality-and-relative-standard-error" class="external-link">Australian
+<p>A standard error by itself is hard to judge. Whether
+<code>±0.05</code> is good depends on the scale. The <strong>relative
+standard error</strong> (RSE) divides the standard error by the
+estimate, and this makes precision comparable between a rating from 1 to
+5 and a percentage. National statistical agencies rate estimates by
+their RSE to decide whether a number is solid enough to publish. The <a href="https://www.abs.gov.au/statistics/microdata-tablebuilder/tablebuilder/confidentiality-and-relative-standard-error" class="external-link">Australian
 Bureau of Statistics</a>, for example, treats an RSE of 25% or more as
-not reliable for most purposes, marks estimates between 25% and 50% with
-an asterisk as ones to use with caution, and suppresses anything above
-50%. ezrsurvey keeps that 25% boundary and adds tighter bands below it,
-because in consumer-survey work the question is usually which of several
-adequately precise numbers to lead with:</p>
+not reliable for most purposes. It marks estimates between 25% and 50%
+with an asterisk as ones to use with caution, and it suppresses anything
+above 50%. ezrsurvey keeps that boundary of 25% and adds tighter bands
+below it. In consumer survey work the question is usually which of
+several adequately precise numbers we should lead with.</p>
 <table class="table">
 <thead><tr class="header">
 <th>RSE</th>
@@ -348,41 +364,43 @@ adequately precise numbers to lead with:</p>
 </tr>
 </tbody>
 </table>
-<p>For proportions, the margin of error is widest at a 50/50 split
-(<code>sqrt(0.5 * 0.5 / n)</code>), so a single worst-case
-<code>±</code> percentage-point figure at your achieved sample size
-bounds every percentage in the study – which is why
+<p>For shares, the margin of error is widest at a split of 50/50
+(<code>sqrt(0.5 * 0.5 / n)</code>). A single worst-case figure in
+percentage points at the sample size that we achieved is therefore a
+ceiling for every percentage in the study. That is why
 <code><a href="../reference/precision_summary.html">precision_summary()</a></code> reports it.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="saving-and-exporting">Saving and exporting<a class="anchor" aria-label="anchor" href="#saving-and-exporting"></a>
 </h2>
-<p>Every table and plot has a one-line, pipe-friendly save that writes
-the file you name. A path with a folder in it
-(<code>"tables/gender.xlsx"</code>) creates the folder;
-<code>ezrsurvey_options(output_dir = "outputs")</code> collects bare
-names in one folder.</p>
+<p>Every table and plot can be saved in one line at the end of a pipe,
+and the file that we name is written. A path with a folder in it
+(<code>"tables/gender.xlsx"</code>) creates the folder.
+<code>ezrsurvey_options(output_dir = "outputs")</code> collects the file
+names that have no folder in one folder.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="../reference/save_data.html">save_data</a></span><span class="op">(</span><span class="st">"gender.xlsx"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot_nps.html">plot_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="../reference/save_plot.html">save_plot</a></span><span class="op">(</span><span class="st">"nps.png"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/save_data.html">save_data</a></span><span class="op">(</span><span class="st">"gender.xlsx"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># several tables, one tab each</span></span>
-<span><span class="fu"><a href="../reference/export_xlsx.html">export_xlsx</a></span><span class="op">(</span></span>
-<span>  gender <span class="op">=</span> <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span>,</span>
-<span>  job    <span class="op">=</span> <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_job</span><span class="op">)</span>,</span>
-<span>  path   <span class="op">=</span> <span class="st">"summary.xlsx"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/plot_nps.html">plot_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/save_plot.html">save_plot</a></span><span class="op">(</span><span class="st">"nps.png"</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/export_xlsx.html">export_xlsx()</a></code> writes several tables into one file, with
+one tab for each table.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/export_xlsx.html">export_xlsx</a></span><span class="op">(</span>gender <span class="op">=</span> <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span>,</span>
+<span>            job <span class="op">=</span> <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_job</span><span class="op">)</span>,</span>
+<span>            path <span class="op">=</span> <span class="st">"summary.xlsx"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="where-to-next">Where to next<a class="anchor" aria-label="anchor" href="#where-to-next"></a>
 </h2>
 <ul>
-<li>Set persistent defaults with <code><a href="../reference/ezrsurvey_options.html">ezrsurvey_options()</a></code> and a
+<li>Set defaults that last with <code><a href="../reference/ezrsurvey_options.html">ezrsurvey_options()</a></code> and a
 profile (<code><a href="../reference/use_ezrsurvey_profile.html">use_ezrsurvey_profile()</a></code>).</li>
-<li>Build a deck with <code><a href="../reference/report_deck.html">report_deck()</a></code> or scaffold a Quarto
+<li>Build a deck with <code><a href="../reference/report_deck.html">report_deck()</a></code>, or start a Quarto
 report with <code><a href="../reference/scaffold_report.html">scaffold_report()</a></code>.</li>
-<li>Draft the narrative around the tables with the companion
+<li>Draft the text around the tables with the companion
 <code>ezrintelligence</code> package.</li>
 </ul>
 </div>

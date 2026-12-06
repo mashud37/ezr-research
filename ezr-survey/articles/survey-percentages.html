@@ -48,10 +48,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -84,11 +84,12 @@
 
     
     
-<p>The first thing asked of any survey question is what share of
-respondents gave each answer. <code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> from the
-ezrsurvey package answers that in one line. It counts each answer,
-leaves out blanks and “Prefer not to answer”, and returns a frequency
-table: the counts beside the percentages.</p>
+<p>The first thing that we want to know about any survey question is
+what share of the respondents gave each answer.
+<code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> from the ezrsurvey package answers that
+in one line. It counts each answer and leaves out blanks and “Prefer not
+to answer”. It returns a frequency table, which shows the counts beside
+the percentages.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -102,15 +103,16 @@ table: the counts beside the percentages.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Male          525    55</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Non-binary     27     3</span></span></code></pre></div>
 <p><code>podracing_survey</code> is a practice dataset that comes with
-the package: 1,000 simulated fans of a racing series, one row per
-respondent. <code>n</code> is the number of respondents who gave each
-answer. <code>pct</code> is their share, in percent, of everyone who
-answered the question.</p>
+the package. It holds the answers of 1,000 simulated fans of a racing
+series, with one row for each respondent. <code>n</code> is the number
+of respondents who gave each answer. <code>pct</code> is their share, in
+percent, of everyone who answered the question.</p>
 <div class="section level2">
 <h2 id="with-your-own-data">With your own data<a class="anchor" aria-label="anchor" href="#with-your-own-data"></a>
 </h2>
-<p>Any table with one row per respondent works. Read the file, then name
-the table and the column that holds the question.</p>
+<p>Any table that has one row for each respondent works. We read the
+file first, and then we name the table and the column that holds the
+question.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">answers</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="st">"my-survey.csv"</span><span class="op">)</span></span>
 <span></span>
@@ -119,8 +121,8 @@ the table and the column that holds the question.</p>
 <div class="section level2">
 <h2 id="largest-answer-first">Largest answer first<a class="anchor" aria-label="anchor" href="#largest-answer-first"></a>
 </h2>
-<p><code>sort = "desc"</code> puts the most common answer at the top,
-and <code>sort = "asc"</code> at the bottom.</p>
+<p><code>sort = "desc"</code> puts the most common answer at the top of
+the table, and <code>sort = "asc"</code> puts it at the bottom.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_job</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
@@ -135,14 +137,17 @@ and <code>sort = "asc"</code> at the bottom.</p>
 <div class="section level2">
 <h2 id="answers-in-the-order-of-the-scale">Answers in the order of the scale<a class="anchor" aria-label="anchor" href="#answers-in-the-order-of-the-scale"></a>
 </h2>
-<p>Answers stored as text come out in alphabetical order, which puts
-“Very likely” after “Unlikely”. <code>levels</code> gives the order they
-should appear in.</p>
+<p>Answers that are stored as text come out in alphabetical order, and
+that puts “Very likely” after “Unlikely”. <code>levels</code> gives the
+order in which the answers should appear.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span></span>
-<span>  <span class="va">podracing_survey</span>, <span class="va">satis_return</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikely"</span>, <span class="st">"Unlikely"</span>, <span class="st">"Not sure"</span>, <span class="st">"Likely"</span>, <span class="st">"Very likely"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">scale</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikely"</span>,</span>
+<span>          <span class="st">"Unlikely"</span>,</span>
+<span>          <span class="st">"Not sure"</span>,</span>
+<span>          <span class="st">"Likely"</span>,</span>
+<span>          <span class="st">"Very likely"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span>, levels <span class="op">=</span> <span class="va">scale</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
 <span><span class="co">#&gt;   satis_return      n   pct</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -157,9 +162,9 @@ should appear in.</p>
 <div class="section level2">
 <h2 id="leaving-an-answer-out">Leaving an answer out<a class="anchor" aria-label="anchor" href="#leaving-an-answer-out"></a>
 </h2>
-<p><code>drop</code> removes an answer before counting. The percentages
-are then worked out again on the respondents who remain (re-based), so
-they still add up to 100.</p>
+<p><code>drop</code> removes an answer before the counting. The
+percentages are then worked out again on the respondents who remain, so
+they still add up to 100. This is called re-basing.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_job</span>, drop <span class="op">=</span> <span class="st">"Unemployed"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 3</span></span></span>
@@ -174,9 +179,10 @@ they still add up to 100.</p>
 <h2 id="blanks-and-prefer-not-to-answer">Blanks and “Prefer not to answer”<a class="anchor" aria-label="anchor" href="#blanks-and-prefer-not-to-answer"></a>
 </h2>
 <p>Empty cells and non-answers such as “Prefer not to answer” are left
-out unless you ask for them. In the practice data 49 of the 1,000
-respondents gave no gender, which is why the first table counts 951
-people. <code>na_rm = FALSE</code> keeps them in.</p>
+out unless we ask for them. In the practice data, 49 of the 1,000
+respondents gave no gender, and that is why the first table counts 951
+people. <code>na_rm = FALSE</code> keeps these respondents in the
+table.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, na_rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
@@ -187,10 +193,10 @@ people. <code>na_rm = FALSE</code> keeps them in.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> <span style="color: #949494;">"</span>Male<span style="color: #949494;">"</span>                   525    52</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> <span style="color: #949494;">"</span>Non-binary<span style="color: #949494;">"</span>              27     3</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> <span style="color: #949494;">"</span>Prefer not to answer<span style="color: #949494;">"</span>    17     2</span></span></code></pre></div>
-<p>This is also the table a hand-written <code><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count()</a></code> and
-<code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code> gives, because those count a blank as an answer of
-its own. “Male” then reads 52% where the share among those who answered
-is 55%.</p>
+<p>This is also the table that a hand-written <code><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count()</a></code> and
+<code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code> gives us, because those functions count a blank as
+an answer of its own. “Male” then reads 52%, while the share among the
+people who answered is 55%.</p>
 </div>
 <div class="section level2">
 <h2 id="decimal-places">Decimal places<a class="anchor" aria-label="anchor" href="#decimal-places"></a>
@@ -210,15 +216,14 @@ the number of decimal places.</p>
 <h2 id="percentages-within-groups">Percentages within groups<a class="anchor" aria-label="anchor" href="#percentages-within-groups"></a>
 </h2>
 <p><code>by</code> splits the respondents into groups and works out the
-percentages inside each one, so every group adds up to 100. With
-<code>wide = TRUE</code> the result has one row per group and one column
-per answer, the shape of a table on a slide.</p>
+percentages inside each group, so that every group adds up to 100. With
+<code>wide = TRUE</code> the result has one row for each group and one
+column for each answer, which is the shape of a table on a slide.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span></span>
-<span>  <span class="va">podracing_survey</span>, <span class="va">satis_return</span>,</span>
-<span>  by <span class="op">=</span> <span class="va">region</span>, wide <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikely"</span>, <span class="st">"Unlikely"</span>, <span class="st">"Not sure"</span>, <span class="st">"Likely"</span>, <span class="st">"Very likely"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span>,</span>
+<span>                by <span class="op">=</span> <span class="va">region</span>,</span>
+<span>                wide <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                levels <span class="op">=</span> <span class="va">scale</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 6</span></span></span>
 <span><span class="co">#&gt;   region        `Very unlikely` Unlikely `Not sure` Likely `Very likely`</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -231,8 +236,8 @@ per answer, the shape of a table on a slide.</p>
 <div class="section level2">
 <h2 id="percentages-for-part-of-the-sample">Percentages for part of the sample<a class="anchor" aria-label="anchor" href="#percentages-for-part-of-the-sample"></a>
 </h2>
-<p>To look at some of the respondents only, <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code> them
-first and pass the result on with the pipe (<code>%&gt;%</code>).
+<p>To look at only some of the respondents, we <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code>
+them first and pass the result on with the pipe (<code>%&gt;%</code>).
 <code><a href="https://mashud37.github.io/ezr-research/ezr-survey/">library(ezrsurvey)</a></code> loads dplyr, so <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code> is
 ready to use.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -262,28 +267,27 @@ by commas.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Not in labour force    13    11</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Unemployed             13    11</span></span></code></pre></div>
 <p>The <code>n</code> column shows how many respondents are left. In a
-small group each percentage rests on few people: here 13 respondents
-make 11%.</p>
+small group, each percentage rests on only a few people. Here 13
+respondents make 11%.</p>
 </div>
 <div class="section level2">
 <h2 id="weighted-percentages">Weighted percentages<a class="anchor" aria-label="anchor" href="#weighted-percentages"></a>
 </h2>
-<p>When the sample does not match the population, the answers can be
-weighted. Half of the respondents in the practice data are from North
-America. Suppose the fans are in fact spread across the regions as
-below. <code>weights</code> takes those target shares, and the table
-gains a <code>wpct</code> column, the weighted percentage, beside the
-plain one.</p>
+<p>When the sample does not match the population, we can weight the
+answers. Half of the respondents in the practice data are from North
+America. Let us suppose that the fans are in fact spread across the
+regions as below. <code>weights</code> takes those target shares. The
+table gains a <code>wpct</code> column, which holds the weighted
+percentage beside the plain one.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span></span>
-<span>  <span class="va">podracing_survey</span>, <span class="va">satis_return</span>,</span>
-<span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very unlikely"</span>, <span class="st">"Unlikely"</span>, <span class="st">"Not sure"</span>, <span class="st">"Likely"</span>, <span class="st">"Very likely"</span><span class="op">)</span>,</span>
-<span>  weights <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    variable <span class="op">=</span> <span class="st">"region"</span>,</span>
-<span>    <span class="st">"Asia"</span> <span class="op">=</span> <span class="fl">0.30</span>, <span class="st">"Europe"</span> <span class="op">=</span> <span class="fl">0.25</span>, <span class="st">"Latin America"</span> <span class="op">=</span> <span class="fl">0.15</span>,</span>
-<span>    <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.25</span>, <span class="st">"Oceania"</span> <span class="op">=</span> <span class="fl">0.05</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span>,</span>
+<span>                levels <span class="op">=</span> <span class="va">scale</span>,</span>
+<span>                weights <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"region"</span>,</span>
+<span>                                       <span class="st">"Asia"</span> <span class="op">=</span> <span class="fl">0.30</span>,</span>
+<span>                                       <span class="st">"Europe"</span> <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>                                       <span class="st">"Latin America"</span> <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>                                       <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>                                       <span class="st">"Oceania"</span> <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 4</span></span></span>
 <span><span class="co">#&gt;   satis_return      n   pct  wpct</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -293,15 +297,15 @@ plain one.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Likely          270    27    27</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Very likely     255    26    28</span></span></code></pre></div>
 <p>“Very likely” rises from 26% to 28%. Respondents from Asia are few in
-the sample and keener to return, and they now count for more.
-<code><a href="../reference/set_weights.html">set_weights()</a></code> stores the shares once, so that every later
-table is weighted.</p>
+the sample and are keener to return than others, and they now count for
+more. <code><a href="../reference/set_weights.html">set_weights()</a></code> stores the shares once, so that every
+later table is weighted.</p>
 </div>
 <div class="section level2">
 <h2 id="several-questions-at-once">Several questions at once<a class="anchor" aria-label="anchor" href="#several-questions-at-once"></a>
 </h2>
 <p><code><a href="../reference/calc_percentage_batch.html">calc_percentage_batch()</a></code> takes any number of questions
-and stacks their tables, with a column saying which question each row
+and stacks their tables, with a column that says which question each row
 belongs to.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage_batch.html">calc_percentage_batch</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, <span class="va">demo_job</span><span class="op">)</span></span>
@@ -330,10 +334,10 @@ the direction of the bars and wraps long labels.</p>
 <div class="section level2">
 <h2 id="saving-the-table">Saving the table<a class="anchor" aria-label="anchor" href="#saving-the-table"></a>
 </h2>
-<p><code><a href="../reference/save_data.html">save_data()</a></code> writes the table to the file you name. The
-ending of the name sets the format: <code>.xlsx</code> for Excel (this
-needs the writexl package), <code>.csv</code> for a plain text
-table.</p>
+<p><code><a href="../reference/save_data.html">save_data()</a></code> writes the table to the file that we name.
+The ending of the file name sets the format. <code>.xlsx</code> gives an
+Excel file (this needs the writexl package), and <code>.csv</code> gives
+a plain text table.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/save_data.html">save_data</a></span><span class="op">(</span><span class="st">"gender.xlsx"</span><span class="op">)</span></span></code></pre></div>
@@ -341,10 +345,10 @@ table.</p>
 <div class="section level2">
 <h2 id="checking-the-result">Checking the result<a class="anchor" aria-label="anchor" href="#checking-the-result"></a>
 </h2>
-<p>Two sums show whether a table can be trusted. The percentages add up
-to 100 (99 or 101 can happen through rounding), and the counts add up to
-the number of respondents who answered, which is never more than the
-number of rows.</p>
+<p>Two sums show us whether we can trust a table. The percentages add up
+to 100 (99 or 101 can happen through rounding). The counts add up to the
+number of respondents who answered, and that number is never more than
+the number of rows.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">=</span> <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span></span>
 <span></span>

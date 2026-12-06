@@ -1,7 +1,8 @@
 # How to calculate the margin of error for a survey percentage in R
 
-A survey asks a sample, so each percentage would come out a little
-differently with another sample. The margin of error says by how much.
+A survey asks a sample of people and not everyone. Each percentage would
+therefore come out a little differently if we asked another sample. The
+margin of error tells us by how much.
 [`diagnose()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/diagnose.md)
 from the ezrsurvey package works it out in one line.
 
@@ -24,26 +25,28 @@ diagnose(podracing_survey, demo_gender)
 #> 1 demo_gender prop  ppt     951   951     55.2  1.61  2.92  3.16 high precision
 ```
 
-`podracing_survey` is a practice dataset that comes with the package:
-1,000 simulated fans of a racing series, one row per respondent. The row
-reads: of the 951 respondents who gave their gender (`n`), 55.2% gave
-the most common answer (`estimate`), and the margin of error (`moe`) is
-3.16 percentage points. With 95% confidence the share among all fans
-lies between 52.0% and 58.4%.
+`podracing_survey` is a practice dataset that comes with the package. It
+holds the answers of 1,000 simulated fans of a racing series, with one
+row for each respondent. The row reads as follows. Of the 951
+respondents who gave their gender (`n`), 55.2% gave the most common
+answer (`estimate`). The margin of error (`moe`) is 3.16 percentage
+points. With 95% confidence, the share among all fans lies between 52.0%
+and 58.4%.
 
-`se` is the standard error, the margin before it is multiplied by 1.96.
-`rse` is the relative standard error: the standard error in percent of
-the estimate. `precision` puts the relative standard error into words.
+`se` is the standard error, which is the margin before it is multiplied
+by 1.96. `rse` is the relative standard error, which is the standard
+error in percent of the estimate. `precision` puts the relative standard
+error into words.
 
 For a question with answers in words, the estimate is always the share
 of the most common answer.
 
 ## From a percentage and a sample size
 
-For a percentage taken from a report, two numbers are enough: the
-percentage and the number of respondents behind it.
+For a percentage that we take from a report, two numbers are enough. We
+need the percentage and the number of respondents behind it.
 [`se_prop()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/se_prop.md)
-gives the standard error and
+gives the standard error, and
 [`margin_of_error()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/margin_of_error.md)
 turns it into the margin. `pctp = TRUE` asks for percentage points.
 
@@ -53,7 +56,7 @@ margin_of_error(se_prop(0.55, 951, pctp = TRUE))
 #> [1] 3.161938
 ```
 
-A share of 26% among 1,000 respondents:
+The next call does the same for a share of 26% among 1,000 respondents.
 
 ``` r
 
@@ -63,8 +66,8 @@ margin_of_error(se_prop(0.26, 1000, pctp = TRUE))
 
 ## Another confidence level
 
-The margin is the standard error times `z`. The usual 1.96 gives 95%
-confidence, and 2.58 gives 99%.
+The margin is the standard error multiplied by `z`. The usual value of
+1.96 gives 95% confidence, and 2.58 gives 99%.
 
 ``` r
 
@@ -77,9 +80,9 @@ takes the same `z`.
 
 ## The margin of a mean
 
-For a column of numbers the estimate is the mean, and the margin is in
-the units of the question. The recommendation question is answered from
-0 to 10.
+For a column of numbers, the estimate is the mean, and the margin is in
+the units of the question. People answer the recommendation question on
+a scale from 0 to 10.
 
 ``` r
 
@@ -128,14 +131,14 @@ diagnose(podracing_survey, demo_gender, by = region)
 #> 5 Oceania       demo_gender prop  ppt      40    40     55    7.87 14.3  15.4  satisfactory
 ```
 
-The margin grows as the group shrinks. For the 40 respondents from
-Oceania it is 15.4 points, so their 55% could be anything from 40% to
-70%.
+The margin grows as the group gets smaller. For the 40 respondents from
+Oceania the margin is 15.4 points, so their 55% could be anything from
+40% to 70%.
 
 ## Relative standard error
 
 [`rse()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/rse.md)
-divides a standard error by its estimate. It makes a percentage and a
+divides a standard error by its estimate. This makes a percentage and a
 rating comparable, and it is the number behind the `precision` column.
 
 ``` r
@@ -147,8 +150,8 @@ rse(55.2, se_prop(0.552, 951, pctp = TRUE))
 ## The whole survey in a few lines
 
 [`precision_summary()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/precision_summary.md)
-looks at every suitable column and writes the result as sentences for a
-report’s notes.
+looks at every suitable column and writes the result as sentences that
+can go into the notes of a report.
 
 ``` r
 
@@ -163,8 +166,8 @@ precision_summary(podracing_survey)
 ## The same margin by hand
 
 The standard error of a share `p` among `n` respondents is the square
-root of `p * (1 - p) / n`. Times 1.96, and times 100 for percentage
-points, it is the margin of the first table.
+root of `p * (1 - p) / n`. We multiply it by 1.96, and by 100 for
+percentage points, and we get the margin of the first table.
 
 ``` r
 
@@ -177,9 +180,10 @@ round(100 * 1.96 * sqrt(p * (1 - p) / n), 2)
 
 ## Checking the result
 
-No percentage has a wider margin than a share of 50% on the same number
-of respondents. For the full sample of 1,000 that ceiling is 3.1 points,
-and every margin worked out on all respondents has to be below it.
+No percentage has a wider margin than a share of 50% has on the same
+number of respondents. For the full sample of 1,000 that ceiling is 3.1
+points, and every margin that is worked out on all respondents has to be
+below it.
 
 ``` r
 
@@ -187,9 +191,9 @@ margin_of_error(se_prop(0.5, 1000, pctp = TRUE))
 #> [1] 3.099032
 ```
 
-These formulas are for a simple random sample. For weighted data, pass
-the effective sample size as `n`; the weighting article shows where to
-read it.
+These formulas are for a simple random sample. For weighted data, we
+pass the effective sample size as `n`. The weighting article shows where
+to read it.
 
 ## Where to next
 

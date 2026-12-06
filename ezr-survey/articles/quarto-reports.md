@@ -1,4 +1,15 @@
-# Survey reports with Quarto in R
+# How to write a survey report with Quarto in R
+
+[`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md)
+from the ezrsurvey package writes a survey report as a Quarto file. The
+file is already connected to our data, with the analysis in it, ready to
+render. We pick the output format and get a `.qmd` file that is set up
+for it.
+
+``` r
+
+install.packages("ezrsurvey")
+```
 
 ``` r
 
@@ -20,54 +31,48 @@ library(ezrsurvey)
 #> Loading required package: purrr
 ```
 
-Building a deck from R suits a deliverable whose shape you already know.
-A report you will rewrite between waves, or one that has to go out as a
-web page this quarter and a PDF the next, wants a document you can edit
-rather than a script that emits one.
-[`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md)
-writes that document: a Quarto file already wired to your data, with the
-analysis in it, ready to render.
-
-Everything below writes into a temporary folder.
+Everything on this page writes into a temporary folder.
 
 ``` r
 
-report_dir <- tempdir()
-```
+report_dir = tempdir()
 
-## The scaffold
-
-Pick the output format and you get a `.qmd` set up for it.
-
-``` r
-
-path <- scaffold_report(
-  "html",
-  path = file.path(report_dir, "survey-report.qmd"),
-  title = "Q2 Customer Survey",
-  author = "Research team",
-  overwrite = TRUE
-)
+path = scaffold_report("html",
+                       path = file.path(report_dir, "survey-report.qmd"),
+                       title = "Q2 Customer Survey",
+                       author = "Research team",
+                       overwrite = TRUE)
 
 file.exists(path)
 #> [1] TRUE
 ```
 
-Four formats are supported, and the difference between them is the YAML
-header and the chunk settings, not the analysis:
+Building a deck from R suits a deliverable whose shape we already know.
+Some reports are different. We rewrite them between waves, or they have
+to go out as a web page this quarter and as a PDF the next. Such a
+report needs a document that we can edit, and not a script that produces
+one.
+
+## The scaffold
+
+Four formats are supported. `"html"` gives a web page, `"pdf"` gives a
+document for print, `"docx"` gives a Word document that can be edited
+further, and `"pptx"` gives slides. The formats differ in the YAML
+header and the chunk settings, and they do not differ in the analysis.
 
 ``` r
 
-scaffold_report("html", path = "report.qmd")   # a web page
-scaffold_report("pdf", path = "report.qmd")    # print
-scaffold_report("docx", path = "report.qmd")   # a Word document to be edited further
-scaffold_report("pptx", path = "report.qmd")   # slides
+scaffold_report("html", path = "report.qmd")
+scaffold_report("pdf", path = "report.qmd")
+scaffold_report("docx", path = "report.qmd")
+scaffold_report("pptx", path = "report.qmd")
 ```
 
-What the file contains is a working report rather than an empty
-skeleton: setup, the data read in, a respondent profile, the headline
-measures, a driver model, a chart or two and a precision appendix, with
-placeholder narrative between them saying what each section is for.
+The file contains a working report and not an empty skeleton. It has the
+setup, the reading of the data, a profile of the respondents, the
+headline measures, a driver model, a chart or two and an appendix on
+precision. Between them stands placeholder text that says what each
+section is for.
 
 ``` r
 
@@ -102,7 +107,7 @@ writeLines(head(readLines(path), 25))
 
 ## Rendering it
 
-Rendering needs Quarto itself, which is not an R package:
+Rendering needs Quarto itself, which is not an R package.
 
 ``` r
 
@@ -110,57 +115,63 @@ quarto::quarto_render("survey-report.qmd")
 ```
 
 The scaffold takes the data file as a parameter, so the same report runs
-against the next wave without being edited:
+against the next wave without being edited.
 
 ``` r
 
-quarto::quarto_render("survey-report.qmd", execute_params = list(data = "wave-3.csv"))
+quarto::quarto_render("survey-report.qmd",
+                      execute_params = list(data = "wave-3.csv"))
 ```
 
-From the command line that is `-P data:wave-3.csv`.
+From the command line, the same parameter is `-P data:wave-3.csv`.
 
 ## On your own template
 
-The pptx and docx scaffolds accept a reference document, which is how
-the report inherits your organisation’s look:
+The pptx and docx scaffolds accept a reference document, and through it
+the report takes on the look of our organisation.
 
 ``` r
 
-scaffold_report("pptx", path = "report.qmd", title = "Q2 Customer Survey",
+scaffold_report("pptx",
+                path = "report.qmd",
+                title = "Q2 Customer Survey",
                 reference_doc = "brand/org-template.pptx")
 ```
 
-With
+When
 [`use_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/use_brand.md)
-already set, the template it carries is used by default and the argument
-can be left out.
+is already set, the template that it carries is used, and we can leave
+the argument out.
 
-> Quarto’s `reference-doc` requires the standard layout names (“Title
-> Slide”, “Title and Content” and so on). If your organisation’s
-> template renamed its layouts, Quarto will not find them; build that
-> deck with
+> The `reference-doc` of Quarto requires the standard layout names
+> (“Title Slide”, “Title and Content” and so on). If the template of our
+> organisation renamed its layouts, Quarto will not find them. We then
+> build that deck with
 > [`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
-> instead, which reads placeholders rather than names. See [PowerPoint
+> instead, which reads placeholders and not names. See [PowerPoint
 > decks](https://mashud37.github.io/ezr-research/ezr-survey/articles/powerpoint-decks.md).
 
 ## A finished example to copy
 
-The scaffold is a starting point. For a complete worked report on the
-bundled data, with every chart type, real narrative rather than
-placeholders, and the matching deck script beside it:
+The scaffold is a starting point.
+[`example_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/example_report.md)
+writes a complete worked report on the practice data. It has every chart
+type, real text in place of the placeholders, and the matching deck
+script beside it.
 
 ``` r
 
-example_dir <- file.path(report_dir, "ezrsurvey-example")
+example_dir = file.path(report_dir, "ezrsurvey-example")
 example_report(example_dir, overwrite = TRUE)
-#> Example written to /tmp/RtmpAAtABb/ezrsurvey-example/ -- start with podracing-report.qmd.
+#> Example written to /tmp/RtmpHL23iC/ezrsurvey-example/ -- start with podracing-report.qmd.
 
 list.files(example_dir)
 #> [1] "podracing-deck.R"     "podracing-report.qmd"
 ```
 
-Copy that into a project and adapt it. It is the fastest way to see how
-the pieces fit together in a document rather than one call at a time.
+We can copy that folder into a project and adapt it. It is the fastest
+way to see how the pieces fit together in a document, and not just one
+call at a time.
 
 ## Which route to take
 

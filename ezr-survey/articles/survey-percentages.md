@@ -1,11 +1,11 @@
 # How to calculate percentages for a survey question in R
 
-The first thing asked of any survey question is what share of
-respondents gave each answer.
+The first thing that we want to know about any survey question is what
+share of the respondents gave each answer.
 [`calc_percentage()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage.md)
 from the ezrsurvey package answers that in one line. It counts each
-answer, leaves out blanks and “Prefer not to answer”, and returns a
-frequency table: the counts beside the percentages.
+answer and leaves out blanks and “Prefer not to answer”. It returns a
+frequency table, which shows the counts beside the percentages.
 
 ``` r
 
@@ -28,15 +28,17 @@ calc_percentage(podracing_survey, demo_gender)
 #> 3 Non-binary     27     3
 ```
 
-`podracing_survey` is a practice dataset that comes with the package:
-1,000 simulated fans of a racing series, one row per respondent. `n` is
-the number of respondents who gave each answer. `pct` is their share, in
-percent, of everyone who answered the question.
+`podracing_survey` is a practice dataset that comes with the package. It
+holds the answers of 1,000 simulated fans of a racing series, with one
+row for each respondent. `n` is the number of respondents who gave each
+answer. `pct` is their share, in percent, of everyone who answered the
+question.
 
 ## With your own data
 
-Any table with one row per respondent works. Read the file, then name
-the table and the column that holds the question.
+Any table that has one row for each respondent works. We read the file
+first, and then we name the table and the column that holds the
+question.
 
 ``` r
 
@@ -47,8 +49,8 @@ calc_percentage(answers, gender)
 
 ## Largest answer first
 
-`sort = "desc"` puts the most common answer at the top, and
-`sort = "asc"` at the bottom.
+`sort = "desc"` puts the most common answer at the top of the table, and
+`sort = "asc"` puts it at the bottom.
 
 ``` r
 
@@ -65,16 +67,19 @@ calc_percentage(podracing_survey, demo_job, sort = "desc")
 
 ## Answers in the order of the scale
 
-Answers stored as text come out in alphabetical order, which puts “Very
-likely” after “Unlikely”. `levels` gives the order they should appear
-in.
+Answers that are stored as text come out in alphabetical order, and that
+puts “Very likely” after “Unlikely”. `levels` gives the order in which
+the answers should appear.
 
 ``` r
 
-calc_percentage(
-  podracing_survey, satis_return,
-  levels = c("Very unlikely", "Unlikely", "Not sure", "Likely", "Very likely")
-)
+scale = c("Very unlikely",
+          "Unlikely",
+          "Not sure",
+          "Likely",
+          "Very likely")
+
+calc_percentage(podracing_survey, satis_return, levels = scale)
 #> # A tibble: 5 × 3
 #>   satis_return      n   pct
 #>   <ord>         <int> <dbl>
@@ -90,9 +95,9 @@ To set an order once and have every later table use it, see
 
 ## Leaving an answer out
 
-`drop` removes an answer before counting. The percentages are then
-worked out again on the respondents who remain (re-based), so they still
-add up to 100.
+`drop` removes an answer before the counting. The percentages are then
+worked out again on the respondents who remain, so they still add up to
+100. This is called re-basing.
 
 ``` r
 
@@ -109,9 +114,9 @@ calc_percentage(podracing_survey, demo_job, drop = "Unemployed")
 ## Blanks and “Prefer not to answer”
 
 Empty cells and non-answers such as “Prefer not to answer” are left out
-unless you ask for them. In the practice data 49 of the 1,000
-respondents gave no gender, which is why the first table counts 951
-people. `na_rm = FALSE` keeps them in.
+unless we ask for them. In the practice data, 49 of the 1,000
+respondents gave no gender, and that is why the first table counts 951
+people. `na_rm = FALSE` keeps these respondents in the table.
 
 ``` r
 
@@ -126,11 +131,12 @@ calc_percentage(podracing_survey, demo_gender, na_rm = FALSE)
 #> 5 "Prefer not to answer"    17     2
 ```
 
-This is also the table a hand-written
+This is also the table that a hand-written
 [`count()`](https://dplyr.tidyverse.org/reference/count.html) and
-[`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) gives,
-because those count a blank as an answer of its own. “Male” then reads
-52% where the share among those who answered is 55%.
+[`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) gives
+us, because those functions count a blank as an answer of its own.
+“Male” then reads 52%, while the share among the people who answered is
+55%.
 
 ## Decimal places
 
@@ -151,17 +157,16 @@ calc_percentage(podracing_survey, demo_gender, digits = 1)
 ## Percentages within groups
 
 `by` splits the respondents into groups and works out the percentages
-inside each one, so every group adds up to 100. With `wide = TRUE` the
-result has one row per group and one column per answer, the shape of a
-table on a slide.
+inside each group, so that every group adds up to 100. With
+`wide = TRUE` the result has one row for each group and one column for
+each answer, which is the shape of a table on a slide.
 
 ``` r
 
-calc_percentage(
-  podracing_survey, satis_return,
-  by = region, wide = TRUE,
-  levels = c("Very unlikely", "Unlikely", "Not sure", "Likely", "Very likely")
-)
+calc_percentage(podracing_survey, satis_return,
+                by = region,
+                wide = TRUE,
+                levels = scale)
 #> # A tibble: 5 × 6
 #>   region        `Very unlikely` Unlikely `Not sure` Likely `Very likely`
 #>   <chr>                   <dbl>    <dbl>      <dbl>  <dbl>         <dbl>
@@ -174,7 +179,7 @@ calc_percentage(
 
 ## Percentages for part of the sample
 
-To look at some of the respondents only,
+To look at only some of the respondents, we
 [`filter()`](https://dplyr.tidyverse.org/reference/filter.html) them
 first and pass the result on with the pipe (`%>%`).
 [`library(ezrsurvey)`](https://mashud37.github.io/ezr-research/ezr-survey/)
@@ -216,28 +221,28 @@ podracing_survey %>%
 #> 5 Unemployed             13    11
 ```
 
-The `n` column shows how many respondents are left. In a small group
-each percentage rests on few people: here 13 respondents make 11%.
+The `n` column shows how many respondents are left. In a small group,
+each percentage rests on only a few people. Here 13 respondents make
+11%.
 
 ## Weighted percentages
 
-When the sample does not match the population, the answers can be
-weighted. Half of the respondents in the practice data are from North
-America. Suppose the fans are in fact spread across the regions as
-below. `weights` takes those target shares, and the table gains a `wpct`
-column, the weighted percentage, beside the plain one.
+When the sample does not match the population, we can weight the
+answers. Half of the respondents in the practice data are from North
+America. Let us suppose that the fans are in fact spread across the
+regions as below. `weights` takes those target shares. The table gains a
+`wpct` column, which holds the weighted percentage beside the plain one.
 
 ``` r
 
-calc_percentage(
-  podracing_survey, satis_return,
-  levels = c("Very unlikely", "Unlikely", "Not sure", "Likely", "Very likely"),
-  weights = c(
-    variable = "region",
-    "Asia" = 0.30, "Europe" = 0.25, "Latin America" = 0.15,
-    "North America" = 0.25, "Oceania" = 0.05
-  )
-)
+calc_percentage(podracing_survey, satis_return,
+                levels = scale,
+                weights = c(variable = "region",
+                                       "Asia" = 0.30,
+                                       "Europe" = 0.25,
+                                       "Latin America" = 0.15,
+                                       "North America" = 0.25,
+                                       "Oceania" = 0.05))
 #> # A tibble: 5 × 4
 #>   satis_return      n   pct  wpct
 #>   <ord>         <int> <dbl> <dbl>
@@ -249,7 +254,8 @@ calc_percentage(
 ```
 
 “Very likely” rises from 26% to 28%. Respondents from Asia are few in
-the sample and keener to return, and they now count for more.
+the sample and are keener to return than others, and they now count for
+more.
 [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
 stores the shares once, so that every later table is weighted.
 
@@ -257,7 +263,7 @@ stores the shares once, so that every later table is weighted.
 
 [`calc_percentage_batch()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_batch.md)
 takes any number of questions and stacks their tables, with a column
-saying which question each row belongs to.
+that says which question each row belongs to.
 
 ``` r
 
@@ -295,9 +301,9 @@ part-time 13%, not in labour force 12%, unemployed
 ## Saving the table
 
 [`save_data()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_data.md)
-writes the table to the file you name. The ending of the name sets the
-format: `.xlsx` for Excel (this needs the writexl package), `.csv` for a
-plain text table.
+writes the table to the file that we name. The ending of the file name
+sets the format. `.xlsx` gives an Excel file (this needs the writexl
+package), and `.csv` gives a plain text table.
 
 ``` r
 
@@ -307,10 +313,10 @@ calc_percentage(podracing_survey, demo_gender) %>%
 
 ## Checking the result
 
-Two sums show whether a table can be trusted. The percentages add up to
-100 (99 or 101 can happen through rounding), and the counts add up to
-the number of respondents who answered, which is never more than the
-number of rows.
+Two sums show us whether we can trust a table. The percentages add up to
+100 (99 or 101 can happen through rounding). The counts add up to the
+number of respondents who answered, and that number is never more than
+the number of rows.
 
 ``` r
 

@@ -57,7 +57,7 @@ Other config:
 tmp <- tempfile(fileext = ".yml")
 writeLines("pct_axis_max: 100", tmp)
 load_ezrsurvey_profile(tmp, quiet = FALSE)
-#> Loaded ezrsurvey profile: /tmp/RtmpVVjRRa/file1d4c3b38b3f3.yml
+#> Loaded ezrsurvey profile: /tmp/RtmpUQ0VCw/file1d4e1f8b5218.yml
 ezrsurvey_options()$pct_axis_max
 #> [1] 100
 reset_ezrsurvey_options()

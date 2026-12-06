@@ -61,25 +61,25 @@
   ezrsurvey: relative weights for the importance of each feature, and an
   importance and performance chart that shows what to fix first.
 
-- [Crosstabs and banner tables in
+- [How to make a crosstab or banner table from survey data in
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/banner-tables.md):
 
   Build a survey crosstab or a full banner table in R: questions down
   the side, groups across the top, with weighting and export.
 
-- [Countries, regions and currency in survey
-  data](https://mashud37.github.io/ezr-research/ezr-survey/articles/countries-and-currency.md):
+- [How to clean country names and convert currencies in survey data in
+  R](https://mashud37.github.io/ezr-research/ezr-survey/articles/countries-and-currency.md):
 
   Clean a typed country column, add regions and ISO codes, and convert
   amounts answered in different currencies, in R.
 
-- [PowerPoint decks from survey results in
+- [How to make a PowerPoint deck from survey results in
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/powerpoint-decks.md):
 
   Turn survey tables and charts into a PowerPoint deck from R: in one
   call, slide by slide, or on your organisation’s template.
 
-- [Survey reports with Quarto in
+- [How to write a survey report with Quarto in
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.md):
 
   A survey report you edit once and render again each wave, as HTML,

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>PowerPoint decks from survey results in R • ezrsurvey</title>
+<title>How to make a PowerPoint deck from survey results in R • ezrsurvey</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="PowerPoint decks from survey results in R">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="How to make a PowerPoint deck from survey results in R">
 <meta name="description" content="Turn survey tables and charts into a PowerPoint deck from R: in one call, slide by slide, or on your organisation's template.
 ">
 <meta property="og:description" content="Turn survey tables and charts into a PowerPoint deck from R: in one call, slide by slide, or on your organisation's template.
@@ -50,10 +50,10 @@
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
-    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
-    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
-    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
-    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">How to make a PowerPoint deck from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">How to write a survey report with Quarto in R</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -77,7 +77,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>PowerPoint decks from survey results in R</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>How to make a PowerPoint deck from survey results in R</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/mashud37/ezr-research/blob/HEAD/ezr-survey/vignettes/powerpoint-decks.Rmd" class="external-link"><code>vignettes/powerpoint-decks.Rmd</code></a></small>
@@ -86,7 +86,15 @@
 
     
     
+<p>A survey project ends with the deck, and much of our time goes into
+building that deck again by hand for every wave.
+<code><a href="../reference/report_deck.html">report_deck()</a></code> from the ezrsurvey package writes a
+PowerPoint deck in one call. We give it a named list. The names become
+the titles of the slides, and each item becomes the content of its
+slide. Decks also need the officer and flextable packages.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span>, <span class="st">"officer"</span>, <span class="st">"flextable"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mashud37.github.io/ezr-research/ezr-survey/">ezrsurvey</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; Loading required package: dplyr</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -103,48 +111,45 @@
 <span><span class="co">#&gt; Loading required package: readr</span></span>
 <span><span class="co">#&gt; Loading required package: stringr</span></span>
 <span><span class="co">#&gt; Loading required package: purrr</span></span></code></pre></div>
-<p>The deck is where a survey project ends, and rebuilding it by hand
-every wave is where the time goes. Two routes are provided: one call for
-a deck with no particular shape, and a slide-at-a-time builder for a
-deck that has one. Both write a real <code>.pptx</code> through
-<code>officer</code>, so the result opens in PowerPoint, Keynote and
-Google Slides.</p>
-<p>Everything below writes into a temporary folder.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">deck_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>Everything on this page writes into a temporary folder.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">deck_dir</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">gender_chart</span> <span class="op">=</span> <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/plot_bars.html">plot_bars</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">nps_table</span> <span class="op">=</span> <span class="fu"><a href="../reference/calc_nps.html">calc_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/report_deck.html">report_deck</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"Who follows pod racing?"</span> <span class="op">=</span> <span class="va">gender_chart</span>,</span>
+<span>                 <span class="st">"How likely are they to recommend it?"</span> <span class="op">=</span> <span class="va">nps_table</span><span class="op">)</span>,</span>
+<span>            path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">deck_dir</span>, <span class="st">"overview.pptx"</span><span class="op">)</span>,</span>
+<span>            title <span class="op">=</span> <span class="st">"Pod-Racing Fan Survey"</span><span class="op">)</span></span></code></pre></div>
+<p><code>podracing_survey</code> is a practice dataset that comes with
+the package. It holds the answers of 1,000 simulated fans of a racing
+series, with one row for each respondent.</p>
+<p>The package offers two routes to a deck. The one call above builds a
+deck that needs no particular shape. A builder that works one slide at a
+time makes a deck that has a shape. Both routes write a real
+<code>.pptx</code> file through <code>officer</code>, so the result
+opens in PowerPoint, Keynote and Google Slides.</p>
 <div class="section level2">
 <h2 id="one-call">One call<a class="anchor" aria-label="anchor" href="#one-call"></a>
 </h2>
-<p>Give <code><a href="../reference/report_deck.html">report_deck()</a></code> a named list. The names become slide
-titles, and each item becomes the slide’s content.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/report_deck.html">report_deck</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Who follows pod racing?"</span> <span class="op">=</span> <span class="fu"><a href="../reference/plot_bars.html">plot_bars</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    <span class="st">"How likely are they to recommend it?"</span> <span class="op">=</span> <span class="fu"><a href="../reference/calc_nps.html">calc_nps</a></span><span class="op">(</span></span>
-<span>      <span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">deck_dir</span>, <span class="st">"overview.pptx"</span><span class="op">)</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"Pod-Racing Fan Survey"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>The content dispatches on what it is. A ggplot becomes a chart sized
-to the layout’s content placeholder, a data frame becomes a table sized
-to fill the slide, and a character vector becomes a bullet list.</p>
+<p>What happens to an item depends on what it is. A ggplot becomes a
+chart that is sized to the content area of the layout. A data frame
+becomes a table that is sized to fill the slide. A character vector
+becomes a list of bullet points.</p>
 </div>
 <div class="section level2">
 <h2 id="a-slide-at-a-time">A slide at a time<a class="anchor" aria-label="anchor" href="#a-slide-at-a-time"></a>
 </h2>
-<p>A deck with chapters, dividers and commentary is assembled step by
+<p>A deck with chapters, dividers and commentary is put together step by
 step. Each call returns the document, so the whole deck is one pipe.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">drivers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ipm_model.html">ipm_model</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span>, <span class="st">"ratings_"</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">drivers</span> <span class="op">=</span> <span class="fu"><a href="../reference/ipm_model.html">ipm_model</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span>, <span class="st">"ratings_"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/report_new.html">report_new</a></span><span class="op">(</span><span class="st">"pptx"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/report_title_slide.html">report_title_slide</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Pod-Racing Fan Survey"</span>,</span>
-<span>    subtitle <span class="op">=</span> <span class="st">"1,000 fans | Fieldwork 2026"</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/report_title_slide.html">report_title_slide</a></span><span class="op">(</span><span class="st">"Pod-Racing Fan Survey"</span>,</span>
+<span>                     subtitle <span class="op">=</span> <span class="st">"1,000 fans | Fieldwork 2026"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/report_section.html">report_section</a></span><span class="op">(</span><span class="st">"RECOMMENDATION"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/report_slide.html">report_slide</a></span><span class="op">(</span><span class="st">"How likely are you to recommend pod racing?"</span>,</span>
 <span>               <span class="fu"><a href="../reference/plot_nps.html">plot_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -152,19 +157,17 @@ step. Each call returns the document, so the whole deck is one pipe.</p>
 <span>  <span class="fu"><a href="../reference/report_slide.html">report_slide</a></span><span class="op">(</span><span class="st">"Which aspects matter most, and which fall short?"</span>,</span>
 <span>               <span class="fu"><a href="../reference/plot_ipm.html">plot_ipm</a></span><span class="op">(</span><span class="va">drivers</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/report_add_slide.html">report_add_slide</a></span><span class="op">(</span><span class="st">"What we should fix first"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/report_add_text.html">report_add_text</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Value and commentary sit lowest and matter most."</span>,</span>
-<span>    <span class="st">"Atmosphere is already strong; further gains there move nothing."</span></span>
-<span>  <span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/report_add_text.html">report_add_text</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Value and commentary sit lowest and matter most."</span>,</span>
+<span>                    <span class="st">"Atmosphere is already strong. Gains there move nothing."</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/report_save.html">report_save</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">deck_dir</span>, <span class="st">"deck.pptx"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/report_slide.html">report_slide()</a></code> is title plus one thing, which is most
-slides. <code><a href="../reference/report_add_slide.html">report_add_slide()</a></code> opens a slide you then add to
-with <code><a href="../reference/report_add_plot.html">report_add_plot()</a></code>, <code><a href="../reference/report_add_table.html">report_add_table()</a></code> and
-<code><a href="../reference/report_add_text.html">report_add_text()</a></code>, for the slides that carry more than one
-element.</p>
-<p>The same calls produce a Word document. Sections become headings
-rather than dividers:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/report_slide.html">report_slide()</a></code> makes a slide with a title and one thing,
+and most slides are like that. <code><a href="../reference/report_add_slide.html">report_add_slide()</a></code> opens a
+slide that we then add to with <code><a href="../reference/report_add_plot.html">report_add_plot()</a></code>,
+<code><a href="../reference/report_add_table.html">report_add_table()</a></code> and <code><a href="../reference/report_add_text.html">report_add_text()</a></code>. It
+is for the slides that carry more than one element.</p>
+<p>The same calls produce a Word document. Sections then become headings
+and not dividers.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/report_new.html">report_new</a></span><span class="op">(</span><span class="st">"docx"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/report_section.html">report_section</a></span><span class="op">(</span><span class="st">"Pod-Racing Fan Survey"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/report_add_text.html">report_add_text</a></span><span class="op">(</span><span class="st">"Net Promoter Score and the drivers behind it."</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -174,38 +177,38 @@ rather than dividers:</p>
 <div class="section level2">
 <h2 id="your-organisations-template">Your organisation’s template<a class="anchor" aria-label="anchor" href="#your-organisations-template"></a>
 </h2>
-<p>Point ezrsurvey at a template once and everything downstream matches
-it:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/use_brand.html">use_brand</a></span><span class="op">(</span><span class="st">"brand/org-template.pptx"</span><span class="op">)</span></span></code></pre></div>
-<p>That reads the template’s theme: accent colours become the palette
-behind <code><a href="../reference/plot_bars.html">plot_bars()</a></code>, <code><a href="../reference/pal_brand.html">pal_brand()</a></code> and
-<code><a href="../reference/scale_brand.html">scale_fill_brand()</a></code>, the body typeface becomes the default
-for <code><a href="../reference/theme_ezrsurvey.html">theme_ezrsurvey()</a></code>, and the file itself becomes the
-reference document for <code><a href="../reference/report_new.html">report_new()</a></code>,
-<code><a href="../reference/report_deck.html">report_deck()</a></code> and <code><a href="../reference/scaffold_report.html">scaffold_report()</a></code>. With no
-template to hand, set the values directly:</p>
+<p>We point ezrsurvey at a template once, and everything that follows
+matches that template.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/use_brand.html">use_brand</a></span><span class="op">(</span><span class="st">"brand/org-template.pptx"</span><span class="op">)</span></span></code></pre></div>
+<p>This call reads the theme of the template. The accent colours become
+the palette behind <code><a href="../reference/plot_bars.html">plot_bars()</a></code>, <code><a href="../reference/pal_brand.html">pal_brand()</a></code>
+and <code><a href="../reference/scale_brand.html">scale_fill_brand()</a></code>. The body typeface becomes the
+default for <code><a href="../reference/theme_ezrsurvey.html">theme_ezrsurvey()</a></code>. The file itself becomes the
+reference document for <code><a href="../reference/report_new.html">report_new()</a></code>,
+<code><a href="../reference/report_deck.html">report_deck()</a></code> and <code><a href="../reference/scaffold_report.html">scaffold_report()</a></code>. When we
+have no template to hand, we set the values directly.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/use_brand.html">use_brand</a></span><span class="op">(</span>colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0B5394"</span>, <span class="st">"#E69138"</span><span class="op">)</span>, fonts <span class="op">=</span> <span class="st">"Georgia"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pal_brand.html">pal_brand</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "#0B5394" "#E69138"</span></span>
 <span><span class="fu"><a href="../reference/clear_brand.html">clear_brand</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Both live in an <code>.ezrsurvey.yml</code> profile if you want them
-for every project. The semantic palettes keep their meaning whatever the
-brand: <code>pal_rating</code> and <code>pal_nps</code> stay
-red-amber-green, because recolouring a detractor to match a logo would
-make the chart lie.</p>
+<p>Both can live in an <code>.ezrsurvey.yml</code> profile if we want
+them for every project. The palettes that carry a meaning keep that
+meaning whatever the brand is. <code>pal_rating</code> and
+<code>pal_nps</code> stay red, amber and green, because a detractor in
+the colour of a logo would make the chart lie.</p>
 <blockquote>
 <p>A brand typeface only reaches the page through a graphics device that
-reads the machine’s fonts. <code><a href="../reference/save_plot.html">save_plot()</a></code> uses one. The
-<code>pdf</code> device, which is the default in a plain
+reads the fonts of the machine. <code><a href="../reference/save_plot.html">save_plot()</a></code> uses such a
+device. The <code>pdf</code> device, which is the default in a plain
 <code>Rscript</code> run, does not, and <code><a href="../reference/use_brand.html">use_brand()</a></code> says so
 when it sets a font in such a session.</p>
 </blockquote>
-<p>Layouts are chosen by inspecting a template’s placeholders rather
-than their names, so a template written in any language works.
-<code><a href="../reference/report_layouts.html">report_layouts()</a></code> shows what yours offers:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Layouts are chosen by looking at the placeholders of a template and
+not at their names, so a template that was written in any language
+works. <code><a href="../reference/report_layouts.html">report_layouts()</a></code> shows what our template offers.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/report_layouts.html">report_layouts</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 11 × 6</span></span></span>
 <span><span class="co">#&gt;    layout                  master       has_title n_body body_width body_height</span></span>
@@ -225,33 +228,38 @@ than their names, so a template written in any language works.
 <div class="section level2">
 <h2 id="without-a-template">Without a template<a class="anchor" aria-label="anchor" href="#without-a-template"></a>
 </h2>
-<p>Decks default to the package’s own 16:9 template: a full-bleed cover
-with a large title and a subtitle strapline, full-bleed section
-dividers, and content slides carrying a left-aligned title over a slim
-rule with a live slide number in the corner.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/report_deck.html">report_deck</a></span><span class="op">(</span><span class="va">items</span>, path <span class="op">=</span> <span class="st">"deck.pptx"</span><span class="op">)</span>                   <span class="co"># styled, the default</span></span>
-<span><span class="fu"><a href="../reference/report_deck.html">report_deck</a></span><span class="op">(</span><span class="va">items</span>, path <span class="op">=</span> <span class="st">"deck.pptx"</span>, style <span class="op">=</span> <span class="st">"plain"</span><span class="op">)</span>  <span class="co"># same palette, no decoration</span></span>
-<span><span class="fu"><a href="../reference/report_new.html">report_new</a></span><span class="op">(</span><span class="st">"pptx"</span>, slide_numbers <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>                <span class="co"># drop the numbering</span></span></code></pre></div>
-<p>Charts are drawn at a constant bar thickness whatever the answer
-count, so a three-answer chart and a ten-answer chart sit together in a
-deck instead of the first one’s bars turning into slabs.
-<code>bar_width</code> and <code>bar_ref_items</code> in
-<code><a href="../reference/ezrsurvey_options.html">ezrsurvey_options()</a></code> control it.</p>
+<p>Without a template, decks use the 16:9 template of the package. It
+has a cover that fills the slide, with a large title and a subtitle. It
+has section dividers that fill the slide. Its content slides carry a
+left-aligned title over a slim rule, with a live slide number in the
+corner.</p>
+<p>The first call below gives this styled deck. The second call keeps
+the palette and leaves out the decoration. The third call drops the
+slide numbers.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/report_deck.html">report_deck</a></span><span class="op">(</span><span class="va">items</span>, path <span class="op">=</span> <span class="st">"deck.pptx"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/report_deck.html">report_deck</a></span><span class="op">(</span><span class="va">items</span>, path <span class="op">=</span> <span class="st">"deck.pptx"</span>, style <span class="op">=</span> <span class="st">"plain"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/report_new.html">report_new</a></span><span class="op">(</span><span class="st">"pptx"</span>, slide_numbers <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>Bars are drawn at the same thickness whatever the number of answers
+is. A chart with three answers and a chart with ten answers therefore
+sit well together in a deck, and the bars of the first chart do not turn
+into slabs. <code>bar_width</code> and <code>bar_ref_items</code> in
+<code><a href="../reference/ezrsurvey_options.html">ezrsurvey_options()</a></code> control this.</p>
 </div>
 <div class="section level2">
 <h2 id="google-slides">Google Slides<a class="anchor" aria-label="anchor" href="#google-slides"></a>
 </h2>
-<p>Google Slides imports PowerPoint natively, so the route above is also
-the Google Slides route: build the deck, then use <strong>File &gt;
-Import slides</strong>, or open the <code>.pptx</code> straight from
-Drive.</p>
-<p>Chart images, text boxes, bullets, speaker notes and theme colours
-all survive the import. Two things to watch. Fonts outside Google’s
-catalogue are substituted, so if Slides is the destination, brand with
-one that is in it (<code>use_brand(..., fonts = "Roboto")</code>). And
-intricate table borders simplify. Charts are saved as
-transparent-background PNGs, so they sit cleanly on any Slides
+<p>Google Slides imports PowerPoint files, so the route above is also
+the route to Google Slides. We build the deck and then use <strong>File
+&gt; Import slides</strong>, or we open the <code>.pptx</code> file
+straight from Drive.</p>
+<p>Chart images, text boxes, bullet points, speaker notes and theme
+colours all survive the import. Two things need our attention. Fonts
+that are not in the catalogue of Google are replaced by other fonts. If
+Slides is the destination, we therefore brand with a font that is in the
+catalogue (<code>use_brand(..., fonts = "Roboto")</code>). And intricate
+table borders become simpler. Charts are saved as PNG files with a
+transparent background, so they sit cleanly on any Slides
 background.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
