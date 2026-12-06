@@ -99,7 +99,7 @@ plot_nps(podracing_survey, nps_value)
 `plot_nps_gauge()` takes the score alone and marks it on a scale from -100 to
 100.
 
-```{r, fig.alt = "Gauge from -100 to 100 in four bands: needs work below 0, good up to 30, great up to 70, excellent above. A marker sits at 7, in the good band."}
+```{r, fig.height = 2.4, fig.alt = "Gauge from -100 to 100 in four bands: needs work below 0, good up to 30, great up to 70, excellent above. A marker sits at 7, in the good band."}
 score = calc_nps(podracing_survey, nps_value)$nps
 
 plot_nps_gauge(score)
