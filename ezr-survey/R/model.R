@@ -106,7 +106,7 @@ rwa_importance <- function(df, outcome, predictors) {
          "Install it with install.packages('rwa').", call. = FALSE)
   }
   d <- importance_frame(df, outcome, predictors)
-  r <- rwa::rwa(d, outcome = outcome, predictors = predictors)
+  r <- suppressMessages(rwa::rwa(d, outcome = outcome, predictors = predictors))
   tibble::tibble(
     feature = r$result$Variables,
     importance = r$result$Rescaled.RelWeight

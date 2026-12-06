@@ -79,6 +79,11 @@ test_that("ipm_model returns expected columns", {
   expect_true(all(m$performance >= 1 & m$performance <= 5))
 })
 
+test_that("relative weights run without the rwa package's progress lines", {
+  skip_if_not_installed("rwa")
+  expect_no_message(ipm_model(podracing_survey, nps_value, "ratings_"))
+})
+
 test_that("ipm_model errors on a missing prefix", {
   expect_error(ipm_model(podracing_survey, nps_value, "nope_"))
 })
