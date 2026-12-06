@@ -71,6 +71,7 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="google-site-verification" content="8iQB9b6RgmqvGVV3iIQT4HtuByRxVxKR3iU_9s-K9lU" />
             <title>ezr research packages</title>
             <style>
               :root { color-scheme: light dark; --ink: #12314e; --bg: #ffffff; }
