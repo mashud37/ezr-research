@@ -32,8 +32,8 @@ Defines how respondents are weighted: either target shares for one or more
 categorical variables (a known population split by gender or region), or the
 name of a weight column the survey ships, such as the European Social
 Survey's \code{anweight}. Once set, the summary helpers
-(\code{\link[=calc_percentage]{calc_percentage()}}, \code{\link[=calc_nps]{calc_nps()}}, \code{\link[=calc_summary]{calc_summary()}}, \code{\link[=crosstab]{crosstab()}}) weight
-their results automatically, so the weighted margins match your targets. Pass
+(\code{\link[=calc_percentage]{calc_percentage()}}, \code{\link[=calc_percentage_multi]{calc_percentage_multi()}}, \code{\link[=calc_nps]{calc_nps()}},
+\code{\link[=calc_summary]{calc_summary()}}, \code{\link[=crosstab]{crosstab()}}) weight their results automatically, so the weighted margins match your targets. Pass
 \code{weights = FALSE} to any of them to opt out for a single call.
 }
 \details{

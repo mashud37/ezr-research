@@ -14,6 +14,10 @@
   effective sample size, so a weighted margin of error is no longer
   understated. Both gain a `weights` argument, and `diagnose()` gains an
   `n_eff` column, equal to `n` without weights.
+* **`calc_percentage_multi()` allows for weights.** A check-all-that-apply
+  table gains a `wpct` column when weights are active, and a `weights`
+  argument, as in `calc_percentage()`. Banner tables and
+  `export_summary_xlsx()` tabulate these questions unweighted.
 
 ## SPSS and Stata files
 

@@ -13,7 +13,8 @@ calc_percentage_multi(
   digits = 0,
   drop = NULL,
   clean_names = TRUE,
-  split = "auto"
+  split = "auto",
+  weights = NULL
 )
 }
 \arguments{
@@ -42,10 +43,15 @@ the \code{drop_answers} option. See \code{\link[=drop_items]{drop_items()}}.}
 per respondent (\code{"Speed; Drivers"}). \code{"auto"} (default) detects \code{";"}, \code{"|"}
 or \code{","} and splits on it; pass a string to force a delimiter, or \code{FALSE}
 never to split. Only ever applies when \code{prefix} selects exactly one column.}
+
+\item{weights}{Survey weighting for this call: \code{NULL} (default) uses the
+session scheme from \code{\link[=set_weights]{set_weights()}} if one is set; \code{FALSE} forces unweighted;
+or pass an ad-hoc scheme or the name of a weight column. When weighting is
+active a \code{wpct} column (weighted percentage) is added beside \code{n} and \code{pct}.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with \code{option}, \code{n} (respondents choosing
-it) and \code{pct}.
+it) and \code{pct} (and \code{wpct} when weighting is active).
 }
 \description{
 Multi-select questions arrive as a block of columns sharing a prefix, each
@@ -63,6 +69,10 @@ motivation, each option's percentage is "out of 700", and the percentages can
 respondents exactly; without it, each row counts as one respondent. With
 \code{clean_names = TRUE} the option labels are stripped of \code{prefix} and exporter
 artefacts like \code{"A...B"} are turned back into \code{"A / B"}.
+
+With weights, \code{wpct} is the weight of the respondents who picked the option
+as a share of the weight of all who picked any option. \code{n} and \code{pct} stay
+unweighted.
 
 Two export shapes are handled. The usual one is a block of columns, one per
 option, named with a shared \code{prefix}; that is what \code{prefix} selects. The other

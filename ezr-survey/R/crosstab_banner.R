@@ -117,7 +117,7 @@ banner_block_num <- function(data, v, col_vars, which, na_rm, weights,
 # option is a row; the value is the share of respondents who selected it, based
 # on the question-level sample size (respondents who picked any option) computed
 # per banner column by calc_percentage_multi(). Percentages can sum past 100.
-# Multi-select tabulation is unweighted (calc_percentage_multi has no weighting).
+# Multi-select tabulation is unweighted here, as the help page says.
 # The block is tabulated from a frame of its own member columns, with the banner
 # column copied in under a private name, so a banner column that is itself one
 # of the members (the same column in rows and cols) is not reshaped away, and no
@@ -128,7 +128,8 @@ banner_block_multi <- function(data, prefix, members, col_vars, cell, na_rm,
   label <- multiselect_label(prefix)
   val_of <- function(tb) if (count_mode) tb$n else tb$pct
   block <- tibble::as_tibble(data[members])
-  ov <- calc_percentage_multi(block, prefix, drop = drop, digits = digits)
+  ov <- calc_percentage_multi(block, prefix, drop = drop, digits = digits,
+                              weights = FALSE)
   item_levels <- as.character(ov$option)
   blocks <- list(tibble::tibble(
     variable = label, item = item_levels, group = ".overall",
@@ -138,7 +139,7 @@ banner_block_multi <- function(data, prefix, members, col_vars, cell, na_rm,
     by_frame <- block
     by_frame$.banner_by <- as.character(na_blank(data[[g]]))
     tb <- calc_percentage_multi(by_frame, prefix, by = ".banner_by",
-                                drop = drop, digits = digits)
+                                drop = drop, digits = digits, weights = FALSE)
     grid <- tidyr::expand_grid(item = item_levels,
                                group_item = group_levels[[g]])
     seen <- tibble::tibble(item = as.character(tb$option),

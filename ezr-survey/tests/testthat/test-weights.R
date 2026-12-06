@@ -174,6 +174,32 @@ test_that("one weighted percentage worked by hand", {
   expect_equal(yes$wpct, 90)
 })
 
+test_that("a check-all-that-apply table counts each respondent's weight once", {
+  on.exit(clear_weights(), add = TRUE)
+  ticked <- tibble::tibble(
+    id = 1:4,
+    group = c("x", "x", "y", "y"),
+    m_a = c("A", "A", NA, NA),
+    m_b = c("B", NA, "B", NA),
+    weight = c(3, 1, 2, 4)
+  )
+  out <- calc_percentage_multi(ticked, "m_", id = id, weights = "weight")
+  expect_equal(as.character(out$option), c("a", "b"))
+  expect_equal(out$n, c(2L, 2L))
+  expect_equal(out$pct, c(67, 67))
+  expect_equal(out$wpct, c(67, 83))
+
+  by_group <- calc_percentage_multi(ticked, "m_", id = id, by = group,
+                                    weights = "weight")
+  expect_equal(by_group$wpct, c(100, 75, 100))
+
+  expect_false("wpct" %in% names(calc_percentage_multi(ticked, "m_", id = id)))
+  set_weights("weight")
+  expect_equal(calc_percentage_multi(ticked, "m_", id = id)$wpct, c(67, 83))
+  expect_false("wpct" %in% names(
+    calc_percentage_multi(ticked, "m_", id = id, weights = FALSE)))
+})
+
 test_that("a weight column with a problem says what is wrong", {
   survey <- tibble::tibble(answer = c("a", "b", "c"),
                            text = c("1", "2", "3"),

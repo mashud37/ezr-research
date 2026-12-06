@@ -223,8 +223,8 @@ resolve_weights <- function(data, weights = NULL) {
 #' categorical variables (a known population split by gender or region), or the
 #' name of a weight column the survey ships, such as the European Social
 #' Survey's `anweight`. Once set, the summary helpers
-#' ([calc_percentage()], [calc_nps()], [calc_summary()], [crosstab()]) weight
-#' their results automatically, so the weighted margins match your targets. Pass
+#' ([calc_percentage()], [calc_percentage_multi()], [calc_nps()],
+#' [calc_summary()], [crosstab()]) weight their results automatically, so the weighted margins match your targets. Pass
 #' `weights = FALSE` to any of them to opt out for a single call.
 #'
 #' @param ... One scheme per variable, or one weight column. Three forms are

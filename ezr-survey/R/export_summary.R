@@ -45,12 +45,14 @@ summary_chart <- function(data, v, numeric_var, sort, digits, weights) {
 # battery at once (the base is respondents who picked any option).
 multi_table <- function(data, prefix, by_q, sort, digits) {
   rlang::inject(
-    calc_percentage_multi(data, prefix, by = !!by_q, sort = sort, digits = digits)
+    calc_percentage_multi(data, prefix, by = !!by_q, sort = sort, digits = digits,
+                          weights = FALSE)
   )
 }
 
 multi_chart <- function(data, prefix, digits) {
-  tab <- calc_percentage_multi(data, prefix, sort = "desc", digits = digits)
+  tab <- calc_percentage_multi(data, prefix, sort = "desc", digits = digits,
+                               weights = FALSE)
   if (!nrow(tab)) return(NULL)
   plot_bars(tab, title = multiselect_label(prefix))
 }

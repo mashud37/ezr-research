@@ -274,9 +274,13 @@ calc_percentage <- function(data = NULL, column, by = NULL,
 #'   per respondent (`"Speed; Drivers"`). `"auto"` (default) detects `";"`, `"|"`
 #'   or `","` and splits on it; pass a string to force a delimiter, or `FALSE`
 #'   never to split. Only ever applies when `prefix` selects exactly one column.
+#' @param weights Survey weighting for this call: `NULL` (default) uses the
+#'   session scheme from [set_weights()] if one is set; `FALSE` forces unweighted;
+#'   or pass an ad-hoc scheme or the name of a weight column. When weighting is
+#'   active a `wpct` column (weighted percentage) is added beside `n` and `pct`.
 #'
 #' @return A [tibble][tibble::tibble] with `option`, `n` (respondents choosing
-#'   it) and `pct`.
+#'   it) and `pct` (and `wpct` when weighting is active).
 #'
 #' @details
 #' The crucial difference from [calc_percentage()] is the denominator: it is the
@@ -287,6 +291,10 @@ calc_percentage <- function(data = NULL, column, by = NULL,
 #' respondents exactly; without it, each row counts as one respondent. With
 #' `clean_names = TRUE` the option labels are stripped of `prefix` and exporter
 #' artefacts like `"A...B"` are turned back into `"A / B"`.
+#'
+#' With weights, `wpct` is the weight of the respondents who picked the option
+#' as a share of the weight of all who picked any option. `n` and `pct` stay
+#' unweighted.
 #'
 #' Two export shapes are handled. The usual one is a block of columns, one per
 #' option, named with a shared `prefix`; that is what `prefix` selects. The other
@@ -315,7 +323,7 @@ calc_percentage <- function(data = NULL, column, by = NULL,
 calc_percentage_multi <- function(data = NULL, prefix, id = NULL, by = NULL,
                                   sort = c("none", "desc", "asc"),
                                   digits = 0, drop = NULL, clean_names = TRUE,
-                                  split = "auto") {
+                                  split = "auto", weights = NULL) {
   r <- resolve_data_columns(rlang::enquo(data), list(rlang::enquo(prefix)),
                             missing(prefix))
   data <- r$data
@@ -330,6 +338,9 @@ calc_percentage_multi <- function(data = NULL, prefix, id = NULL, by = NULL,
     stop("No columns start with prefix '", prefix, "'.", call. = FALSE)
   }
 
+  w <- resolve_weights(data, weights)
+  weighted <- !is.null(w)
+
   d <- tibble::as_tibble(data)
   id_col <- ".row_id"
   if (!rlang::quo_is_null(id_q)) {
@@ -342,14 +353,16 @@ calc_percentage_multi <- function(data = NULL, prefix, id = NULL, by = NULL,
   } else {
     intersect(as.character(ezrsurvey_default("default_by")), names(d))
   }
+  d[[".w"]] <- if (weighted) w else 1
+  keep <- c(id_col, by_names, ".w")
 
   delim <- packed_delimiter(d, opt_cols, split)
 
   if (!is.null(delim)) {
-    long <- unpack_long(d, opt_cols, c(id_col, by_names), delim)
+    long <- unpack_long(d, opt_cols, keep, delim)
   } else {
     long <- d %>%
-      dplyr::select(dplyr::all_of(c(id_col, by_names)),
+      dplyr::select(dplyr::all_of(keep),
                     dplyr::all_of(opt_cols)) %>%
       tidyr::pivot_longer(dplyr::all_of(opt_cols),
                           names_to = "option", values_to = "value") %>%
@@ -371,24 +384,33 @@ calc_percentage_multi <- function(data = NULL, prefix, id = NULL, by = NULL,
 
   long <- drop_rows(long, "option", drop)
 
-  counts <- long %>%
+  # One row per respondent and option, and one per respondent, so that each
+  # respondent's weight is added once.
+  ticks <- dplyr::distinct(long, !!!rlang::syms(c(by_names, "option", id_col)),
+                           .keep_all = TRUE)
+  people <- dplyr::distinct(long, !!!rlang::syms(c(by_names, id_col)),
+                            .keep_all = TRUE)
+  counts <- ticks %>%
     dplyr::group_by(dplyr::across(dplyr::all_of(by_names)), .data$option) %>%
-    dplyr::summarise(n = dplyr::n_distinct(.data[[id_col]]), .groups = "drop")
+    dplyr::summarise(n = dplyr::n(), .wsum = sum(.data$.w), .groups = "drop")
 
   if (length(by_names) > 0L) {
-    denom <- long %>%
+    denom <- people %>%
       dplyr::group_by(dplyr::across(dplyr::all_of(by_names))) %>%
-      dplyr::summarise(.denom = dplyr::n_distinct(.data[[id_col]]),
+      dplyr::summarise(.denom = dplyr::n(), .wdenom = sum(.data$.w),
                        .groups = "drop")
-    out <- counts %>%
-      dplyr::left_join(denom, by = by_names) %>%
-      dplyr::mutate(pct = round(.data$n / .data$.denom * 100, digits)) %>%
-      dplyr::select(-".denom")
+    out <- dplyr::left_join(counts, denom, by = by_names)
   } else {
-    denom <- dplyr::n_distinct(long[[id_col]])
-    out <- counts %>%
-      dplyr::mutate(pct = round(.data$n / denom * 100, digits))
+    out <- dplyr::mutate(counts, .denom = nrow(people),
+                         .wdenom = sum(people$.w))
   }
+  out <- dplyr::mutate(out, pct = round(.data$n / .data$.denom * 100, digits))
+  if (weighted) {
+    out <- dplyr::mutate(
+      out, wpct = round(.data$.wsum / .data$.wdenom * 100, digits)
+    )
+  }
+  out <- dplyr::select(out, -dplyr::all_of(c(".wsum", ".denom", ".wdenom")))
 
   out <- order_factor(out, "option", sort = sort)
   tibble::as_tibble(out)
