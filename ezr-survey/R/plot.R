@@ -696,9 +696,11 @@ plot_nps <- function(data = NULL, value, title = NULL) {
   tab$pct <- round(tab$n / total * 100)
   tab$group <- nps_group(tab$nps_value)
 
-  score <- round(mean(nps_group(v), na.rm = TRUE) * 100)
-  grp <- tapply(tab$pct, tab$group, sum)
-  share <- function(g) if (is.na(grp[as.character(g)])) 0 else grp[[as.character(g)]]
+  groups <- nps_group(v)
+  score <- round(mean(groups, na.rm = TRUE) * 100)
+  # From the respondents, as calc_nps() does: the rounded bars need not add up
+  # to the group's own rounded share.
+  share <- function(g) round(mean(groups == g) * 100)
   ymax <- nice_max(tab$pct, unit = 5) + 12
   if (is.null(title)) title <- paste0("Net Promoter Score of: ", score)
 

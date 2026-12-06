@@ -122,6 +122,16 @@ test_that("each NPS callout is centred over the bars it describes", {
   expect_equal(callout_x("PROMOTER"), 10.5)
 })
 
+test_that("the NPS callouts carry the shares calc_nps() reports", {
+  p <- plot_nps(podracing_survey, nps_value)
+  callouts <- unlist(lapply(p$layers, function(layer) layer$aes_params$label))
+  nps <- calc_nps(podracing_survey, nps_value, weights = FALSE)
+  # the bars round to 1 + 4 + 7 + 12 = 24, the group itself is 25.2%
+  expect_true(any(startsWith(callouts, paste0(nps$pct_detractors, "% DETRACTOR"))))
+  expect_true(any(startsWith(callouts, paste0(nps$pct_passives, "% PASSIVE"))))
+  expect_true(any(startsWith(callouts, paste0(nps$pct_promoters, "% PROMOTER"))))
+})
+
 test_that("plot_ipm builds", {
   skip_if_not_installed("rwa")
   m <- ipm_model(podracing_survey, nps_value, "ratings_")

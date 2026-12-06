@@ -33,6 +33,12 @@
 * `calc_importance()` and `ipm_model()` with `method = "rwa"` no longer print
   the progress lines that rwa 1.0.1 added.
 
+## Group shares on the NPS chart
+
+* **`plot_nps()`** labels detractors, passives and promoters with the shares
+  `calc_nps()` reports. The labels were the sums of the rounded bars, which
+  could be a point off.
+
 # ezrsurvey 0.7.1
 
 ## Binary columns across the top of a banner
