@@ -30,9 +30,9 @@ calc_nps(data = NULL, value, by = NULL, weights = NULL)
 
   Survey weighting: `NULL` (default) uses the session scheme from
   [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
-  if set; `FALSE` forces unweighted; or pass an ad-hoc scheme. When
-  weighting is active `nps` is the weighted score (`n` stays the
-  unweighted base).
+  if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the
+  name of a weight column. When weighting is active `nps` is the
+  weighted score (`n` stays the unweighted base).
 
 ## Value
 

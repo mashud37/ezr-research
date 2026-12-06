@@ -65,7 +65,7 @@ Other config:
 ezrsurvey_options(pct_axis_max = 100)
 tmp <- tempfile(fileext = ".yml")
 save_ezrsurvey_profile(tmp, include_orders = FALSE)
-#> Saved ezrsurvey profile to /tmp/RtmpAvl9af/file1dea472e2aad.yml
+#> Saved ezrsurvey profile to /tmp/RtmpscbMuN/file1d06629b2608.yml
 readLines(tmp)
 #> [1] "pct_axis_max: 100.0"
 reset_ezrsurvey_options()

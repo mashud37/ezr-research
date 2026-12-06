@@ -9,7 +9,7 @@ margins and an overall reliability verdict.
 ## Usage
 
 ``` r
-precision_summary(data = NULL, ..., z = 1.96)
+precision_summary(data = NULL, ..., z = 1.96, weights = NULL)
 ```
 
 ## Arguments
@@ -29,6 +29,13 @@ precision_summary(data = NULL, ..., z = 1.96)
 - z:
 
   Confidence multiplier for the margins of error. Default `1.96` (95%).
+
+- weights:
+
+  Survey weighting: `NULL` (default) uses the session weights from
+  [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
+  if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the
+  name of a weight column.
 
 ## Value
 

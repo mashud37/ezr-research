@@ -40,7 +40,9 @@ percentage points, the form used in report footnotes and the one
 [`margin_of_error()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/margin_of_error.md)
 needs if you want the margin in points. Inputs above 1 are treated as
 percentages and divided by 100, so `se_prop(33, n)` and
-`se_prop(0.33, n)` agree.
+`se_prop(0.33, n)` agree. With weighted data, pass the effective sample
+size as `n` (see
+[`diagnose()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/diagnose.md)).
 
 ## See also
 

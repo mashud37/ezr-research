@@ -95,6 +95,7 @@ it without comment.
 
 Other import:
 [`parse_filename()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/parse_filename.md),
+[`read_labelled()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/read_labelled.md),
 [`select_prefix()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/select_prefix.md),
 [`select_suffix()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/select_suffix.md)
 

@@ -15,7 +15,7 @@ and an overall reliability verdict."><meta property="og:image" content="https://
 
     <a class="navbar-brand me-2" href="../index.html">ezrsurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,7 +52,7 @@ and an overall reliability verdict.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">precision_summary</span><span class="op">(</span>data <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span>, z <span class="op">=</span> <span class="fl">1.96</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">precision_summary</span><span class="op">(</span>data <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span>, z <span class="op">=</span> <span class="fl">1.96</span>, weights <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -73,6 +73,12 @@ categorical column that is not free text or an identifier.</p></dd>
 <dt id="arg-z">z<a class="anchor" aria-label="anchor" href="#arg-z"></a></dt>
 <dd><p>Confidence multiplier for the margins of error. Default <code>1.96</code>
 (95%).</p></dd>
+
+
+<dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
+<dd><p>Survey weighting: <code>NULL</code> (default) uses the session weights
+from <code><a href="set_weights.html">set_weights()</a></code> if set; <code>FALSE</code> forces unweighted; or pass an ad-hoc
+scheme or the name of a weight column.</p></dd>
 
 </dl></div>
     <div class="section level2">

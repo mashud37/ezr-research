@@ -86,8 +86,8 @@ calc_percentage(
   Survey weighting for this call: `NULL` (default) uses the session
   scheme from
   [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
-  if one is set; `FALSE` forces unweighted; or pass an ad-hoc scheme
-  (any form
+  if one is set; `FALSE` forces unweighted; or pass an ad-hoc scheme or
+  the name of a weight column (any form
   [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
   accepts) to weight just this call. When weighting is active a `wpct`
   column (weighted percentage) is added beside `n` and `pct`.

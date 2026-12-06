@@ -47,6 +47,7 @@ plus a couple of id columns without naming every variable. Order is
 Other import:
 [`parse_filename()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/parse_filename.md),
 [`read_folder()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/read_folder.md),
+[`read_labelled()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/read_labelled.md),
 [`select_suffix()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/select_suffix.md)
 
 ## Examples

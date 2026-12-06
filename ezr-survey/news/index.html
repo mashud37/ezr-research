@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ezrsurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,26 @@
       <small>Source: <a href="https://github.com/mashud37/ezr-research/blob/HEAD/ezr-survey/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.8.0" id="ezrsurvey-080">ezrsurvey 0.8.0<a class="anchor" aria-label="anchor" href="#ezrsurvey-080"></a></h2>
+<div class="section level3">
+<h3 id="weights-the-survey-ships-0-8-0">Weights the survey ships<a class="anchor" aria-label="anchor" href="#weights-the-survey-ships-0-8-0"></a></h3>
+<ul><li>
+<strong><code>set_weights("anweight")</code> and <code>weights = "anweight"</code></strong> use a weight column that comes with the data, such as the European Social Survey’s analysis weight, in place of a raking scheme. The column is scaled to mean 1 and <code><a href="../reference/set_weights.html">set_weights()</a></code> reports its design effect, as for raked weights. A missing, non-numeric or negative weight is an error that names the column. Raking on top of a weight column, and variance from strata or clusters, are left to the survey package.</li>
+<li>
+<strong><code><a href="../reference/diagnose.html">diagnose()</a></code> and <code><a href="../reference/precision_summary.html">precision_summary()</a></code> allow for weights.</strong> With weights active, estimates are weighted and standard errors and margins use the effective sample size, so a weighted margin of error is no longer understated. Both gain a <code>weights</code> argument, and <code><a href="../reference/diagnose.html">diagnose()</a></code> gains an <code>n_eff</code> column, equal to <code>n</code> without weights.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="spss-and-stata-files-0-8-0">SPSS and Stata files<a class="anchor" aria-label="anchor" href="#spss-and-stata-files-0-8-0"></a></h3>
+<ul><li>
+<strong><code><a href="../reference/read_labelled.html">read_labelled()</a></code></strong> reads one <code>.sav</code> or <code>.dta</code> file through haven (now suggested). Declared missing codes become <code>NA</code>, fully labelled columns become factors in code order, scales labelled only at their ends stay numeric, and each column’s question wording is kept in its <code>label</code> attribute. <code>factors</code> and <code>numbers</code> overrule the rule for the columns you name.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="quieter-relative-weights-0-8-0">Quieter relative weights<a class="anchor" aria-label="anchor" href="#quieter-relative-weights-0-8-0"></a></h3>
+<ul><li>
+<code><a href="../reference/calc_importance.html">calc_importance()</a></code> and <code><a href="../reference/ipm_model.html">ipm_model()</a></code> with <code>method = "rwa"</code> no longer print the progress lines that rwa 1.0.1 added.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.7.1" id="ezrsurvey-071">ezrsurvey 0.7.1<a class="anchor" aria-label="anchor" href="#ezrsurvey-071"></a></h2><p class="text-muted">CRAN release: 2026-11-04</p>
 <div class="section level3">

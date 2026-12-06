@@ -82,10 +82,10 @@ crosstab(
 
   Survey weighting: `NULL` (default) uses the session scheme from
   [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
-  if set; `FALSE` forces unweighted; or pass an ad-hoc scheme. When
-  weighting is active the cells default to weighted values – weighted
-  counts, weighted percentages, or (for a numeric `value`) the weighted
-  mean.
+  if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the
+  name of a weight column. When weighting is active the cells default to
+  weighted values – weighted counts, weighted percentages, or (for a
+  numeric `value`) the weighted mean.
 
 ## Value
 

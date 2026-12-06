@@ -20,7 +20,7 @@ weight_vector(data = NULL, weights = NULL)
 
 - weights:
 
-  A weighting scheme (any form accepted by
+  A weighting scheme or a weight column's name (any form accepted by
   [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)).
   If `NULL` (default), the session scheme is used.
 
@@ -33,7 +33,8 @@ A numeric vector of length `nrow(data)`, normalised to mean 1.
 This is the function behind the automatic weighting: each respondent's
 weight is `target_share / sample_share` for their category (raked across
 variables when there are several), normalised so the weighted base
-equals the unweighted one. Pair it with
+equals the unweighted one. For a weight column it is that column scaled
+to mean 1. Pair it with
 [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)'s
 reported design effect to judge how much precision the weighting costs.
 

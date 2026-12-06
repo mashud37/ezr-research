@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ezrsurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -266,11 +266,11 @@ error and margin of error for any column – numeric (point) or
 categorical (proportion).</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/diagnose.html">diagnose</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, <span class="va">nps_value</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 9</span></span></span>
-<span><span class="co">#&gt;   variable    type  unit       n estimate    se   rse   moe precision     </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> demo_gender prop  ppt      951    55.2   1.61  2.92  3.16 high precision</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> nps_value   mean  points  <span style="text-decoration: underline;">1</span>000     7.56  0.06  0.74  0.11 high precision</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 10</span></span></span>
+<span><span class="co">#&gt;   variable    type  unit       n n_eff estimate    se   rse   moe precision     </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> demo_gender prop  ppt      951   951    55.2   1.61  2.92  3.16 high precision</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> nps_value   mean  points  <span style="text-decoration: underline;">1</span>000  <span style="text-decoration: underline;">1</span>000     7.56  0.06  0.74  0.11 high precision</span></span></code></pre></div>
 <p>For a one-shot, plain-language read on the whole study,
 <code><a href="../reference/precision_summary.html">precision_summary()</a></code> picks the point-scale and proportion
 variables for you and writes the bullet points you would otherwise

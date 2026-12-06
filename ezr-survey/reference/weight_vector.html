@@ -11,7 +11,7 @@ column, or feed them to another tool."><meta property="og:image" content="https:
 
     <a class="navbar-brand me-2" href="../index.html">ezrsurvey</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,8 @@ used.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>A weighting scheme (any form accepted by <code><a href="set_weights.html">set_weights()</a></code>). If
+<dd><p>A weighting scheme or a weight column's name (any form
+accepted by <code><a href="set_weights.html">set_weights()</a></code>). If
 <code>NULL</code> (default), the session scheme is used.</p></dd>
 
 </dl></div>
@@ -72,6 +73,7 @@ used.</p></dd>
     <p>This is the function behind the automatic weighting: each respondent's weight is
 <code>target_share / sample_share</code> for their category (raked across variables when
 there are several), normalised so the weighted base equals the unweighted one.
+For a weight column it is that column scaled to mean 1.
 Pair it with <code><a href="set_weights.html">set_weights()</a></code>'s reported design effect to judge how much
 precision the weighting costs.</p>
     </div>

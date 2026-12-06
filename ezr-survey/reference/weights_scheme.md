@@ -16,9 +16,9 @@ clear_weights()
 
 ## Value
 
-`get_weights()` returns the scheme (a named list of target vectors;
-error if none is set); `has_weights()` returns a logical;
-`clear_weights()` returns `TRUE` invisibly.
+`get_weights()` returns the scheme (a named list of target vectors, or
+the name of the weight column; error if none is set); `has_weights()`
+returns a logical; `clear_weights()` returns `TRUE` invisibly.
 
 ## Details
 
