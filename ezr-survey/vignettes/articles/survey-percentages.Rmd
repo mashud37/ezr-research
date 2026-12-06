@@ -211,7 +211,7 @@ nrow(podracing_survey)
 ## Where to next
 
 - A question where respondents tick several answers needs a different base:
-  `calc_percentage_multi()`.
+  [How to analyse check-all-that-apply survey questions in R](survey-check-all-that-apply.html).
 - Two questions against each other: `crosstab()`, and `vignette("banner-tables")`
   for a full table of questions by groups.
 - A sample that does not match the population: `set_weights()`.
