@@ -1,8 +1,11 @@
 ---
-title: "Quarto reports"
+title: "Survey reports with Quarto in R"
+description: >
+  A survey report you edit once and render again each wave, as HTML, PDF, Word
+  or PowerPoint.
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Quarto reports}
+  %\VignetteIndexEntry{Survey reports with Quarto in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

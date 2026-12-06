@@ -1,8 +1,11 @@
 ---
-title: "PowerPoint decks"
+title: "PowerPoint decks from survey results in R"
+description: >
+  Turn survey tables and charts into a PowerPoint deck from R: in one call,
+  slide by slide, or on your organisation's template.
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{PowerPoint decks}
+  %\VignetteIndexEntry{PowerPoint decks from survey results in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

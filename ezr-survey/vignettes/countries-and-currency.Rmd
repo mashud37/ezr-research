@@ -1,8 +1,11 @@
 ---
-title: "Countries, regions and currency"
+title: "Countries, regions and currency in survey data"
+description: >
+  Clean a typed country column, add regions and ISO codes, and convert amounts
+  answered in different currencies, in R.
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Countries, regions and currency}
+  %\VignetteIndexEntry{Countries, regions and currency in survey data}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

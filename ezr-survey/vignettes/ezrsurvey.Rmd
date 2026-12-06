@@ -1,5 +1,8 @@
 ---
 title: "Getting started with ezrsurvey"
+description: >
+  A whole survey analysis in R on the practice data: percentages, Net Promoter
+  Score, drivers of satisfaction, precision and saving the results.
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Getting started with ezrsurvey}
