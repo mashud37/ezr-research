@@ -73,7 +73,7 @@ jobs:
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <meta name="google-site-verification" content="8iQB9b6RgmqvGVV3iIQT4HtuByRxVxKR3iU_9s-K9lU" />
             <meta name="description" content="ezrsurvey: one-line survey analysis in R and Python. Percentages, crosstabs, Net Promoter Score, weighting, charts and reports.">
-            <title>ezr research packages</title>
+            <title>ezrresearch</title>
             <style>
               :root { color-scheme: light dark; --ink: #12314e; --bg: #ffffff; }
               @media (prefers-color-scheme: dark) {
@@ -97,10 +97,10 @@ jobs:
           </head>
           <body>
             <main>
-              <h1>ezr research</h1>
+              <h1>ezrresearch</h1>
               <p class="lede">R packages for consumer and survey research, and their Python ports.</p>
               <ul>
-                <li><a href="ezr-survey/">ezrsurvey</a>
+                <li><a href="ezr-survey/">ezrsurvey for R</a>
                   <span>Single-line helpers for consumer survey analysis.</span></li>
                 <li><a href="https://mashud37.github.io/ezr-survey-py/">ezrsurvey for Python</a>
                   <span>The Python port of ezrsurvey, built on pandas.</span></li>
@@ -113,6 +113,21 @@ jobs:
                 <li>Analyse a check-all-that-apply question
                   <span><a href="ezr-survey/articles/survey-check-all-that-apply.html">R</a>
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-check-all-that-apply.html">Python</a></span></li>
+                <li>Plot and score Likert scale questions
+                  <span><a href="ezr-survey/articles/survey-likert-scales.html">R</a>
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-likert-scales.html">Python</a></span></li>
+                <li>Calculate the Net Promoter Score
+                  <span><a href="ezr-survey/articles/net-promoter-score.html">R</a>
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/net-promoter-score.html">Python</a></span></li>
+                <li>Calculate the margin of error
+                  <span><a href="ezr-survey/articles/survey-margin-of-error.html">R</a>
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-margin-of-error.html">Python</a></span></li>
+                <li>Weight survey data to population targets
+                  <span><a href="ezr-survey/articles/survey-weighting-raking.html">R</a>
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-weighting-raking.html">Python</a></span></li>
+                <li>Run a key driver analysis
+                  <span><a href="ezr-survey/articles/key-driver-analysis.html">R</a>
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/key-driver-analysis.html">Python</a></span></li>
               </ul>
             </main>
           </body>
