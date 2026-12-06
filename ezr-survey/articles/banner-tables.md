@@ -1,4 +1,4 @@
-# Banner tables
+# Crosstabs and banner tables in R
 
 ``` r
 

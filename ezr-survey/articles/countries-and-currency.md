@@ -1,4 +1,4 @@
-# Countries, regions and currency
+# Countries, regions and currency in survey data
 
 ``` r
 

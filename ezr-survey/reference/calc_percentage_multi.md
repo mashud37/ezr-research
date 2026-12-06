@@ -18,7 +18,8 @@ calc_percentage_multi(
   digits = 0,
   drop = NULL,
   clean_names = TRUE,
-  split = "auto"
+  split = "auto",
+  weights = NULL
 )
 ```
 
@@ -69,10 +70,20 @@ calc_percentage_multi(
   or `FALSE` never to split. Only ever applies when `prefix` selects
   exactly one column.
 
+- weights:
+
+  Survey weighting for this call: `NULL` (default) uses the session
+  scheme from
+  [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
+  if one is set; `FALSE` forces unweighted; or pass an ad-hoc scheme or
+  the name of a weight column. When weighting is active a `wpct` column
+  (weighted percentage) is added beside `n` and `pct`.
+
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`option`, `n` (respondents choosing it) and `pct`.
+`option`, `n` (respondents choosing it) and `pct` (and `wpct` when
+weighting is active).
 
 ## Details
 
@@ -86,6 +97,10 @@ than 100. Supply `id` to count distinct respondents exactly; without it,
 each row counts as one respondent. With `clean_names = TRUE` the option
 labels are stripped of `prefix` and exporter artefacts like `"A...B"`
 are turned back into `"A / B"`.
+
+With weights, `wpct` is the weight of the respondents who picked the
+option as a share of the weight of all who picked any option. `n` and
+`pct` stay unweighted.
 
 Two export shapes are handled. The usual one is a block of columns, one
 per option, named with a shared `prefix`; that is what `prefix` selects.

@@ -5,6 +5,7 @@ more categorical variables (a known population split by gender or
 region), or the name of a weight column the survey ships, such as the
 European Social Survey's `anweight`. Once set, the summary helpers
 ([`calc_percentage()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage.md),
+[`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md),
 [`calc_nps()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_nps.md),
 [`calc_summary()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_summary.md),
 [`crosstab()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab.md))

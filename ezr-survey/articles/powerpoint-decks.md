@@ -1,4 +1,4 @@
-# PowerPoint decks
+# PowerPoint decks from survey results in R
 
 ``` r
 

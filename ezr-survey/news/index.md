@@ -22,6 +22,13 @@
   `weights` argument, and
   [`diagnose()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/diagnose.md)
   gains an `n_eff` column, equal to `n` without weights.
+- **[`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md)
+  allows for weights.** A check-all-that-apply table gains a `wpct`
+  column when weights are active, and a `weights` argument, as in
+  [`calc_percentage()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage.md).
+  Banner tables and
+  [`export_summary_xlsx()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/export_summary_xlsx.md)
+  tabulate these questions unweighted.
 
 ### SPSS and Stata files
 

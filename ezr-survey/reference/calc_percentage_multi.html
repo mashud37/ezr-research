@@ -61,7 +61,8 @@ selected at least one option.</p>
 <span>  digits <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  drop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  clean_names <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  split <span class="op">=</span> <span class="st">"auto"</span></span>
+<span>  split <span class="op">=</span> <span class="st">"auto"</span>,</span>
+<span>  weights <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -110,11 +111,18 @@ per respondent (<code>"Speed; Drivers"</code>). <code>"auto"</code> (default) de
 or <code>","</code> and splits on it; pass a string to force a delimiter, or <code>FALSE</code>
 never to split. Only ever applies when <code>prefix</code> selects exactly one column.</p></dd>
 
+
+<dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
+<dd><p>Survey weighting for this call: <code>NULL</code> (default) uses the
+session scheme from <code><a href="set_weights.html">set_weights()</a></code> if one is set; <code>FALSE</code> forces unweighted;
+or pass an ad-hoc scheme or the name of a weight column. When weighting is
+active a <code>wpct</code> column (weighted percentage) is added beside <code>n</code> and <code>pct</code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> with <code>option</code>, <code>n</code> (respondents choosing
-it) and <code>pct</code>.</p>
+it) and <code>pct</code> (and <code>wpct</code> when weighting is active).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -126,6 +134,9 @@ motivation, each option's percentage is "out of 700", and the percentages can
 respondents exactly; without it, each row counts as one respondent. With
 <code>clean_names = TRUE</code> the option labels are stripped of <code>prefix</code> and exporter
 artefacts like <code>"A...B"</code> are turned back into <code>"A / B"</code>.</p>
+<p>With weights, <code>wpct</code> is the weight of the respondents who picked the option
+as a share of the weight of all who picked any option. <code>n</code> and <code>pct</code> stay
+unweighted.</p>
 <p>Two export shapes are handled. The usual one is a block of columns, one per
 option, named with a shared <code>prefix</code>; that is what <code>prefix</code> selects. The other
 is a single column holding every answer a respondent ticked, joined by a

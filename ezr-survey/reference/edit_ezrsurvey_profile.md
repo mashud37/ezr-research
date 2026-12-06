@@ -52,6 +52,6 @@ Other config:
 ``` r
 tmp <- tempfile(fileext = ".yml")
 edit_ezrsurvey_profile(tmp)
-#> Wrote ezrsurvey profile template to /tmp/RtmpscbMuN/file1d0668ed689c.yml
-#> ezrsurvey profile is at: /tmp/RtmpscbMuN/file1d0668ed689c.yml
+#> Wrote ezrsurvey profile template to /tmp/RtmpayMmyq/file1c62270c9a5c.yml
+#> ezrsurvey profile is at: /tmp/RtmpayMmyq/file1c62270c9a5c.yml
 ```

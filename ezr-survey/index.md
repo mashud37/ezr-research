@@ -17,8 +17,7 @@ shopping survey) – so every example runs out of the box.
 
 ``` r
 
-# install.packages("pak")
-pak::pak("mashud37/ezr-research/ezr-survey")
+install.packages("ezrsurvey")
 ```
 
 The analysis core depends only on dplyr, ggplot2, tidyr, tibble, readr,
@@ -164,10 +163,10 @@ The front page is the tour. The details live in their own articles:
 | Article | What it covers |
 |----|----|
 | [Getting started](https://mashud37.github.io/ezr-research/ezr-survey/articles/ezrsurvey.html) | A whole analysis end to end on the bundled data |
-| [Banner tables](https://mashud37.github.io/ezr-research/ezr-survey/articles/banner-tables.html) | The client’s working table: cell types, weighting, automatic variable choice, checkpointed runs |
-| [Countries, regions and currency](https://mashud37.github.io/ezr-research/ezr-survey/articles/countries-and-currency.html) | Free-text country columns, ISO 3166-1 in and out, converting money people answered in their own currency |
-| [PowerPoint decks](https://mashud37.github.io/ezr-research/ezr-survey/articles/powerpoint-decks.html) | One-call decks, slide-at-a-time decks, your org template, Google Slides |
-| [Quarto reports](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.html) | A report you edit and re-render each wave, in html, pdf, docx or pptx |
+| [Crosstabs and banner tables](https://mashud37.github.io/ezr-research/ezr-survey/articles/banner-tables.html) | The client’s working table: cell types, weighting, automatic variable choice, checkpointed runs |
+| [Countries, regions and currency in survey data](https://mashud37.github.io/ezr-research/ezr-survey/articles/countries-and-currency.html) | Free-text country columns, ISO 3166-1 in and out, converting money people answered in their own currency |
+| [PowerPoint decks from survey results](https://mashud37.github.io/ezr-research/ezr-survey/articles/powerpoint-decks.html) | One-call decks, slide-at-a-time decks, your org template, Google Slides |
+| [Survey reports with Quarto](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.html) | A report you edit and re-render each wave, in html, pdf, docx or pptx |
 
 ## License
 
