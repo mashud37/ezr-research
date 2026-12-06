@@ -1,0 +1,220 @@
+---
+title: "How to calculate percentages for a survey question in R"
+description: >
+  Turn the answers to a survey question into counts and percentages in R with
+  one line of ezrsurvey, then sort, group, re-base and check the result.
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 4
+)
+```
+
+The first thing asked of any survey question is what share of respondents gave
+each answer. `calc_percentage()` from the ezrsurvey package answers that in one
+line. It counts each answer, leaves out blanks and "Prefer not to answer", and
+returns a frequency table: the counts beside the percentages.
+
+```{r, eval = FALSE}
+install.packages("ezrsurvey")
+```
+
+```{r setup, message = FALSE}
+library(ezrsurvey)
+```
+
+```{r}
+calc_percentage(podracing_survey, demo_gender)
+```
+
+`podracing_survey` is a practice dataset that comes with the package: 1,000
+simulated fans of a racing series, one row per respondent. `n` is the number of
+respondents who gave each answer. `pct` is their share, in percent, of everyone
+who answered the question.
+
+## With your own data
+
+Any table with one row per respondent works. Read the file, then name the table
+and the column that holds the question.
+
+```{r, eval = FALSE}
+answers = read.csv("my-survey.csv")
+
+calc_percentage(answers, gender)
+```
+
+## Largest answer first
+
+`sort = "desc"` puts the most common answer at the top, and `sort = "asc"` at
+the bottom.
+
+```{r}
+calc_percentage(podracing_survey, demo_job, sort = "desc")
+```
+
+## Answers in the order of the scale
+
+Answers stored as text come out in alphabetical order, which puts "Very likely"
+after "Unlikely". `levels` gives the order they should appear in.
+
+```{r}
+calc_percentage(
+  podracing_survey, satis_return,
+  levels = c("Very unlikely", "Unlikely", "Not sure", "Likely", "Very likely")
+)
+```
+
+To set an order once and have every later table use it, see `register_order()`.
+
+## Leaving an answer out
+
+`drop` removes an answer before counting. The percentages are then worked out
+again on the respondents who remain (re-based), so they still add up to 100.
+
+```{r}
+calc_percentage(podracing_survey, demo_job, drop = "Unemployed")
+```
+
+## Blanks and "Prefer not to answer"
+
+Empty cells and non-answers such as "Prefer not to answer" are left out unless
+you ask for them. In the practice data 49 of the 1,000 respondents gave no
+gender, which is why the first table counts 951 people. `na_rm = FALSE` keeps
+them in.
+
+```{r}
+calc_percentage(podracing_survey, demo_gender, na_rm = FALSE)
+```
+
+This is also the table a hand-written `count()` and `mutate()` gives, because
+those count a blank as an answer of its own. "Male" then reads 52% where the
+share among those who answered is 55%.
+
+## Decimal places
+
+Percentages are rounded to whole numbers. `digits` sets the number of decimal
+places.
+
+```{r}
+calc_percentage(podracing_survey, demo_gender, digits = 1)
+```
+
+## Percentages within groups
+
+`by` splits the respondents into groups and works out the percentages inside
+each one, so every group adds up to 100. With `wide = TRUE` the result has one
+row per group and one column per answer, the shape of a table on a slide.
+
+```{r}
+calc_percentage(
+  podracing_survey, satis_return,
+  by = region, wide = TRUE,
+  levels = c("Very unlikely", "Unlikely", "Not sure", "Likely", "Very likely")
+)
+```
+
+## Percentages for part of the sample
+
+To look at some of the respondents only, `filter()` them first and pass the
+result on with the pipe (`%>%`). `library(ezrsurvey)` loads dplyr, so `filter()`
+is ready to use.
+
+```{r}
+podracing_survey %>%
+  filter(region == "Europe") %>%
+  calc_percentage(demo_job, sort = "desc")
+```
+
+Several conditions go into the same `filter()`, separated by commas.
+
+```{r}
+podracing_survey %>%
+  filter(region == "Europe", demo_gender == "Female") %>%
+  calc_percentage(demo_job, sort = "desc")
+```
+
+The `n` column shows how many respondents are left. In a small group each
+percentage rests on few people: here 13 respondents make 11%.
+
+## Weighted percentages
+
+When the sample does not match the population, the answers can be weighted.
+Half of the respondents in the practice data are from North America. Suppose the
+fans are in fact spread across the regions as below. `weights` takes those
+target shares, and the table gains a `wpct` column, the weighted percentage,
+beside the plain one.
+
+```{r}
+calc_percentage(
+  podracing_survey, satis_return,
+  levels = c("Very unlikely", "Unlikely", "Not sure", "Likely", "Very likely"),
+  weights = c(
+    variable = "region",
+    "Asia" = 0.30, "Europe" = 0.25, "Latin America" = 0.15,
+    "North America" = 0.25, "Oceania" = 0.05
+  )
+)
+```
+
+"Very likely" rises from 26% to 28%. Respondents from Asia are few in the
+sample and keener to return, and they now count for more. `set_weights()` stores
+the shares once, so that every later table is weighted.
+
+## Several questions at once
+
+`calc_percentage_batch()` takes any number of questions and stacks their tables,
+with a column saying which question each row belongs to.
+
+```{r}
+calc_percentage_batch(podracing_survey, demo_gender, demo_job)
+```
+
+## As a chart
+
+The table goes straight into `plot_bars()`, which chooses the direction of the
+bars and wraps long labels.
+
+```{r, fig.alt = "Horizontal bar chart of employment status in the practice survey, largest group first: employed full-time 46%, student 23%, employed part-time 13%, not in labour force 12%, unemployed 6%."}
+calc_percentage(podracing_survey, demo_job, sort = "desc") %>%
+  plot_bars()
+```
+
+## Saving the table
+
+`save_data()` writes the table to the file you name. The ending of the name
+sets the format: `.xlsx` for Excel (this needs the writexl package), `.csv` for
+a plain text table.
+
+```{r, eval = FALSE}
+calc_percentage(podracing_survey, demo_gender) %>%
+  save_data("gender.xlsx")
+```
+
+## Checking the result
+
+Two sums show whether a table can be trusted. The percentages add up to 100
+(99 or 101 can happen through rounding), and the counts add up to the number of
+respondents who answered, which is never more than the number of rows.
+
+```{r}
+result = calc_percentage(podracing_survey, demo_gender)
+
+sum(result$pct)
+sum(result$n)
+nrow(podracing_survey)
+```
+
+## Where to next
+
+- A question where respondents tick several answers needs a different base:
+  `calc_percentage_multi()`.
+- Two questions against each other: `crosstab()`, and `vignette("banner-tables")`
+  for a full table of questions by groups.
+- A sample that does not match the population: `set_weights()`.
+- How far a percentage can be trusted: `margin_of_error()` and `diagnose()`.
+- The same steps in Python:
+  [How to calculate percentages for a survey question in Python](https://mashud37.github.io/ezr-survey-py/articles/survey-percentages.html).
