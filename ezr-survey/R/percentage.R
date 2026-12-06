@@ -144,7 +144,7 @@ order_factor <- function(df, key, sort = c("none", "desc", "asc"),
 #'   `drop_answers` option (`NULL` = drop nothing; see [ezrsurvey_options()]).
 #' @param weights Survey weighting for this call: `NULL` (default) uses the
 #'   session scheme from [set_weights()] if one is set; `FALSE` forces unweighted;
-#'   or pass an ad-hoc scheme (any form [set_weights()] accepts) to weight just
+#'   or pass an ad-hoc scheme or the name of a weight column (any form [set_weights()] accepts) to weight just
 #'   this call. When weighting is active a `wpct` column (weighted percentage) is
 #'   added beside `n` and `pct`.
 #'
@@ -405,7 +405,7 @@ calc_percentage_multi <- function(data = NULL, prefix, id = NULL, by = NULL,
 #' @param by Optional grouping column(s); see [calc_percentage()].
 #' @param na_rm Drop `NA` before summarising. Defaults to `TRUE`.
 #' @param weights Survey weighting: `NULL` (default) uses the session scheme from
-#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme.
+#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 #'   When weighting is active the `mean`, `median` and `sd` become their weighted
 #'   versions (`n` stays the unweighted base).
 #'

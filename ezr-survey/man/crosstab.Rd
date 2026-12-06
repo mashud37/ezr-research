@@ -47,7 +47,7 @@ and \code{y} before tabulating (e.g. \code{c("Other")}), matched case-insensitiv
 Defaults to the \code{drop_answers} option. See \code{\link[=drop_items]{drop_items()}}.}
 
 \item{weights}{Survey weighting: \code{NULL} (default) uses the session scheme from
-\code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme.
+\code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 When weighting is active the cells default to weighted values -- weighted
 counts, weighted percentages, or (for a numeric \code{value}) the weighted mean.}
 }

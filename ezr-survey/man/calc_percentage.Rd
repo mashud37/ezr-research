@@ -52,7 +52,7 @@ counting (e.g. \code{c("Other", "Don't know")}), so the kept answers re-base to
 
 \item{weights}{Survey weighting for this call: \code{NULL} (default) uses the
 session scheme from \code{\link[=set_weights]{set_weights()}} if one is set; \code{FALSE} forces unweighted;
-or pass an ad-hoc scheme (any form \code{\link[=set_weights]{set_weights()}} accepts) to weight just
+or pass an ad-hoc scheme or the name of a weight column (any form \code{\link[=set_weights]{set_weights()}} accepts) to weight just
 this call. When weighting is active a \code{wpct} column (weighted percentage) is
 added beside \code{n} and \code{pct}.}
 }

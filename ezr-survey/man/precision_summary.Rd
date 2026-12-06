@@ -4,7 +4,7 @@
 \alias{precision_summary}
 \title{Plain-language survey precision summary}
 \usage{
-precision_summary(data = NULL, ..., z = 1.96)
+precision_summary(data = NULL, ..., z = 1.96, weights = NULL)
 }
 \arguments{
 \item{data}{A data frame. If omitted, the session default (\code{\link[=use_dataset]{use_dataset()}})
@@ -16,6 +16,10 @@ categorical column that is not free text or an identifier.}
 
 \item{z}{Confidence multiplier for the margins of error. Default \code{1.96}
 (95\%).}
+
+\item{weights}{Survey weighting: \code{NULL} (default) uses the session weights
+from \code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc
+scheme or the name of a weight column.}
 }
 \value{
 An object of class \code{ezrsurvey_precision} (a list with \code{n}, the

@@ -16,7 +16,7 @@ calc_summary(data = NULL, column, by = NULL, na_rm = TRUE, weights = NULL)
 \item{na_rm}{Drop \code{NA} before summarising. Defaults to \code{TRUE}.}
 
 \item{weights}{Survey weighting: \code{NULL} (default) uses the session scheme from
-\code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme.
+\code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 When weighting is active the \code{mean}, \code{median} and \code{sd} become their weighted
 versions (\code{n} stays the unweighted base).}
 }

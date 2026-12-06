@@ -40,6 +40,7 @@ select_prefix(podracing_survey, c("ratings_", "partner_"))
 Other import:
 \code{\link[=parse_filename]{parse_filename()}},
 \code{\link[=read_folder]{read_folder()}},
+\code{\link[=read_labelled]{read_labelled()}},
 \code{\link[=select_suffix]{select_suffix()}}
 }
 \concept{import}

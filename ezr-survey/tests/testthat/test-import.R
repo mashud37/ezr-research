@@ -58,3 +58,95 @@ test_that("an ordinary export is not mistaken for one", {
   readr::write_csv(head(podracing_survey, 3), file.path(dir, "a.csv"))
   expect_silent(read_folder(dir))
 })
+
+test_that("read_labelled reads an SPSS file with its labels", {
+  skip_if_not_installed("haven")
+  survey <- tibble::tibble(
+    gender = haven::labelled_spss(
+      c(2, 1, 9, 2),
+      labels = c(Male = 1, Female = 2, "No answer" = 9),
+      na_values = 9, label = "Gender of respondent"),
+    life = haven::labelled_spss(
+      c(0, 7, 10, 77),
+      labels = c("Extremely dissatisfied" = 0, "Extremely satisfied" = 10, Refusal = 77),
+      na_values = 77, label = "How satisfied with life as a whole"),
+    age = c(34, 51, 27, 68),
+    happy = haven::labelled_spss(
+      c(0, 4, 10, 88),
+      labels = c("Extremely unhappy" = 0, stats::setNames(1:9, 1:9),
+                 "Extremely happy" = 10, "Don't know" = 88),
+      na_values = 88)
+  )
+  path <- withr::local_tempfile(fileext = ".sav")
+  haven::write_sav(survey, path)
+
+  out <- read_labelled(path)
+  expect_s3_class(out$gender, "factor")
+  expect_equal(levels(out$gender), c("Male", "Female"))
+  expect_equal(as.character(out$gender), c("Female", "Male", NA, "Female"))
+  expect_type(out$life, "double")
+  expect_equal(as.vector(out$life), c(0, 7, 10, NA))
+  expect_equal(attr(out$life, "label"), "How satisfied with life as a whole")
+  expect_equal(attr(out$gender, "label"), "Gender of respondent")
+  expect_equal(as.vector(out$age), c(34, 51, 27, 68))
+  expect_type(out$happy, "double")
+  expect_equal(as.vector(out$happy), c(0, 4, 10, NA))
+})
+
+test_that("read_labelled reads a Stata file with its labels", {
+  skip_if_not_installed("haven")
+  refusal <- haven::tagged_na("a")
+  survey <- tibble::tibble(
+    gender = haven::labelled(
+      c(2, 1, refusal, 2),
+      labels = c(Male = 1, Female = 2, Refusal = refusal)),
+    life = haven::labelled(
+      c(0, 7, 10, refusal),
+      labels = c("Extremely dissatisfied" = 0, "Extremely satisfied" = 10,
+                 Refusal = refusal))
+  )
+  path <- withr::local_tempfile(fileext = ".dta")
+  haven::write_dta(survey, path)
+
+  out <- read_labelled(path)
+  expect_equal(levels(out$gender), c("Male", "Female"))
+  expect_equal(as.character(out$gender), c("Female", "Male", NA, "Female"))
+  expect_type(out$life, "double")
+  expect_equal(as.vector(out$life), c(0, 7, 10, NA))
+})
+
+test_that("read_labelled refuses other file types", {
+  skip_if_not_installed("haven")
+  path <- withr::local_tempfile(fileext = ".csv")
+  writeLines("a,b", path)
+  expect_error(read_labelled(path), "SPSS (.sav) and Stata (.dta)", fixed = TRUE)
+})
+
+test_that("factors and numbers overrule the rule for the columns named", {
+  skip_if_not_installed("haven")
+  survey <- tibble::tibble(
+    gender = haven::labelled_spss(
+      c(2, 1, 9, 2),
+      labels = c(Male = 1, Female = 2, "No answer" = 9), na_values = 9),
+    happy = haven::labelled_spss(
+      c(0, 4, 10, 88),
+      labels = c("Extremely unhappy" = 0, stats::setNames(1:9, 1:9),
+                 "Extremely happy" = 10, "Don't know" = 88),
+      na_values = 88),
+    left_school = haven::labelled(
+      c(16, 18, 96, 16),
+      labels = c("Still at college or university" = 96))
+  )
+  path <- withr::local_tempfile(fileext = ".sav")
+  haven::write_sav(survey, path)
+
+  out <- read_labelled(path, factors = c(happy, left_school), numbers = gender)
+  expect_equal(as.vector(out$gender), c(2, 1, NA, 2))
+  expect_equal(levels(out$happy),
+               c("Extremely unhappy", as.character(1:9), "Extremely happy"))
+  expect_equal(as.character(out$happy), c("Extremely unhappy", "4", "Extremely happy", NA))
+  expect_equal(levels(out$left_school),
+               c("16", "18", "Still at college or university"))
+  expect_error(read_labelled(path, factors = gender, numbers = gender),
+               "named in both `factors` and `numbers`: gender")
+})

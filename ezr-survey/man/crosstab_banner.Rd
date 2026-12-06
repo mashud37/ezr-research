@@ -57,7 +57,7 @@ passed to the underlying \code{\link[=crosstab]{crosstab()}} calls. Defaults to 
 option.}
 
 \item{weights}{Survey weighting: \code{NULL} (default) uses the session scheme from
-\code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme.
+\code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 When weighting is active the cells are weighted (weighted percentages,
 counts, means and quartiles).}
 

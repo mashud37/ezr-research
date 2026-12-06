@@ -41,6 +41,7 @@ select_suffix(podracing_survey, "_com", keep = "respondent_id")
 Other import:
 \code{\link[=parse_filename]{parse_filename()}},
 \code{\link[=read_folder]{read_folder()}},
+\code{\link[=read_labelled]{read_labelled()}},
 \code{\link[=select_prefix]{select_prefix()}}
 }
 \concept{import}

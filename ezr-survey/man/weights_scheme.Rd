@@ -13,8 +13,8 @@ has_weights()
 clear_weights()
 }
 \value{
-\code{get_weights()} returns the scheme (a named list of target vectors;
-error if none is set); \code{has_weights()} returns a logical; \code{clear_weights()}
+\code{get_weights()} returns the scheme (a named list of target vectors,
+or the name of the weight column; error if none is set); \code{has_weights()} returns a logical; \code{clear_weights()}
 returns \code{TRUE} invisibly.
 }
 \description{

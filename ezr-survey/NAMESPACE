@@ -74,6 +74,7 @@ export(plot_rating_grid)
 export(plot_stacked_rating)
 export(precision_summary)
 export(read_folder)
+export(read_labelled)
 export(recode_age)
 export(recode_generation)
 export(recode_likert)
@@ -131,14 +132,16 @@ importFrom(dplyr,"%>%")
 importFrom(ggplot2,aes)
 importFrom(purrr,map)
 importFrom(readr,write_csv)
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(rlang,as_name)
-importFrom(rlang,enquo)
-importFrom(rlang,enquos)
-importFrom(rlang,quo_is_null)
-importFrom(rlang,sym)
-importFrom(rlang,syms)
+importFrom(rlang,
+  ":=",
+  .data,
+  as_name,
+  enquo,
+  enquos,
+  quo_is_null,
+  sym,
+  syms
+)
 importFrom(stringr,str_wrap)
 importFrom(tibble,tibble)
 importFrom(tidyr,pivot_longer)

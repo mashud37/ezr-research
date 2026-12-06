@@ -30,7 +30,8 @@ shrinks towards the extremes. The result is on the same 0--1 scale as a
 fractional \code{p}; pass \code{pctp = TRUE} for percentage points, the form used in
 report footnotes and the one \code{\link[=margin_of_error]{margin_of_error()}} needs if you want the margin
 in points. Inputs above 1 are treated as percentages and divided by 100, so
-\code{se_prop(33, n)} and \code{se_prop(0.33, n)} agree.
+\code{se_prop(33, n)} and \code{se_prop(0.33, n)} agree. With weighted data, pass the
+effective sample size as \code{n} (see \code{\link[=diagnose]{diagnose()}}).
 }
 \examples{
 se_prop(0.33, 1184)

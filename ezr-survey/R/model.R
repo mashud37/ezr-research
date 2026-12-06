@@ -8,7 +8,7 @@
 #' @param value The 0-10 recommendation column (unquoted).
 #' @param by Optional grouping column(s); see [calc_percentage()].
 #' @param weights Survey weighting: `NULL` (default) uses the session scheme from
-#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme.
+#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 #'   When weighting is active `nps` is the weighted score (`n` stays the
 #'   unweighted base).
 #'

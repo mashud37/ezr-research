@@ -396,7 +396,7 @@ clear_checkpoints <- function() {
 #'   passed to the underlying [crosstab()] calls. Defaults to the `drop_answers`
 #'   option.
 #' @param weights Survey weighting: `NULL` (default) uses the session scheme from
-#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme.
+#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 #'   When weighting is active the cells are weighted (weighted percentages,
 #'   counts, means and quartiles).
 #' @param long If `TRUE`, return the tidy long form (`variable`, `item`, `group`,

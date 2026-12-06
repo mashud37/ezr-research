@@ -139,3 +139,50 @@ test_that("clear_weights_cache empties the cache", {
   clear_weights_cache()
   expect_length(ls(ezrsurvey:::.ezrsurvey_weight_cache), 0)
 })
+
+test_that("a weight column holding the raked weights gives the raked tables", {
+  raked <- weight_vector(podracing_survey, gender_scheme())
+  survey <- dplyr::mutate(podracing_survey, survey_weight = raked * 1000)
+  expect_equal(
+    calc_percentage(survey, satis_return, weights = "survey_weight"),
+    calc_percentage(survey, satis_return, weights = gender_scheme())
+  )
+  expect_equal(
+    crosstab(survey, satis_return, region, cell = "col_pct", weights = "survey_weight"),
+    crosstab(survey, satis_return, region, cell = "col_pct", weights = gender_scheme())
+  )
+  expect_equal(weight_vector(survey, "survey_weight"), raked)
+})
+
+test_that("a weight column set for the session reports its design effect", {
+  on.exit({ clear_weights(); clear_dataset() }, add = TRUE)
+  survey <- dplyr::mutate(podracing_survey,
+                          survey_weight = weight_vector(podracing_survey, gender_scheme()))
+  use_dataset(survey)
+  expect_message(set_weights("survey_weight"),
+                 "Weighting on column survey_weight. Design effect")
+  expect_equal(get_weights(), "survey_weight")
+  expect_true("wpct" %in% names(calc_percentage(column = satis_return)))
+})
+
+test_that("one weighted percentage worked by hand", {
+  five <- tibble::tibble(answer = c("No", "Yes", "Yes", "Yes", "Yes"),
+                         weight = c(1, 1, 2, 2, 4))
+  out <- calc_percentage(five, answer, weights = "weight")
+  yes <- out[out$answer == "Yes", ]
+  expect_equal(yes$pct, 80)
+  expect_equal(yes$wpct, 90)
+})
+
+test_that("a weight column with a problem says what is wrong", {
+  survey <- tibble::tibble(answer = c("a", "b", "c"),
+                           text = c("1", "2", "3"),
+                           gap = c(1, NA, 2),
+                           below = c(1, -1, 2),
+                           none = c(0, 0, 0))
+  expect_error(weight_vector(survey, "absent"), "'absent' is not a column")
+  expect_error(weight_vector(survey, "text"), "must be numeric")
+  expect_error(weight_vector(survey, "gap"), "1 missing value")
+  expect_error(weight_vector(survey, "below"), "1 negative value")
+  expect_error(weight_vector(survey, "none"), "zero in every row")
+})

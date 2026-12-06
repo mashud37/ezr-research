@@ -7,23 +7,31 @@
 set_weights(...)
 }
 \arguments{
-\item{...}{One scheme per variable. Two forms are accepted:
+\item{...}{One scheme per variable, or one weight column. Three forms are
+accepted:
 \itemize{
 \item \strong{vector form} (one argument per variable) carrying a \code{variable} entry and
 a share per category:
 \code{c(variable = "demo_gender", Male = 0.49, Female = 0.50, "Non-binary" = 0.01)};
 \item \strong{named form}: \code{demo_gender = c(Male = 0.49, Female = 0.50)}, where the
-argument name is the column.
+argument name is the column;
+\item \strong{column form}: a single unnamed string naming a numeric column of
+weights, \code{set_weights("anweight")}. The column is scaled to mean 1. A
+column that is missing, not numeric, negative or zero in every row is an
+error, as is a row without a weight.
 Shares need not sum to 1 -- they are normalised per variable (so raw
 percentages or counts work too).
 }}
 }
 \value{
-Invisibly, the parsed scheme (a named list of normalised targets).
+Invisibly, the parsed scheme (a named list of normalised targets), or
+the weight column's name.
 }
 \description{
-Defines target shares for one or more categorical variables (e.g. a known
-population split by gender or region). Once set, the summary helpers
+Defines how respondents are weighted: either target shares for one or more
+categorical variables (a known population split by gender or region), or the
+name of a weight column the survey ships, such as the European Social
+Survey's \code{anweight}. Once set, the summary helpers
 (\code{\link[=calc_percentage]{calc_percentage()}}, \code{\link[=calc_nps]{calc_nps()}}, \code{\link[=calc_summary]{calc_summary()}}, \code{\link[=crosstab]{crosstab()}}) weight
 their results automatically, so the weighted margins match your targets. Pass
 \code{weights = FALSE} to any of them to opt out for a single call.
@@ -38,6 +46,12 @@ blank / a non-answer (see \code{\link[=na_blank]{na_blank()}}) are left unadjust
 appears in the data but is missing from your targets is an error -- give every
 observed category a share. If a default dataset is set, this prints the Kish
 design effect and the effective sample size so you can see the precision cost.
+
+A weight column is used as shipped, scaled to mean 1, and the design effect
+is reported as for raked weights. Setting a column replaces any raking scheme
+in the session, and the other way round. Raking on top of a weight column,
+and standard errors that allow for strata or clusters, are not provided; use
+the survey package for a full design-based analysis.
 }
 \examples{
 set_weights(c(variable = "demo_gender",
@@ -45,6 +59,11 @@ set_weights(c(variable = "demo_gender",
               "Non-binary" = 0.01))
 calc_percentage(podracing_survey, satis_return)   # gains a wpct column
 clear_weights()
+
+# a weight column that comes with the data
+survey <- podracing_survey \%>\%
+  mutate(survey_weight = ifelse(demo_gender == "Female", 1.2, 0.9))
+calc_percentage(survey, satis_return, weights = "survey_weight")
 }
 \seealso{
 \code{\link[=clear_weights]{clear_weights()}}, \code{\link[=get_weights]{get_weights()}}, \code{\link[=weight_vector]{weight_vector()}},

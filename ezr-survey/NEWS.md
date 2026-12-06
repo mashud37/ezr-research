@@ -1,3 +1,34 @@
+# ezrsurvey 0.8.0
+
+## Weights the survey ships
+
+* **`set_weights("anweight")` and `weights = "anweight"`** use a weight column
+  that comes with the data, such as the European Social Survey's analysis
+  weight, in place of a raking scheme. The column is scaled to mean 1 and
+  `set_weights()` reports its design effect, as for raked weights. A missing,
+  non-numeric or negative weight is an error that names the column. Raking on
+  top of a weight column, and variance from strata or clusters, are left to
+  the survey package.
+* **`diagnose()` and `precision_summary()` allow for weights.** With weights
+  active, estimates are weighted and standard errors and margins use the
+  effective sample size, so a weighted margin of error is no longer
+  understated. Both gain a `weights` argument, and `diagnose()` gains an
+  `n_eff` column, equal to `n` without weights.
+
+## SPSS and Stata files
+
+* **`read_labelled()`** reads one `.sav` or `.dta` file through haven (now
+  suggested). Declared missing codes become `NA`, fully labelled columns
+  become factors in code order, scales labelled only at their ends stay
+  numeric, and each column's question wording is kept in its `label`
+  attribute. `factors` and `numbers` overrule the rule for the columns you
+  name.
+
+## Quieter relative weights
+
+* `calc_importance()` and `ipm_model()` with `method = "rwa"` no longer print
+  the progress lines that rwa 1.0.1 added.
+
 # ezrsurvey 0.7.1
 
 ## Binary columns across the top of a banner

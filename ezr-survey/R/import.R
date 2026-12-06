@@ -126,6 +126,119 @@ looks_like_question_row <- function(inp) {
   mean(wordy) >= 0.5
 }
 
+#' Read an SPSS or Stata file with its labels
+#'
+#' Reads one SPSS (`.sav`) or Stata (`.dta`) file, the formats in which public
+#' surveys such as the European Social Survey are published, and turns its
+#' value labels into columns the other helpers can use.
+#'
+#' @param path Path to a `.sav` or `.dta` file.
+#' @param factors Columns to read as factors whatever the rule says, with every
+#'   label as a level, numbers-only labels included.
+#' @param numbers Columns to keep as their numeric codes whatever the rule says.
+#'
+#' @return A [tibble][tibble::tibble] with one column per variable. Each
+#'   column's question wording, where the file has one, is kept in its `label`
+#'   attribute.
+#'
+#' @details
+#' Each labelled column follows one rule:
+#' * Codes the file declares as missing (SPSS user-missing values, Stata's `.a`
+#'   to `.z`) become `NA`, and their labels are dropped.
+#' * A column in which every answer has a worded label becomes a factor with
+#'   its levels in code order, so "Agree strongly" to "Disagree strongly" stay
+#'   in questionnaire order. A label that only repeats its number, as the
+#'   European Social Survey gives the middle points of its 0 to 10 scales, does
+#'   not count.
+#' * Any other column keeps its values. This keeps a 0 to 10 scale labelled only
+#'   at its ends numeric, so [calc_summary()] can average it.
+#'
+#' Codes a file does not declare as missing stay as numbers in a numeric column,
+#' as do worded codes inside one, such as 96 for "Still at college or
+#' university" in the age education ended; recode them before averaging. Needs
+#' the haven package.
+#'
+#' @family import
+#' @seealso [set_weights()] for the weight column such files carry.
+#' @examplesIf requireNamespace("haven", quietly = TRUE)
+#' path <- tempfile(fileext = ".sav")
+#' haven::write_sav(tibble::tibble(
+#'   gender = haven::labelled_spss(c(1, 2, 9),
+#'     c(Male = 1, Female = 2, "No answer" = 9), na_values = 9),
+#'   life = haven::labelled(c(0, 7, 10),
+#'     c("Extremely dissatisfied" = 0, "Extremely satisfied" = 10))
+#' ), path)
+#' read_labelled(path)
+#' read_labelled(path, numbers = gender)
+#' @export
+read_labelled <- function(path, factors = NULL, numbers = NULL) {
+  if (!requireNamespace("haven", quietly = TRUE)) {
+    stop("read_labelled() needs the 'haven' package. ",
+         "Install it with install.packages('haven').", call. = FALSE)
+  }
+  if (!file.exists(path)) {
+    stop("File does not exist: ", path, call. = FALSE)
+  }
+  extension <- tolower(tools::file_ext(path))
+  readers <- list(
+    sav = function(file) haven::read_sav(file, user_na = TRUE),
+    dta = haven::read_dta
+  )
+  if (!extension %in% names(readers)) {
+    stop("read_labelled() reads SPSS (.sav) and Stata (.dta) files, not '",
+         basename(path), "'.", call. = FALSE)
+  }
+  data <- readers[[extension]](path)
+  factor_columns <- names(dplyr::select(data, {{ factors }}))
+  number_columns <- names(dplyr::select(data, {{ numbers }}))
+  both <- intersect(factor_columns, number_columns)
+  if (length(both) > 0L) {
+    stop("These columns are named in both `factors` and `numbers`: ",
+         paste(both, collapse = ", "), ".", call. = FALSE)
+  }
+  for (column in names(data)) {
+    read_as <- "rule"
+    if (column %in% factor_columns) read_as <- "factor"
+    if (column %in% number_columns) read_as <- "number"
+    data[[column]] <- label_column(data[[column]], read_as)
+  }
+  data
+}
+
+# Internal: declared missing codes become NA; a column whose every answer has
+# a worded label becomes a factor in code order; any other column keeps its
+# values. A label that only repeats its code ("1" for 1) is not worded.
+# `read_as` overrules the rule: "factor" makes every code a level, labelled or
+# not, and "number" keeps the codes.
+label_column <- function(x, read_as = "rule") {
+  labels <- attr(x, "labels", exact = TRUE)
+  if (is.null(labels) && read_as != "factor") {
+    return(x)
+  }
+  codes <- unname(labels)
+  missing_code <- is.na(codes) | codes %in% attr(x, "na_values", exact = TRUE)
+  na_range <- attr(x, "na_range", exact = TRUE)
+  if (!is.null(na_range)) {
+    missing_code <- missing_code | (codes >= na_range[1] & codes <= na_range[2])
+  }
+  answer_labels <- sort(labels[!missing_code])
+  worded <- answer_labels[names(answer_labels) != as.character(answer_labels)]
+  values <- as.vector(haven::zap_labels(haven::zap_missing(x)))
+  answers <- unique(values[!is.na(values)])
+  as_factor <- read_as == "factor" || (read_as == "rule" && all(answers %in% worded))
+  result <- values
+  if (as_factor) {
+    level_labels <- if (read_as == "factor") answer_labels else worded
+    levels <- sort(unique(c(unname(level_labels), answers)))
+    level_text <- as.character(levels)
+    labelled_at <- match(levels, level_labels)
+    level_text[!is.na(labelled_at)] <- names(level_labels)[labelled_at[!is.na(labelled_at)]]
+    result <- factor(values, levels = levels, labels = level_text)
+  }
+  attr(result, "label") <- attr(x, "label", exact = TRUE)
+  result
+}
+
 #' Select identifier and prefixed columns
 #'
 #' Keeps a handful of id columns plus every column sharing a prefix -- the

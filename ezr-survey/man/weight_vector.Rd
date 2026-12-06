@@ -10,7 +10,8 @@ weight_vector(data = NULL, weights = NULL)
 \item{data}{A data frame. If omitted, the session default (\code{\link[=use_dataset]{use_dataset()}}) is
 used.}
 
-\item{weights}{A weighting scheme (any form accepted by \code{\link[=set_weights]{set_weights()}}). If
+\item{weights}{A weighting scheme or a weight column's name (any form
+accepted by \code{\link[=set_weights]{set_weights()}}). If
 \code{NULL} (default), the session scheme is used.}
 }
 \value{
@@ -25,6 +26,7 @@ column, or feed them to another tool.
 This is the function behind the automatic weighting: each respondent's weight is
 \code{target_share / sample_share} for their category (raked across variables when
 there are several), normalised so the weighted base equals the unweighted one.
+For a weight column it is that column scaled to mean 1.
 Pair it with \code{\link[=set_weights]{set_weights()}}'s reported design effect to judge how much
 precision the weighting costs.
 }

@@ -140,7 +140,7 @@ crosstab_long <- function(data, x_name, y_name, cell, value_name, fn, digits,
 #'   and `y` before tabulating (e.g. `c("Other")`), matched case-insensitively.
 #'   Defaults to the `drop_answers` option. See [drop_items()].
 #' @param weights Survey weighting: `NULL` (default) uses the session scheme from
-#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme.
+#'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 #'   When weighting is active the cells default to weighted values -- weighted
 #'   counts, weighted percentages, or (for a numeric `value`) the weighted mean.
 #'

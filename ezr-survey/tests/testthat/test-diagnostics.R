@@ -75,3 +75,37 @@ test_that("precision_summary skips id / free-text columns automatically", {
   expect_false("respondent_id" %in% ps$table$variable)
   expect_false("nps_com" %in% ps$table$variable)
 })
+
+test_that("diagnose reports n_eff equal to n without weights", {
+  out <- diagnose(podracing_survey, demo_gender, nps_value, weights = FALSE)
+  expect_equal(out$n_eff, out$n)
+})
+
+test_that("a weighted proportion's error uses the effective sample size", {
+  five <- tibble::tibble(answer = c("No", "Yes", "Yes", "Yes", "Yes"),
+                         weight = c(1, 1, 2, 2, 4))
+  out <- diagnose(five, answer, weights = "weight", digits = 6)
+  n_eff <- 10^2 / 26
+  expect_equal(out$n, 5)
+  expect_equal(out$n_eff, round(n_eff, 6))
+  expect_equal(out$estimate, 90)
+  expect_equal(out$se, round(100 * sqrt(0.9 * 0.1 / n_eff), 6))
+})
+
+test_that("a weighted mean's error uses the effective sample size", {
+  five <- tibble::tibble(rating = c(1, 2, 3, 4, 5),
+                         weight = c(1, 1, 2, 2, 4))
+  out <- diagnose(five, rating, weights = "weight", digits = 6)
+  w <- five$weight / mean(five$weight)
+  centre <- sum(w * five$rating) / sum(w)
+  spread <- sqrt(sum(w * (five$rating - centre)^2) / (sum(w) - 1))
+  expect_equal(out$estimate, round(centre, 6))
+  expect_equal(out$se, round(spread / sqrt(10^2 / 26), 6))
+})
+
+test_that("precision_summary says when margins are weighted", {
+  ps <- precision_summary(podracing_survey, demo_gender, satis_return,
+                          weights = c(variable = "demo_gender", Male = 0.49,
+                                      Female = 0.50, "Non-binary" = 0.01))
+  expect_true(any(grepl("design effect", ps$bullets)))
+})

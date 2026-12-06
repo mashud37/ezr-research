@@ -50,7 +50,8 @@ se_mean <- function(x) {
 #' fractional `p`; pass `pctp = TRUE` for percentage points, the form used in
 #' report footnotes and the one [margin_of_error()] needs if you want the margin
 #' in points. Inputs above 1 are treated as percentages and divided by 100, so
-#' `se_prop(33, n)` and `se_prop(0.33, n)` agree.
+#' `se_prop(33, n)` and `se_prop(0.33, n)` agree. With weighted data, pass the
+#' effective sample size as `n` (see [diagnose()]).
 #'
 #' @family diagnostics
 #' @seealso [se_mean()], [rse()], [margin_of_error()], [diagnose()].
@@ -165,25 +166,38 @@ rse_rating <- function(rse) {
 }
 
 # Internal: diagnostics for a single vector.
-diagnose_one <- function(x, type, z) {
+# With weights, the estimate is weighted and the error uses the effective
+# sample size of the answering rows, sum(w)^2 / sum(w^2).
+diagnose_one <- function(x, type, z, w = NULL) {
   is_num <- is.numeric(x)
   kind <- if (type == "auto") (if (is_num) "mean" else "prop") else type
 
   if (kind == "mean") {
     xx <- ensure_numeric(x, quiet = TRUE)
-    n <- sum(!is.na(xx))
-    est <- mean(xx, na.rm = TRUE)
-    se <- se_mean(xx)
+    answered <- !is.na(xx)
+    n <- sum(answered)
+    if (is.null(w)) {
+      n_eff <- n
+      est <- mean(xx, na.rm = TRUE)
+      se <- se_mean(xx)
+    } else {
+      w_answered <- w[answered]
+      n_eff <- if (n == 0L) 0 else weight_diagnostics(w_answered)$n_eff
+      est <- sum(w_answered * xx[answered]) / sum(w_answered)
+      se <- if (n < 2L) NA_real_ else wtd_sd(xx[answered], w_answered) / sqrt(n_eff)
+    }
     unit <- "points"
   } else {
     xc <- na_blank(as.character(x))
-    xc <- xc[!is.na(xc)]
-    n <- length(xc)
+    answered <- !is.na(xc)
+    n <- sum(answered)
+    w_answered <- if (is.null(w)) rep(1, n) else w[answered]
+    n_eff <- if (n == 0L) 0 else weight_diagnostics(w_answered)$n_eff
     p <- if (n == 0L) NA_real_ else {
-      tab <- sort(table(xc), decreasing = TRUE)
-      as.numeric(tab[[1]]) / n
+      shares <- tapply(w_answered, xc[answered], sum) / sum(w_answered)
+      max(shares)
     }
-    se_p <- se_prop(p, n)
+    se_p <- se_prop(p, n_eff)
     est <- 100 * p          # report proportions as percentages
     se <- 100 * se_p        # ... and their error in percentage points
     unit <- "ppt"
@@ -194,6 +208,7 @@ diagnose_one <- function(x, type, z) {
     type = kind,
     unit = unit,
     n = n,
+    n_eff = n_eff,
     estimate = est,
     se = se,
     rse = rse_val,
@@ -223,10 +238,14 @@ diagnose_one <- function(x, type, z) {
 #' @param z Margin-of-error multiplier passed to [margin_of_error()]. Defaults
 #'   to `1.96` (95%).
 #' @param digits Decimal places for the numeric output columns. Defaults to `2`.
+#' @param weights Survey weighting: `NULL` (default) uses the session weights
+#'   from [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc
+#'   scheme or the name of a weight column.
 #'
 #' @return A [tibble][tibble::tibble] with one row per column (per group), with
-#'   columns `variable`, `type`, `unit`, `n`, `estimate`, `se`, `rse`, `moe` and
-#'   `precision`. For `type == "mean"`, `unit` is `"points"`; for proportions it
+#'   columns `variable`, `type`, `unit`, `n`, `n_eff`, `estimate`, `se`, `rse`,
+#'   `moe` and `precision`. `n_eff` is the effective sample size, equal to `n`
+#'   without weights. For `type == "mean"`, `unit` is `"points"`; for proportions it
 #'   is `"ppt"` (percentage points) and `estimate` is a percentage.
 #'
 #' @details
@@ -240,6 +259,11 @@ diagnose_one <- function(x, type, z) {
 #' report-appendix "Data info" block; for the narrative bullet-point version see
 #' [precision_summary()].
 #'
+#' With weights, the estimate is weighted and its standard error uses the
+#' effective sample size of the rows that answered, `sum(w)^2 / sum(w^2)` (Kish,
+#' 1965), in place of `n`. This allows for the precision that weighting costs.
+#' It does not allow for strata or clusters; for those use the survey package.
+#'
 #' @family diagnostics
 #' @seealso [precision_summary()], [rse_rating()], [se_mean()], [se_prop()].
 #' @examples
@@ -248,7 +272,7 @@ diagnose_one <- function(x, type, z) {
 #' diagnose(podracing_survey, starts_with("ratings_"))
 #' @export
 diagnose <- function(data = NULL, ..., type = c("auto", "mean", "prop"),
-                     by = NULL, z = 1.96, digits = 2) {
+                     by = NULL, z = 1.96, digits = 2, weights = NULL) {
   rd <- resolve_data_dots(rlang::enquo(data), rlang::enquos(...))
   data <- rd$data
   type <- match.arg(type)
@@ -256,6 +280,8 @@ diagnose <- function(data = NULL, ..., type = c("auto", "mean", "prop"),
   if (length(vars) == 0L) {
     stop("Select at least one column to diagnose.", call. = FALSE)
   }
+  w <- resolve_weights(data, weights)
+  if (!is.null(w)) data[[".ezrsurvey_weight"]] <- w
   by_q <- rlang::enquo(by)
   has_by <- !rlang::quo_is_null(by_q)
 
@@ -266,7 +292,7 @@ diagnose <- function(data = NULL, ..., type = c("auto", "mean", "prop"),
       progress_item(run, i, v)
       dplyr::bind_cols(
         tibble::tibble(variable = v),
-        diagnose_one(df[[v]], type = type, z = z)
+        diagnose_one(df[[v]], type = type, z = z, w = df[[".ezrsurvey_weight"]])
       )
     })
     progress_done(run)
@@ -287,7 +313,7 @@ diagnose <- function(data = NULL, ..., type = c("auto", "mean", "prop"),
     out <- run_one(data)
   }
 
-  num_cols <- intersect(c("estimate", "se", "rse", "moe"), names(out))
+  num_cols <- intersect(c("n_eff", "estimate", "se", "rse", "moe"), names(out))
   dplyr::mutate(out, dplyr::across(dplyr::all_of(num_cols), ~ round(.x, digits)))
 }
 
@@ -319,6 +345,9 @@ is_categorical_like <- function(x) {
 #'   categorical column that is not free text or an identifier.
 #' @param z Confidence multiplier for the margins of error. Default `1.96`
 #'   (95%).
+#' @param weights Survey weighting: `NULL` (default) uses the session weights
+#'   from [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc
+#'   scheme or the name of a weight column.
 #'
 #' @return An object of class `ezrsurvey_precision` (a list with `n`, the
 #'   per-variable `table`, `overall_rse`, `rating` and the `bullets`). Printing it
@@ -340,7 +369,7 @@ is_categorical_like <- function(x) {
 #' @examples
 #' precision_summary(podracing_survey)
 #' @export
-precision_summary <- function(data = NULL, ..., z = 1.96) {
+precision_summary <- function(data = NULL, ..., z = 1.96, weights = NULL) {
   rd <- resolve_data_dots(rlang::enquo(data), rlang::enquos(...))
   data <- rd$data
   vars <- names(dplyr::select(data, !!!rd$dots))
@@ -354,7 +383,7 @@ precision_summary <- function(data = NULL, ..., z = 1.96) {
     stop("No numeric or categorical variables found to assess.", call. = FALSE)
   }
 
-  d <- diagnose(data, dplyr::all_of(vars), z = z)
+  d <- diagnose(data, dplyr::all_of(vars), z = z, weights = weights)
   conf <- round((2 * stats::pnorm(z) - 1) * 100)
   n_total <- nrow(data)
   point <- d[d$type == "mean", , drop = FALSE]
@@ -375,11 +404,20 @@ precision_summary <- function(data = NULL, ..., z = 1.96) {
     ))
   }
   if (nrow(prop) > 0) {
-    worst <- z * se_prop(0.5, stats::median(prop$n), pctp = TRUE)
+    worst <- z * se_prop(0.5, stats::median(prop$n_eff), pctp = TRUE)
     bullets <- c(bullets, sprintf(
       paste0("Percentages carry a sampling margin of about +/-%.1f percentage ",
              "points (worst case +/-%.1f at a 50/50 split)."),
       stats::median(prop$moe, na.rm = TRUE), worst
+    ))
+  }
+  w <- resolve_weights(data, weights)
+  if (!is.null(w)) {
+    deff <- weight_diagnostics(w)$deff
+    bullets <- c(bullets, sprintf(
+      paste0("Weighted: margins use the effective sample size, the base ",
+             "divided by the design effect of %.2f."),
+      deff
     ))
   }
   bullets <- c(bullets, sprintf(

@@ -59,6 +59,11 @@ parse_weight_spec <- function(...) {
   if (length(args) == 0L) {
     stop("Provide at least one weighting variable.", call. = FALSE)
   }
+  single <- args[[1]]
+  if (length(args) == 1L && is.character(single) && length(single) == 1L &&
+      is.null(names(single))) {
+    return(single)
+  }
   # A single list argument: either the canonical form, a list of vector specs,
   # or a named list of target vectors.
   if (length(args) == 1L && is.list(args[[1]]) && is.null(names(args))) {
@@ -103,6 +108,7 @@ weight_cache_key <- function(data, spec, max_iter, tol) {
 # the cached vector when this exact question has already been answered.
 compute_weights <- function(data, spec, max_iter = 50L, tol = 1e-6) {
   if (length(spec) == 0L) return(rep(1, nrow(data)))
+  if (is.character(spec)) return(column_weights(data, spec))
   key <- weight_cache_key(data, spec, max_iter, tol)
   if (exists(key, envir = .ezrsurvey_weight_cache, inherits = FALSE)) {
     return(get(key, envir = .ezrsurvey_weight_cache, inherits = FALSE))
@@ -114,6 +120,31 @@ compute_weights <- function(data, spec, max_iter = 50L, tol = 1e-6) {
   }
   assign(key, w, envir = .ezrsurvey_weight_cache)
   w
+}
+
+# Internal: a weight column the survey ships, checked and scaled to mean 1.
+column_weights <- function(data, column) {
+  if (!column %in% names(data)) {
+    stop("Weight column '", column, "' is not a column in the data.",
+         call. = FALSE)
+  }
+  w <- data[[column]]
+  if (!is.numeric(w)) {
+    stop("Weight column '", column, "' must be numeric.", call. = FALSE)
+  }
+  w <- as.numeric(w)
+  if (anyNA(w)) {
+    stop(sprintf("Weight column '%s' has %d missing value(s); every row needs a weight.",
+                 column, sum(is.na(w))), call. = FALSE)
+  }
+  if (any(w < 0)) {
+    stop(sprintf("Weight column '%s' has %d negative value(s).",
+                 column, sum(w < 0)), call. = FALSE)
+  }
+  if (sum(w) == 0) {
+    stop("Weight column '", column, "' is zero in every row.", call. = FALSE)
+  }
+  w / mean(w)
 }
 
 # Internal: the raking itself (iterative proportional fitting).
@@ -188,22 +219,30 @@ resolve_weights <- function(data, weights = NULL) {
 
 #' Set a survey weighting scheme for the session
 #'
-#' Defines target shares for one or more categorical variables (e.g. a known
-#' population split by gender or region). Once set, the summary helpers
+#' Defines how respondents are weighted: either target shares for one or more
+#' categorical variables (a known population split by gender or region), or the
+#' name of a weight column the survey ships, such as the European Social
+#' Survey's `anweight`. Once set, the summary helpers
 #' ([calc_percentage()], [calc_nps()], [calc_summary()], [crosstab()]) weight
 #' their results automatically, so the weighted margins match your targets. Pass
 #' `weights = FALSE` to any of them to opt out for a single call.
 #'
-#' @param ... One scheme per variable. Two forms are accepted:
+#' @param ... One scheme per variable, or one weight column. Three forms are
+#'   accepted:
 #'   * **vector form** (one argument per variable) carrying a `variable` entry and
 #'     a share per category:
 #'     `c(variable = "demo_gender", Male = 0.49, Female = 0.50, "Non-binary" = 0.01)`;
 #'   * **named form**: `demo_gender = c(Male = 0.49, Female = 0.50)`, where the
-#'     argument name is the column.
+#'     argument name is the column;
+#'   * **column form**: a single unnamed string naming a numeric column of
+#'     weights, `set_weights("anweight")`. The column is scaled to mean 1. A
+#'     column that is missing, not numeric, negative or zero in every row is an
+#'     error, as is a row without a weight.
 #'   Shares need not sum to 1 -- they are normalised per variable (so raw
 #'   percentages or counts work too).
 #'
-#' @return Invisibly, the parsed scheme (a named list of normalised targets).
+#' @return Invisibly, the parsed scheme (a named list of normalised targets), or
+#'   the weight column's name.
 #'
 #' @details
 #' With a single variable the weights are exact post-stratification:
@@ -216,6 +255,12 @@ resolve_weights <- function(data, weights = NULL) {
 #' observed category a share. If a default dataset is set, this prints the Kish
 #' design effect and the effective sample size so you can see the precision cost.
 #'
+#' A weight column is used as shipped, scaled to mean 1, and the design effect
+#' is reported as for raked weights. Setting a column replaces any raking scheme
+#' in the session, and the other way round. Raking on top of a weight column,
+#' and standard errors that allow for strata or clusters, are not provided; use
+#' the survey package for a full design-based analysis.
+#'
 #' @family weighting
 #' @seealso [clear_weights()], [get_weights()], [weight_vector()],
 #'   [calc_percentage()].
@@ -225,6 +270,11 @@ resolve_weights <- function(data, weights = NULL) {
 #'               "Non-binary" = 0.01))
 #' calc_percentage(podracing_survey, satis_return)   # gains a wpct column
 #' clear_weights()
+#'
+#' # a weight column that comes with the data
+#' survey <- podracing_survey %>%
+#'   mutate(survey_weight = ifelse(demo_gender == "Female", 1.2, 0.9))
+#' calc_percentage(survey, satis_return, weights = "survey_weight")
 #' @export
 set_weights <- function(...) {
   spec <- parse_weight_spec(...)
@@ -236,12 +286,17 @@ set_weights <- function(...) {
       stop(conditionMessage(w), call. = FALSE)
     }
     d <- weight_diagnostics(w)
+    weighted_on <- if (is.character(spec)) {
+      paste0("column ", spec)
+    } else {
+      sprintf("%d variable(s): %s", length(spec), paste(names(spec), collapse = ", "))
+    }
     message(sprintf(
-      "Weighting on %d variable(s): %s. Design effect %.2f, effective n = %d of %d.",
-      length(spec), paste(names(spec), collapse = ", "), d$deff,
-      round(d$n_eff), length(w)))
+      "Weighting on %s. Design effect %.2f, effective n = %d of %d.",
+      weighted_on, d$deff, round(d$n_eff), length(w)))
   } else {
-    message("Weighting scheme stored for: ", paste(names(spec), collapse = ", "),
+    columns <- if (is.character(spec)) spec else names(spec)
+    message("Weighting scheme stored for: ", paste(columns, collapse = ", "),
             ". It applies once a dataset is in play.")
   }
   invisible(spec)
@@ -252,8 +307,8 @@ set_weights <- function(...) {
 #' Companions to [set_weights()]: read the stored scheme, test whether one is set,
 #' or remove it.
 #'
-#' @return `get_weights()` returns the scheme (a named list of target vectors;
-#'   error if none is set); `has_weights()` returns a logical; `clear_weights()`
+#' @return `get_weights()` returns the scheme (a named list of target vectors,
+#'   or the name of the weight column; error if none is set); `has_weights()` returns a logical; `clear_weights()`
 #'   returns `TRUE` invisibly.
 #'
 #' @details
@@ -326,7 +381,8 @@ clear_weights_cache <- function() {
 #'
 #' @param data A data frame. If omitted, the session default ([use_dataset()]) is
 #'   used.
-#' @param weights A weighting scheme (any form accepted by [set_weights()]). If
+#' @param weights A weighting scheme or a weight column's name (any form
+#'   accepted by [set_weights()]). If
 #'   `NULL` (default), the session scheme is used.
 #'
 #' @return A numeric vector of length `nrow(data)`, normalised to mean 1.
@@ -335,6 +391,7 @@ clear_weights_cache <- function() {
 #' This is the function behind the automatic weighting: each respondent's weight is
 #' `target_share / sample_share` for their category (raked across variables when
 #' there are several), normalised so the weighted base equals the unweighted one.
+#' For a weight column it is that column scaled to mean 1.
 #' Pair it with [set_weights()]'s reported design effect to judge how much
 #' precision the weighting costs.
 #'

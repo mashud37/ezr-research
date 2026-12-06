@@ -56,6 +56,7 @@ parse_filename(df, into = c("survey", "wave", "locale", "year"))
 
 Other import:
 \code{\link[=read_folder]{read_folder()}},
+\code{\link[=read_labelled]{read_labelled()}},
 \code{\link[=select_prefix]{select_prefix()}},
 \code{\link[=select_suffix]{select_suffix()}}
 }

@@ -10,7 +10,8 @@ diagnose(
   type = c("auto", "mean", "prop"),
   by = NULL,
   z = 1.96,
-  digits = 2
+  digits = 2,
+  weights = NULL
 )
 }
 \arguments{
@@ -28,11 +29,16 @@ diagnose(
 to \code{1.96} (95\%).}
 
 \item{digits}{Decimal places for the numeric output columns. Defaults to \code{2}.}
+
+\item{weights}{Survey weighting: \code{NULL} (default) uses the session weights
+from \code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc
+scheme or the name of a weight column.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with one row per column (per group), with
-columns \code{variable}, \code{type}, \code{unit}, \code{n}, \code{estimate}, \code{se}, \code{rse}, \code{moe} and
-\code{precision}. For \code{type == "mean"}, \code{unit} is \code{"points"}; for proportions it
+columns \code{variable}, \code{type}, \code{unit}, \code{n}, \code{n_eff}, \code{estimate}, \code{se}, \code{rse},
+\code{moe} and \code{precision}. \code{n_eff} is the effective sample size, equal to \code{n}
+without weights. For \code{type == "mean"}, \code{unit} is \code{"points"}; for proportions it
 is \code{"ppt"} (percentage points) and \code{estimate} is a percentage.
 }
 \description{
@@ -56,6 +62,11 @@ observed categories, so it is a sensible headline). The \code{precision} column 
 the five-band rating from \code{\link[=rse_rating]{rse_rating()}}. This is the per-variable form of the
 report-appendix "Data info" block; for the narrative bullet-point version see
 \code{\link[=precision_summary]{precision_summary()}}.
+
+With weights, the estimate is weighted and its standard error uses the
+effective sample size of the rows that answered, \code{sum(w)^2 / sum(w^2)} (Kish,
+1965), in place of \code{n}. This allows for the precision that weighting costs.
+It does not allow for strata or clusters; for those use the survey package.
 }
 \examples{
 diagnose(podracing_survey, demo_gender, nps_value)
