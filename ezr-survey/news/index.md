@@ -48,6 +48,14 @@
   with `method = "rwa"` no longer print the progress lines that rwa
   1.0.1 added.
 
+### Group shares on the NPS chart
+
+- **[`plot_nps()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/plot_nps.md)**
+  labels detractors, passives and promoters with the shares
+  [`calc_nps()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_nps.md)
+  reports. The labels were the sums of the rounded bars, which could be
+  a point off.
+
 ## ezrsurvey 0.7.1
 
 CRAN release: 2026-11-04

@@ -17,7 +17,22 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/ezrsurvey.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
+<li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/survey-percentages.html">How to calculate percentages for a survey question in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-check-all-that-apply.html">How to analyse check-all-that-apply survey questions in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-likert-scales.html">How to plot Likert scale survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
+    <li><a class="dropdown-item" href="../articles/banner-tables.html">Crosstabs and banner tables in R</a></li>
+    <li><a class="dropdown-item" href="../articles/countries-and-currency.html">Countries, regions and currency in survey data</a></li>
+    <li><a class="dropdown-item" href="../articles/powerpoint-decks.html">PowerPoint decks from survey results in R</a></li>
+    <li><a class="dropdown-item" href="../articles/quarto-reports.html">Survey reports with Quarto in R</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -41,16 +56,23 @@
       </dd></dl></div>
     <div class="section ">
       <h3>How to</h3>
-      <div class="section-desc"><p>One question each, answered from the first line.</p></div>
+      <div class="section-desc"></div>
 
       <dl><dt><a href="survey-percentages.html">How to calculate percentages for a survey question in R</a></dt>
         <dd><p>Turn the answers to a survey question into counts and percentages in R with one line of ezrsurvey, then sort, group, re-base and check the result.</p>
-      </dd></dl></div>
-    <div class="section ">
-      <h3>Going further</h3>
-      <div class="section-desc"><p>The parts of the package that need more than a paragraph.</p></div>
-
-      <dl><dt><a href="banner-tables.html">Crosstabs and banner tables in R</a></dt>
+        </dd><dt><a href="survey-check-all-that-apply.html">How to analyse check-all-that-apply survey questions in R</a></dt>
+        <dd><p>Count a check-all-that-apply (multiple response) survey question in R with one line of ezrsurvey: the share of respondents who ticked each option, from a block of columns or from answers packed into one cell.</p>
+        </dd><dt><a href="survey-likert-scales.html">How to plot Likert scale survey data in R</a></dt>
+        <dd><p>Plot a block of Likert scale questions in R as stacked bars with one line of ezrsurvey, then get the percentages, the top 2 box score and the mean rating behind the chart.</p>
+        </dd><dt><a href="net-promoter-score.html">How to calculate the Net Promoter Score in R</a></dt>
+        <dd><p>Calculate the Net Promoter Score (NPS) from a 0 to 10 recommendation question in R with one line of ezrsurvey: the score, the shares of promoters, passives and detractors, by group and as a chart.</p>
+        </dd><dt><a href="survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></dt>
+        <dd><p>Calculate the margin of error, the standard error and the relative standard error of a survey percentage or mean in R with one line of ezrsurvey, for one question, a block of questions or each group.</p>
+        </dd><dt><a href="survey-weighting-raking.html">How to weight survey data to population targets in R</a></dt>
+        <dd><p>Weight survey data to known population shares in R by raking (rim weighting) with one call of ezrsurvey, so that every later percentage, mean and Net Promoter Score is weighted, and read what the weighting costs in precision.</p>
+        </dd><dt><a href="key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></dt>
+        <dd><p>Run a key driver analysis of survey ratings in R with one line of ezrsurvey: relative weights for the importance of each feature, and an importance and performance chart that shows what to fix first.</p>
+        </dd><dt><a href="banner-tables.html">Crosstabs and banner tables in R</a></dt>
         <dd><p>Build a survey crosstab or a full banner table in R: questions down the side, groups across the top, with weighting and export.</p>
         </dd><dt><a href="countries-and-currency.html">Countries, regions and currency in survey data</a></dt>
         <dd><p>Clean a typed country column, add regions and ISO codes, and convert amounts answered in different currencies, in R.</p>

@@ -327,8 +327,8 @@ nrow(podracing_survey)
 ## Where to next
 
 - A question where respondents tick several answers needs a different
-  base:
-  [`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md).
+  base: [How to analyse check-all-that-apply survey questions in
+  R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-check-all-that-apply.md).
 - Two questions against each other:
   [`crosstab()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab.md),
   and
