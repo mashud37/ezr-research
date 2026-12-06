@@ -212,7 +212,7 @@ read_labelled <- function(path, factors = NULL, numbers = NULL) {
 # not, and "number" keeps the codes.
 label_column <- function(x, read_as = "rule") {
   labels <- attr(x, "labels", exact = TRUE)
-  if (is.null(labels) && read_as != "factor") {
+  if (!haven::is.labelled(x) && read_as != "factor") {
     return(x)
   }
   codes <- unname(labels)
@@ -225,7 +225,8 @@ label_column <- function(x, read_as = "rule") {
   worded <- answer_labels[names(answer_labels) != as.character(answer_labels)]
   values <- as.vector(haven::zap_labels(haven::zap_missing(x)))
   answers <- unique(values[!is.na(values)])
-  as_factor <- read_as == "factor" || (read_as == "rule" && all(answers %in% worded))
+  as_factor <- read_as == "factor" ||
+    (read_as == "rule" && !is.null(labels) && all(answers %in% worded))
   result <- values
   if (as_factor) {
     level_labels <- if (read_as == "factor") answer_labels else worded

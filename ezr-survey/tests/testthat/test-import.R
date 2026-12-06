@@ -75,12 +75,15 @@ test_that("read_labelled reads an SPSS file with its labels", {
       c(0, 4, 10, 88),
       labels = c("Extremely unhappy" = 0, stats::setNames(1:9, 1:9),
                  "Extremely happy" = 10, "Don't know" = 88),
-      na_values = 88)
+      na_values = 88),
+    children = haven::labelled_spss(c(0, 2, 99, 1), na_values = 99)
   )
   path <- withr::local_tempfile(fileext = ".sav")
   haven::write_sav(survey, path)
 
   out <- read_labelled(path)
+  expect_false(haven::is.labelled(out$children))
+  expect_equal(as.vector(out$children), c(0, 2, NA, 1))
   expect_s3_class(out$gender, "factor")
   expect_equal(levels(out$gender), c("Male", "Female"))
   expect_equal(as.character(out$gender), c("Female", "Male", NA, "Female"))
