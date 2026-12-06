@@ -118,6 +118,61 @@ meta-test that fails if any exported function loses its `@return`, `@examples`,
 or `@family`. Provide a getting-started vignette and a family-grouped
 `_pkgdown.yml`.
 
+### 5.1 Articles and examples
+
+Articles, vignettes and `@examples` are read by people who are learning. They
+are written to be followed, not to be short. Package source keeps the style of
+the rest of this document; this section covers what a reader is shown.
+
+Writing:
+
+- **One statement per sentence.** No colon or semicolon that hangs an
+  explanation or an example on a statement. The explanation is the next
+  sentence.
+- **Nothing is left for the reader to fill in.** Finish every comparison ("more
+  often than others"), keep "that" and "which", name what a verb acts on
+  ("weighting a survey") and say where a thing happens ("within our
+  calculations").
+- **People do things.** The subject is people, respondents or "we", never a
+  region, a column or a sample standing in for them. People are described as
+  they would describe themselves ("people who identify with one gender").
+- **"We" and "our"** for the work that reader and writer do together.
+- **The field's ordinary word** before a neat idiom ("represent", not "stand
+  for").
+- **Longer is right when it is clearer.** No word is cut to save space. A
+  sentence that is already plain and complete stays as it is.
+
+Code:
+
+- Assign with `=`. Pipe with `%>%`, one step per line.
+- A call that fits on one line of about 75 characters stays on one line.
+- A longer call keeps its first argument on the line of the opening bracket
+  (data and column together). Every further argument has a line of its own,
+  lined up under the first.
+- More than three named or quoted values are written one per line, lined up the
+  same way.
+- Closing brackets end the last line. A bracket never stands on a line by
+  itself.
+- When the first argument is itself a call that runs over several lines, it
+  starts on a new line, indented two spaces.
+- In a named vector that starts with `variable = "column"`, the answers line up
+  under the column name.
+- A line that needs more than this is split into named steps.
+
+```r
+set_weights(
+  c(variable = "demo_gender",
+               "Male" = 0.49,
+               "Female" = 0.49,
+               "Non-binary" = 0.02),
+  c(variable = "region",
+               "Asia" = 0.30,
+               "Europe" = 0.25,
+               "Latin America" = 0.15,
+               "North America" = 0.25,
+               "Oceania" = 0.05))
+```
+
 ## 6. Testing
 
 - `testthat` edition 3, one test file per `R/` module.

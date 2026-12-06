@@ -15,10 +15,10 @@ knitr::opts_chunk$set(
 )
 ```
 
-A Likert scale question asks for a rating on an ordered scale of words, such as
-"Very bad" to "Very good". Surveys usually ask a whole block of them, one per
-feature. `plot_rating_grid()` from the ezrsurvey package draws such a block as
-stacked bars in one line.
+A Likert scale question asks people for a rating on an ordered scale of words,
+such as "Very bad" to "Very good". Surveys usually ask a whole block of these
+questions, with one question for each feature. `plot_rating_grid()` from the
+ezrsurvey package draws such a block as stacked bars in one line.
 
 ```{r, eval = FALSE}
 install.packages("ezrsurvey")
@@ -32,17 +32,17 @@ library(ezrsurvey)
 plot_rating_grid(podracing_survey, "ratings_")
 ```
 
-`podracing_survey` is a practice dataset that comes with the package: 1,000
-simulated fans of a racing series, one row per respondent. They rated six
-features of the races from "Very bad" to "Very good". Each bar is one feature,
-and each segment is the share of respondents who gave that answer. The number
-after the name is the mean rating on a scale from 1 to 5, and the feature with
-the highest mean is at the top.
+`podracing_survey` is a practice dataset that comes with the package. It holds
+the answers of 1,000 simulated fans of a racing series, with one row for each
+respondent. The fans rated six features of the races from "Very bad" to "Very
+good". Each bar is one feature, and each segment is the share of respondents
+who gave that answer. The number after the name is the mean rating on a scale
+from 1 to 5, and the feature with the highest mean is at the top.
 
 ## How the data has to look
 
-The block is a set of columns, one per feature, whose names start the same way.
-Each cell holds the answer in words.
+The block is a set of columns, with one column for each feature, and the names
+of these columns start in the same way. Each cell holds the answer in words.
 
 ```{r}
 podracing_survey %>%
@@ -55,19 +55,20 @@ of each name becomes the label on the chart.
 
 ## A different scale
 
-Without further word the scale is "Very bad", "Bad", "Ok", "Good", "Very good".
-For any other wording, `levels` lists the answers from worst to best.
+Unless we say otherwise, the scale is "Very bad", "Bad", "Ok", "Good", "Very
+good". For any other wording, `levels` lists the answers from worst to best.
 
 ```{r, fig.alt = "Stacked bar chart of how likeable three partner brands are on a four-point scale: JawaJuice 2.84, BanthaBrew 2.82, PodTech 2.76."}
-plot_rating_grid(
-  podracing_survey, "partner_likeability_",
-  levels = c("Very unlikeable", "Unlikeable", "Likeable", "Very likeable")
-)
+plot_rating_grid(podracing_survey, "partner_likeability_",
+                 levels = c("Very unlikeable",
+                            "Unlikeable",
+                            "Likeable",
+                            "Very likeable"))
 ```
 
-An answer that is not on the scale is reported, not dropped without notice. To
-set a scale once and have every later chart and table use it, see
-`register_order()`.
+An answer that is not on the scale is reported to us, and it is not dropped
+without notice. To set a scale once and have every later chart and table use
+it, see `register_order()`.
 
 ## The percentages behind one bar
 
@@ -75,7 +76,11 @@ set a scale once and have every later chart and table use it, see
 answers in the order of the scale.
 
 ```{r}
-scale = c("Very bad", "Bad", "Ok", "Good", "Very good")
+scale = c("Very bad",
+          "Bad",
+          "Ok",
+          "Good",
+          "Very good")
 
 calc_percentage(podracing_survey, ratings_venue, levels = scale)
 ```
@@ -83,8 +88,9 @@ calc_percentage(podracing_survey, ratings_venue, levels = scale)
 ## Top 2 box
 
 The top 2 box score is the share of respondents who gave one of the two best
-answers, here "Good" or "Very good". `recode_likert()` turns the words into the
-numbers 1 to 5, so the two best answers are the scores of 4 and above.
+answers, which are "Good" and "Very good" here. `recode_likert()` turns the
+words into the numbers 1 to 5, so the two best answers are the scores of 4 and
+above.
 
 ```{r}
 scored = podracing_survey %>%
@@ -93,8 +99,8 @@ scored = podracing_survey %>%
 round(100 * mean(scored$venue_score >= 4, na.rm = TRUE))
 ```
 
-38% rated the venue good or very good, which is the 27% and the 11% of the
-table above.
+38% of the respondents rated the venue good or very good. That is the sum of
+the 27% and the 11% in the table above.
 
 For the whole block, the same two steps run across every column that starts
 with `ratings_`.
@@ -102,10 +108,11 @@ with `ratings_`.
 ```{r}
 podracing_survey %>%
   mutate(across(starts_with("ratings_"), recode_likert)) %>%
-  summarise(across(starts_with("ratings_"), ~ round(100 * mean(.x >= 4, na.rm = TRUE))))
+  summarise(across(starts_with("ratings_"),
+                   ~ round(100 * mean(.x >= 4, na.rm = TRUE))))
 ```
 
-For a bottom 2 box score, replace `>= 4` with `<= 2`.
+For a bottom 2 box score, we replace `>= 4` with `<= 2`.
 
 ## Mean rating
 
@@ -120,9 +127,9 @@ The mean of 3.08 is the number beside "venue" on the chart.
 
 ## Answers worded differently
 
-Exports from different survey tools rarely word a scale the same way.
-`recode_likert()` ignores capital letters and reads numbered answers such as
-"4 - Good". An answer it cannot place becomes `NA`.
+Different survey tools do not very often word a scale in the same way in their
+exports. `recode_likert()` ignores capital letters and reads numbered answers
+such as "4 - Good". An answer that it cannot place becomes `NA`.
 
 ```{r}
 recode_likert(c("4 - Good", "very good", "Excellent"))
@@ -131,16 +138,15 @@ recode_likert(c("4 - Good", "very good", "Excellent"))
 `synonyms` maps other wordings onto the scale.
 
 ```{r}
-recode_likert(
-  c("Dissatisfied", "Satisfied"),
-  synonyms = list(Bad = "Dissatisfied", Good = "Satisfied")
-)
+recode_likert(c("Dissatisfied", "Satisfied"),
+              synonyms = list(Bad = "Dissatisfied",
+                              Good = "Satisfied"))
 ```
 
 ## The same table by hand
 
-A hand-written `count()` and `mutate()` gives the same percentages, with the
-answers in alphabetical order.
+A hand-written `count()` and `mutate()` gives us the same percentages, with
+the answers in alphabetical order.
 
 ```{r}
 podracing_survey %>%
@@ -150,7 +156,7 @@ podracing_survey %>%
 
 ## Checking the result
 
-Three things show whether the numbers can be trusted. The percentages of one
+Three things show us whether we can trust the numbers. The percentages of one
 question add up to 100 (99 or 101 can happen through rounding). The top 2 box
 score is the sum of the two best rows. And no answer was left without a score.
 

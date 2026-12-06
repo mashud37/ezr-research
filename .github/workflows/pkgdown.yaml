@@ -108,25 +108,25 @@ jobs:
               <h2>How to</h2>
               <ul>
                 <li>Calculate percentages for a survey question
-                  <span><a href="ezr-survey/articles/survey-percentages.html">R</a>
+                  <span><a href="ezr-survey/articles/survey-percentages.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-percentages.html">Python</a></span></li>
                 <li>Analyse a check-all-that-apply question
-                  <span><a href="ezr-survey/articles/survey-check-all-that-apply.html">R</a>
+                  <span><a href="ezr-survey/articles/survey-check-all-that-apply.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-check-all-that-apply.html">Python</a></span></li>
                 <li>Plot and score Likert scale questions
-                  <span><a href="ezr-survey/articles/survey-likert-scales.html">R</a>
+                  <span><a href="ezr-survey/articles/survey-likert-scales.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-likert-scales.html">Python</a></span></li>
                 <li>Calculate the Net Promoter Score
-                  <span><a href="ezr-survey/articles/net-promoter-score.html">R</a>
+                  <span><a href="ezr-survey/articles/net-promoter-score.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/net-promoter-score.html">Python</a></span></li>
                 <li>Calculate the margin of error
-                  <span><a href="ezr-survey/articles/survey-margin-of-error.html">R</a>
+                  <span><a href="ezr-survey/articles/survey-margin-of-error.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-margin-of-error.html">Python</a></span></li>
                 <li>Weight survey data to population targets
-                  <span><a href="ezr-survey/articles/survey-weighting-raking.html">R</a>
+                  <span><a href="ezr-survey/articles/survey-weighting-raking.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/survey-weighting-raking.html">Python</a></span></li>
                 <li>Run a key driver analysis
-                  <span><a href="ezr-survey/articles/key-driver-analysis.html">R</a>
+                  <span><a href="ezr-survey/articles/key-driver-analysis.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/key-driver-analysis.html">Python</a></span></li>
               </ul>
             </main>
