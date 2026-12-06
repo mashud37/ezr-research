@@ -128,6 +128,18 @@ jobs:
                 <li>Run a key driver analysis
                   <span><a href="ezr-survey/articles/key-driver-analysis.html">R</a> |
                     <a href="https://mashud37.github.io/ezr-survey-py/articles/key-driver-analysis.html">Python</a></span></li>
+                <li>Make a crosstab or banner table
+                  <span><a href="ezr-survey/articles/banner-tables.html">R</a> |
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/banner-tables.html">Python</a></span></li>
+                <li>Clean country names and convert currencies
+                  <span><a href="ezr-survey/articles/countries-and-currency.html">R</a> |
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/countries-and-currency.html">Python</a></span></li>
+                <li>Make a PowerPoint deck from survey results
+                  <span><a href="ezr-survey/articles/powerpoint-decks.html">R</a> |
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/powerpoint-decks.html">Python</a></span></li>
+                <li>Write a survey report with Quarto
+                  <span><a href="ezr-survey/articles/quarto-reports.html">R</a> |
+                    <a href="https://mashud37.github.io/ezr-survey-py/articles/quarto-reports.html">Python</a></span></li>
               </ul>
             </main>
           </body>

@@ -1,11 +1,11 @@
 ---
-title: "Survey reports with Quarto in R"
+title: "How to write a survey report with Quarto in R"
 description: >
   A survey report you edit once and render again each wave, as HTML, PDF, Word
   or PowerPoint.
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Survey reports with Quarto in R}
+  %\VignetteIndexEntry{How to write a survey report with Quarto in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -17,28 +17,24 @@ knitr::opts_chunk$set(
 )
 ```
 
+`scaffold_report()` from the ezrsurvey package writes a survey report as a
+Quarto file. The file is already connected to our data, with the analysis in
+it, ready to render. We pick the output format and get a `.qmd` file that is
+set up for it.
+
+```{r, eval = FALSE}
+install.packages("ezrsurvey")
+```
+
 ```{r setup}
 library(ezrsurvey)
 ```
 
-Building a deck from R suits a deliverable whose shape we already know. Some
-reports are different. We rewrite them between waves, or they have to go out
-as a web page this quarter and as a PDF the next. Such a report needs a
-document that we can edit, and not a script that produces one.
-`scaffold_report()` writes that document. It is a Quarto file that is already
-connected to our data, with the analysis in it, ready to render.
-
-Everything below writes into a temporary folder.
+Everything on this page writes into a temporary folder.
 
 ```{r}
 report_dir = tempdir()
-```
 
-## The scaffold
-
-We pick the output format and get a `.qmd` file that is set up for it.
-
-```{r}
 path = scaffold_report("html",
                        path = file.path(report_dir, "survey-report.qmd"),
                        title = "Q2 Customer Survey",
@@ -47,6 +43,13 @@ path = scaffold_report("html",
 
 file.exists(path)
 ```
+
+Building a deck from R suits a deliverable whose shape we already know. Some
+reports are different. We rewrite them between waves, or they have to go out
+as a web page this quarter and as a PDF the next. Such a report needs a
+document that we can edit, and not a script that produces one.
+
+## The scaffold
 
 Four formats are supported. `"html"` gives a web page, `"pdf"` gives a
 document for print, `"docx"` gives a Word document that can be edited further,

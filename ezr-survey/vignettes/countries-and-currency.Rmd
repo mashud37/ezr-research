@@ -1,11 +1,11 @@
 ---
-title: "Countries, regions and currency in survey data"
+title: "How to clean country names and convert currencies in survey data in R"
 description: >
   Clean a typed country column, add regions and ISO codes, and convert amounts
   answered in different currencies, in R.
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Countries, regions and currency in survey data}
+  %\VignetteIndexEntry{How to clean country names and convert currencies in survey data in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -17,15 +17,33 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup}
-library(ezrsurvey)
-```
-
 Two columns make a study in many countries harder than a study in a single
 market. The country question is usually free text, so it comes back holding
 every spelling that a person can produce. And if people answered a question
 about money in their own currency, we cannot average the column of amounts at
-all.
+all. `recode_region()` from the ezrsurvey package reads the country names as
+people typed them, and `convert_currency()` brings the amounts into one
+currency.
+
+```{r, eval = FALSE}
+install.packages("ezrsurvey")
+```
+
+```{r setup}
+library(ezrsurvey)
+```
+
+```{r}
+recode_region(c("United States",
+                "USA",
+                "U.S.",
+                "Estados Unidos"))
+
+convert_currency(50000, from = "GBP", to = "USD")
+```
+
+All four spellings are read as the same country, and each one gives its
+region. The 50,000 pounds come back as an amount in dollars.
 
 ## The country column people typed
 
@@ -37,13 +55,6 @@ name as it was typed resolved about half of the column.
 `recode_region()` simplifies the answer before it looks it up. Capital
 letters, punctuation, accents and a leading "the" all stop mattering. Then a
 table of the spellings that people actually use is tried.
-
-```{r}
-recode_region(c("United States",
-                "USA",
-                "U.S.",
-                "Estados Unidos"))
-```
 
 The table carries the constituent countries of the United Kingdom. A
 respondent from the United Kingdom is as likely to write one of them as the
@@ -156,10 +167,10 @@ into north and south.
 
 ## Money in eleven currencies
 
-`convert_currency()` converts a single amount.
+`convert_currency()` converts a single amount, as at the top of this page. It
+also converts several amounts, each from its own currency.
 
 ```{r}
-convert_currency(50000, from = "GBP", to = "USD")
 convert_currency(c(50000, 60000), from = c("EUR", "CAD"), to = "USD")
 ```
 

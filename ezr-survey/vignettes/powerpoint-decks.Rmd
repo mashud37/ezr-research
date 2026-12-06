@@ -1,11 +1,11 @@
 ---
-title: "PowerPoint decks from survey results in R"
+title: "How to make a PowerPoint deck from survey results in R"
 description: >
   Turn survey tables and charts into a PowerPoint deck from R: in one call,
   slide by slide, or on your organisation's template.
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{PowerPoint decks from survey results in R}
+  %\VignetteIndexEntry{How to make a PowerPoint deck from survey results in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -25,27 +25,25 @@ can_table = has_officer && has_flextable
 can_model = can_table && has_rwa
 ```
 
+A survey project ends with the deck, and much of our time goes into building
+that deck again by hand for every wave. `report_deck()` from the ezrsurvey
+package writes a PowerPoint deck in one call. We give it a named list. The
+names become the titles of the slides, and each item becomes the content of
+its slide. Decks also need the officer and flextable packages.
+
+```{r, eval = FALSE}
+install.packages(c("ezrsurvey", "officer", "flextable"))
+```
+
 ```{r setup}
 library(ezrsurvey)
 ```
 
-A survey project ends with the deck, and much of our time goes into building
-that deck again by hand for every wave. The package offers two routes. One
-call builds a deck that needs no particular shape. A builder that works one
-slide at a time makes a deck that has a shape. Both routes write a real
-`.pptx` file through `officer`, so the result opens in PowerPoint, Keynote and
-Google Slides.
-
-Everything below writes into a temporary folder.
+Everything on this page writes into a temporary folder.
 
 ```{r}
 deck_dir = tempdir()
 ```
-
-## One call
-
-We give `report_deck()` a named list. The names become the titles of the
-slides, and each item becomes the content of its slide.
 
 ```{r, eval = can_table}
 gender_chart = calc_percentage(podracing_survey, demo_gender) %>%
@@ -57,6 +55,17 @@ report_deck(list("Who follows pod racing?" = gender_chart,
             path = file.path(deck_dir, "overview.pptx"),
             title = "Pod-Racing Fan Survey")
 ```
+
+`podracing_survey` is a practice dataset that comes with the package. It holds
+the answers of 1,000 simulated fans of a racing series, with one row for each
+respondent.
+
+The package offers two routes to a deck. The one call above builds a deck that
+needs no particular shape. A builder that works one slide at a time makes a
+deck that has a shape. Both routes write a real `.pptx` file through
+`officer`, so the result opens in PowerPoint, Keynote and Google Slides.
+
+## One call
 
 What happens to an item depends on what it is. A ggplot becomes a chart that
 is sized to the content area of the layout. A data frame becomes a table that
