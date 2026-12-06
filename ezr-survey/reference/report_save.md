@@ -8,7 +8,7 @@ pipeline can carry on from it.
 ## Usage
 
 ``` r
-report_save(doc, path = NULL)
+report_save(doc, path)
 ```
 
 ## Arguments
@@ -20,11 +20,9 @@ report_save(doc, path = NULL)
 
 - path:
 
-  Output file path (`.pptx` or `.docx`). `NULL` (default) writes
-  `report.pptx` / `report.docx`. A bare file name lands in
-  `ezrsurvey-outputs/` (created on demand); a path naming a directory
-  (`"./x.pptx"`, `"charts/x.pptx"`, anything absolute) is used exactly
-  as given. See the `output_dir` option.
+  Output file path (`.pptx` or `.docx`). A bare file name is written to
+  the working directory, or into the folder set by the `output_dir`
+  option.
 
 ## Value
 
@@ -32,12 +30,9 @@ Invisibly `path`.
 
 ## Details
 
-The format follows the document, not the file name: a deck writes
-`.pptx` and a Word document writes `.docx`, which is why `path` may be
-left out entirely. Where the file lands follows the same rule as every
-other ezrsurvey save, so a bare name collects in the outputs folder with
-the rest of a session's results and a path naming a directory goes
-exactly there.
+The format follows the document, not the file name: a deck is written as
+PowerPoint and a Word document as Word, so give `path` the matching
+`.pptx` or `.docx` extension.
 
 ## See also
 
@@ -63,7 +58,4 @@ tmp <- tempfile(fileext = ".pptx")
 report_new("pptx") %>% report_add_slide("Hi") %>% report_save(tmp)
 file.exists(tmp)
 #> [1] TRUE
-
-# a bare name instead lands in ezrsurvey-outputs/:
-# report_new("pptx") %>% report_add_slide("Hi") %>% report_save("deck.pptx")
 ```

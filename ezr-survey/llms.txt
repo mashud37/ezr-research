@@ -96,12 +96,12 @@ ipm_model(podracing_survey, nps_value, "ratings_") %>%
 diagnose(podracing_survey, demo_gender, dplyr::starts_with("ratings_"))
 
 # 6. Quick saves, pipe-friendly, format inferred from the extension
-# (a bare name lands in ezrsurvey-outputs/; give a path to choose the folder)
 calc_percentage(podracing_survey, demo_gender) %>% save_data("gender.xlsx")
 plot_bars(calc_percentage(podracing_survey, demo_gender)) %>% save_plot("gender.svg")
 
 # A tabbed Excel workbook: one sheet per question, each with its table and chart
-export_summary_xlsx(podracing_survey, demo_gender, satis_return, nps_value)
+export_summary_xlsx(podracing_survey, demo_gender, satis_return, nps_value,
+                    path = "summary.xlsx")
 ```
 
 ## What’s in the box
@@ -143,25 +143,19 @@ export_summary_xlsx(podracing_survey, demo_gender, satis_return, nps_value)
 
 ## Where output goes
 
-Every save writes into an `ezrsurvey-outputs/` folder in the working
-directory, created on demand, so a script’s results collect in one
-place:
+Every save writes the file you name, where you name it:
 
 ``` r
 
-save_plot(p, "nps.png")               # ezrsurvey-outputs/nps.png
-report_deck(items, path = "q2.pptx")  # ezrsurvey-outputs/q2.pptx
-scaffold_report("html")               # ezrsurvey-outputs/survey-report-html.qmd
+save_plot(p, "nps.png")                       # nps.png in the working directory
+save_plot(p, "charts/nps.png")                # charts/nps.png, folder created
+report_deck(items, path = "q2.pptx")
+scaffold_report("html", path = "report.qmd")
 ```
 
-The first save of a session says where the file went, so nobody hunts
-for it in the working directory.
-
-A path that names a directory is used exactly as written, which is how
-you override that: `"./nps.png"` for the working directory,
-`"charts/nps.png"` for a folder of your own, or any absolute path.
-`ezrsurvey_options(output_dir = )` renames the folder for a project, or
-set it to `"."` to put bare names back in the working directory.
+To collect bare names in one folder, set
+`ezrsurvey_options(output_dir = "outputs")`, for a session or in your
+profile.
 
 ## Articles
 
@@ -513,6 +507,17 @@ Options, reusable orders and profiles.
 
 - [Getting started with
   ezrsurvey](https://mashud37.github.io/ezr-research/ezr-survey/articles/ezrsurvey.md):
+
+### How to
+
+One question each, answered from the first line.
+
+- [How to calculate percentages for a survey question in
+  R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-percentages.md):
+
+  Turn the answers to a survey question into counts and percentages in R
+  with one line of ezrsurvey, then sort, group, re-base and check the
+  result.
 
 ### Going further
 

@@ -109,8 +109,6 @@ Other modelling:
 
 ``` r
 calc_importance(podracing_survey, nps_value, starts_with("ratings_"))
-#> Parsing `nps_value` as a non-binary variable.
-#> Applying multiple regression to calculate relative weights...
 #> # A tibble: 6 × 2
 #>   feature            importance
 #>   <chr>                   <dbl>

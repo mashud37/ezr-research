@@ -62,9 +62,11 @@ Other config:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-register_order("education", c("low", "mid", "high"), vars = "demo_edu")
 ezrsurvey_options(pct_axis_max = 100)
-save_ezrsurvey_profile()
-} # }
+tmp <- tempfile(fileext = ".yml")
+save_ezrsurvey_profile(tmp, include_orders = FALSE)
+#> Saved ezrsurvey profile to /tmp/RtmpAvl9af/file1dea472e2aad.yml
+readLines(tmp)
+#> [1] "pct_axis_max: 100.0"
+reset_ezrsurvey_options()
 ```

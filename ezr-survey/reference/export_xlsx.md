@@ -9,7 +9,7 @@ question/first column, else `Sheet1`, `Sheet2`, ...
 ## Usage
 
 ``` r
-export_xlsx(..., path = NULL, sheet_names = NULL)
+export_xlsx(..., path, sheet_names = NULL)
 ```
 
 ## Arguments
@@ -21,10 +21,8 @@ export_xlsx(..., path = NULL, sheet_names = NULL)
 
 - path:
 
-  Output `.xlsx` path. `NULL` (default) writes `tables.xlsx`. A bare
-  file name lands in `ezrsurvey-outputs/` (created on demand); a path
-  naming a directory (`"./x.xlsx"`, `"charts/x.xlsx"`, anything
-  absolute) is used exactly as given. See the `output_dir` option.
+  Output `.xlsx` path. A bare file name is written to the working
+  directory, or into the folder set by the `output_dir` option.
 
 - sheet_names:
 

@@ -12,7 +12,7 @@ it.
 ``` r
 save_plot(
   plot,
-  path = NULL,
+  path,
   width = 8,
   height = 4.5,
   dpi = 300,
@@ -30,10 +30,8 @@ save_plot(
 - path:
 
   Output path; the extension sets the format (`.png`, `.svg`, `.pdf`,
-  `.jpg`/`.jpeg`, `.tiff`). `NULL` (default) writes `plot.png`. A bare
-  file name lands in `ezrsurvey-outputs/` (created on demand); a path
-  naming a directory (`"./x.png"`, `"charts/x.png"`, anything absolute)
-  is used exactly as given. See the `output_dir` option.
+  `.jpg`/`.jpeg`, `.tiff`). A bare file name is written to the working
+  directory, or into the folder set by the `output_dir` option.
 
 - width, height:
 

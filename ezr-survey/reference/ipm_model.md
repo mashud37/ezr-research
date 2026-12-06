@@ -90,8 +90,6 @@ Other modelling:
 
 ``` r
 ipm_model(podracing_survey, nps_value, "ratings_")
-#> Parsing `nps_value` as a non-binary variable.
-#> Applying multiple regression to calculate relative weights...
 #> # A tibble: 6 × 4
 #>   feature    importance performance perf_class
 #>   <chr>           <dbl>       <dbl> <fct>     

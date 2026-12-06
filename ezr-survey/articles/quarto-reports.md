@@ -28,8 +28,7 @@ rather than a script that emits one.
 writes that document: a Quarto file already wired to your data, with the
 analysis in it, ready to render.
 
-Everything below writes into a temporary folder. In your own work a bare
-file name lands in `ezrsurvey-outputs/`.
+Everything below writes into a temporary folder.
 
 ``` r
 
@@ -59,10 +58,10 @@ header and the chunk settings, not the analysis:
 
 ``` r
 
-scaffold_report("html")   # a web page
-scaffold_report("pdf")    # print
-scaffold_report("docx")   # a Word document to be edited further
-scaffold_report("pptx")   # slides
+scaffold_report("html", path = "report.qmd")   # a web page
+scaffold_report("pdf", path = "report.qmd")    # print
+scaffold_report("docx", path = "report.qmd")   # a Word document to be edited further
+scaffold_report("pptx", path = "report.qmd")   # slides
 ```
 
 What the file contains is a working report rather than an empty
@@ -107,7 +106,7 @@ Rendering needs Quarto itself, which is not an R package:
 
 ``` r
 
-quarto::quarto_render("ezrsurvey-outputs/survey-report.qmd")
+quarto::quarto_render("survey-report.qmd")
 ```
 
 The scaffold takes the data file as a parameter, so the same report runs
@@ -127,7 +126,7 @@ the report inherits your organisation’s look:
 
 ``` r
 
-scaffold_report("pptx", title = "Q2 Customer Survey",
+scaffold_report("pptx", path = "report.qmd", title = "Q2 Customer Survey",
                 reference_doc = "brand/org-template.pptx")
 ```
 
@@ -154,7 +153,7 @@ placeholders, and the matching deck script beside it:
 
 example_dir <- file.path(report_dir, "ezrsurvey-example")
 example_report(example_dir, overwrite = TRUE)
-#> Example written to /tmp/RtmpHQKNez/ezrsurvey-example/ -- start with podracing-report.qmd.
+#> Example written to /tmp/RtmppcyuSC/ezrsurvey-example/ -- start with podracing-report.qmd.
 
 list.files(example_dir)
 #> [1] "podracing-deck.R"     "podracing-report.qmd"

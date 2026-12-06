@@ -50,7 +50,8 @@ Other config:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-edit_ezrsurvey_profile()
-} # }
+tmp <- tempfile(fileext = ".yml")
+edit_ezrsurvey_profile(tmp)
+#> Wrote ezrsurvey profile template to /tmp/RtmpAvl9af/file1dea234c8d80.yml
+#> ezrsurvey profile is at: /tmp/RtmpAvl9af/file1dea234c8d80.yml
 ```

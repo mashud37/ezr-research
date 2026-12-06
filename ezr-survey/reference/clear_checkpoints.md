@@ -40,10 +40,6 @@ Other summaries:
 ## Examples
 
 ``` r
-# in your own session this is the whole call:
-# clear_checkpoints()
-
-# here it runs against a throwaway cache, so the example leaves yours alone
 withr::with_envvar(c(R_USER_CACHE_DIR = tempdir()), clear_checkpoints())
 #> Removed 0 checkpoint file(s).
 ```

@@ -16,7 +16,7 @@ officer builders.
 ``` r
 scaffold_report(
   format = c("pptx", "html", "pdf", "docx"),
-  path = NULL,
+  path,
   title = "Survey Report",
   author = NULL,
   reference_doc = NULL,
@@ -34,12 +34,8 @@ scaffold_report(
 
 - path:
 
-  Destination `.qmd` path. `NULL` (default) writes
-  `survey-report-<format>.qmd`. A bare file name lands in
-  `ezrsurvey-outputs/` (created on demand), so the scaffold sits where
-  its rendered output will; a path naming a directory (`"./x.qmd"`,
-  `"reports/x.qmd"`, anything absolute) is used exactly as given. See
-  the `output_dir` option.
+  Destination `.qmd` path. A bare file name is written to the working
+  directory, or into the folder set by the `output_dir` option.
 
 - title:
 
@@ -108,8 +104,4 @@ tmp <- tempfile(fileext = ".qmd")
 scaffold_report("html", path = tmp, title = "Q2 Customer Survey")
 file.exists(tmp)
 #> [1] TRUE
-
-# a bare name instead lands in ezrsurvey-outputs/, beside its render:
-# scaffold_report("html", title = "Q2 Customer Survey")
-# quarto::quarto_render("ezrsurvey-outputs/survey-report-html.qmd")
 ```

@@ -155,13 +155,13 @@ Recognised options:
 
 - `output_dir`:
 
-  Folder that a bare output file name lands in, created on demand
-  (default `"ezrsurvey-outputs"`, relative to the working directory).
-  `save_plot("chart.png")` writes `ezrsurvey-outputs/chart.png`, so a
-  script's results collect in one place. A path that names a directory
-  (`"./chart.png"`, `"charts/chart.png"`, anything absolute) is written
-  exactly where it says. Set to `"."` to put bare names back in the
-  working directory.
+  Folder that a bare output file name is written into, created on
+  demand. The default `"."` writes it where it is named: in the working
+  directory. Set a folder, say `"outputs"`, and
+  `save_plot(p, "chart.png")` writes `outputs/chart.png`, so a script's
+  results collect in one place. A path that names a directory
+  (`"./chart.png"`, `"charts/chart.png"`, anything absolute) is always
+  written exactly where it says.
 
 Options are ordinary R options under the `ezrsurvey.` prefix, so
 anything you can do with
@@ -285,7 +285,7 @@ ezrsurvey_options()                       # view all defaults
 #> [1] "auto"
 #> 
 #> $output_dir
-#> [1] "ezrsurvey-outputs"
+#> [1] "."
 #> 
 ezrsurvey_options(pct_axis_max = 100)
 ezrsurvey_options()$pct_axis_max          # 100

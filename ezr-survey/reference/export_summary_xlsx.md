@@ -22,7 +22,7 @@ that can embed images).
 export_summary_xlsx(
   data = NULL,
   ...,
-  path = NULL,
+  path,
   by = NULL,
   chart = TRUE,
   sort = c("none", "desc", "asc"),
@@ -52,10 +52,8 @@ export_summary_xlsx(
 
 - path:
 
-  Output `.xlsx` path. `NULL` (default) writes `summary.xlsx`. A bare
-  file name lands in `ezrsurvey-outputs/` (created on demand); a path
-  naming a directory (`"./x.xlsx"`, `"charts/x.xlsx"`, anything
-  absolute) is used exactly as given. See the `output_dir` option.
+  Output `.xlsx` path. A bare file name is written to the working
+  directory, or into the folder set by the `output_dir` option.
 
 - by:
 

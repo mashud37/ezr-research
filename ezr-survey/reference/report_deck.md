@@ -9,7 +9,7 @@ on its own slide, sized to the template's content placeholder.
 ``` r
 report_deck(
   items,
-  path = NULL,
+  path,
   format = c("pptx", "docx"),
   title = NULL,
   template = NULL,
@@ -26,11 +26,8 @@ report_deck(
 
 - path:
 
-  Output file path. `NULL` (default) writes `report.pptx` /
-  `report.docx`. A bare file name lands in `ezrsurvey-outputs/` (created
-  on demand); a path naming a directory (`"./x.pptx"`,
-  `"charts/x.pptx"`, anything absolute) is used exactly as given. See
-  the `output_dir` option.
+  Output file path. A bare file name is written to the working
+  directory, or into the folder set by the `output_dir` option.
 
 - format:
 
@@ -106,7 +103,4 @@ report_deck(
 file.exists(tmp)
 #> [1] TRUE
 # }
-
-# a bare name instead lands in ezrsurvey-outputs/:
-# report_deck(items, path = "overview.pptx")
 ```

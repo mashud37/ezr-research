@@ -54,7 +54,11 @@ Other config:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-load_ezrsurvey_profile("~/.ezrsurvey.yml", quiet = FALSE)
-} # }
+tmp <- tempfile(fileext = ".yml")
+writeLines("pct_axis_max: 100", tmp)
+load_ezrsurvey_profile(tmp, quiet = FALSE)
+#> Loaded ezrsurvey profile: /tmp/RtmpAvl9af/file1dea16e11132.yml
+ezrsurvey_options()$pct_axis_max
+#> [1] 100
+reset_ezrsurvey_options()
 ```

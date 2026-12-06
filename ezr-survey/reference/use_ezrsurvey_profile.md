@@ -52,8 +52,14 @@ Other config:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-use_ezrsurvey_profile()                    # ~/.../R/ezrsurvey/config/ezrsurvey.yml
-use_ezrsurvey_profile("~/.ezrsurvey.yml")
-} # }
+tmp <- tempfile(fileext = ".yml")
+use_ezrsurvey_profile(tmp)
+#> Wrote ezrsurvey profile template to /tmp/RtmpAvl9af/file1dea3e02f48c.yml
+head(readLines(tmp))
+#> [1] "# ezrsurvey profile -- set persistent defaults here."             
+#> [2] "# Edit values and uncomment the lines you want to change."        
+#> [3] ""                                                                 
+#> [4] "# pct_axis_unit: 25       # rounding step for percentage y-axes"  
+#> [5] "# pct_axis_max: 100       # fix every percentage y-axis at 100"   
+#> [6] "# generation_scheme: pew  # cohort scheme for recode_generation()"
 ```

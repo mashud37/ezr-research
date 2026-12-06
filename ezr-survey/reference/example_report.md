@@ -8,15 +8,14 @@ Render / run them as they are, then swap in your own data.
 ## Usage
 
 ``` r
-example_report(dir = "ezrsurvey-example", overwrite = FALSE)
+example_report(dir, overwrite = FALSE)
 ```
 
 ## Arguments
 
 - dir:
 
-  Destination folder. Defaults to `"ezrsurvey-example"` in the working
-  directory; created if missing.
+  Destination folder, created if missing.
 
 - overwrite:
 
@@ -63,10 +62,7 @@ Other reporting:
 ``` r
 dir <- file.path(tempdir(), "ezrsurvey-example")
 example_report(dir)
-#> Example written to /tmp/RtmpjqnV9l/ezrsurvey-example/ -- start with podracing-report.qmd.
+#> Example written to /tmp/RtmpAvl9af/ezrsurvey-example/ -- start with podracing-report.qmd.
 list.files(dir)
 #> [1] "podracing-deck.R"     "podracing-report.qmd"
-
-# then render it:
-# quarto::quarto_render("ezrsurvey-example/podracing-report.qmd")
 ```

@@ -101,7 +101,9 @@ crosstab_banner(
   When `rows` / `cols` are omitted, the largest number of distinct
   answers a categorical variable may have to be used automatically
   (default `20`). Bigger categorical variables, identifier columns and
-  free-text are skipped; numeric scales are always kept as stub rows.
+  free-text are skipped; numeric scales are always kept as stub rows,
+  and binary-encoded columns (an option label or blank) as banner
+  groups.
 
 - long:
 
@@ -169,8 +171,11 @@ each hold one option or blank, such as `motivations_*`) are recognised
 as a single multi-select stub question and tabulated with
 [`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md),
 whose base is the respondents who picked any option (so those rows can
-sum past 100). Multi-select blocks appear as stubs only, not banner
-groups, and are unweighted.
+sum past 100); those stub rows are unweighted. Across the top, a
+binary-encoded column gives one column of the respondents who ticked it,
+and the columns of a multi-select block share one spanner named after
+the block. Those columns overlap, since a respondent can tick several. A
+lone binary column is used across the top only, never as a stub.
 
 A full every-variable banner is one
 [`crosstab()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab.md)
@@ -264,7 +269,7 @@ crosstab_banner(podracing_survey, rows = satis_return,
 # full variable-by-variable banner: just pass the data frame
 crosstab_banner(podracing_survey)
 #> crosstab_banner: skipped 3 identifier / free-text / high-cardinality column(s): respondent_id, nps_com, show_com. Raise max_levels or name them in rows/cols to include them.
-#> # A tibble: 129 × 126
+#> # A tibble: 129 × 131
 #>    variable   item  Overall email in_app panel socials Female  Male `Non-binary`
 #>    <chr>      <chr>   <dbl> <dbl>  <dbl> <dbl>   <dbl>  <dbl> <dbl>        <dbl>
 #>  1 collector  email    28    NA     NA    NA      NA     29    29           33  
@@ -278,7 +283,7 @@ crosstab_banner(podracing_survey)
 #>  9 demo_age   p75      40    40     39    40      41     40    40           37  
 #> 10 demo_gend… Fema…    42    42     39    43      44     NA    NA           NA  
 #> # ℹ 119 more rows
-#> # ℹ 116 more variables: `Bachelor or equivalent` <dbl>,
+#> # ℹ 121 more variables: `Bachelor or equivalent` <dbl>,
 #> #   `Doctoral or equivalent` <dbl>, `Lower secondary` <dbl>,
 #> #   `Master or equivalent` <dbl>, `Primary or less` <dbl>,
 #> #   `Short-cycle tertiary` <dbl>, `Upper secondary` <dbl>, Australia <dbl>,

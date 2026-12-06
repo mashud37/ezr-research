@@ -40,6 +40,13 @@ Each palette is a character vector of hex colour strings:
 
   A single neutral grey used for unbranded single-series bars.
 
+## Value
+
+Each palette is a character vector of hex colour strings, named by the
+value it colours where that matters (`pal_rating` by rating `"1"` to
+`"5"`, `pal_nps` by NPS group `"-1"`, `"0"`, `"1"`), ready to pass as
+`values` to a ggplot2 manual scale.
+
 ## Details
 
 These are the semantic colour vocabularies behind the plot helpers: red

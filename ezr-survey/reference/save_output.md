@@ -10,7 +10,7 @@ want to think about which saver to call.
 ## Usage
 
 ``` r
-save_output(x, path = NULL, ...)
+save_output(x, path, ...)
 ```
 
 ## Arguments
@@ -21,11 +21,9 @@ save_output(x, path = NULL, ...)
 
 - path:
 
-  Output path; the extension picks the format. `NULL` (default) writes
-  `plot.png` or `data.csv`. A bare file name lands in
-  `ezrsurvey-outputs/` (created on demand); a path naming a directory
-  (`"./x.png"`, `"charts/x.png"`, anything absolute) is used exactly as
-  given. See the `output_dir` option.
+  Output path; the extension picks the format. A bare file name is
+  written to the working directory, or into the folder set by the
+  `output_dir` option.
 
 - ...:
 

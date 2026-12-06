@@ -26,8 +26,7 @@ deck with no particular shape, and a slide-at-a-time builder for a deck
 that has one. Both write a real `.pptx` through `officer`, so the result
 opens in PowerPoint, Keynote and Google Slides.
 
-Everything below writes into a temporary folder. In your own work a bare
-file name lands in `ezrsurvey-outputs/`.
+Everything below writes into a temporary folder.
 
 ``` r
 
@@ -67,8 +66,6 @@ Each call returns the document, so the whole deck is one pipe.
 ``` r
 
 drivers <- ipm_model(podracing_survey, nps_value, "ratings_")
-#> Parsing `nps_value` as a non-binary variable.
-#> Applying multiple regression to calculate relative weights...
 
 report_new("pptx") %>%
   report_title_slide(

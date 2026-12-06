@@ -8,7 +8,7 @@ per element. Returns its input invisibly so it can sit mid-pipeline.
 ## Usage
 
 ``` r
-save_data(data, path = NULL, na = "", ...)
+save_data(data, path, na = "", ...)
 ```
 
 ## Arguments
@@ -20,10 +20,8 @@ save_data(data, path = NULL, na = "", ...)
 - path:
 
   Output path; the extension sets the format (`.csv`, `.tsv`, `.xlsx`).
-  `NULL` (default) writes `data.csv`. A bare file name lands in
-  `ezrsurvey-outputs/` (created on demand); a path naming a directory
-  (`"./x.csv"`, `"charts/x.csv"`, anything absolute) is used exactly as
-  given. See the `output_dir` option.
+  A bare file name is written to the working directory, or into the
+  folder set by the `output_dir` option.
 
 - na:
 
@@ -36,7 +34,7 @@ save_data(data, path = NULL, na = "", ...)
   /
   [`readr::write_tsv()`](https://readr.tidyverse.org/reference/write_delim.html)
   /
-  [`writexl::write_xlsx()`](https://docs.ropensci.org/writexl//reference/write_xlsx.html)).
+  [`writexl::write_xlsx()`](https://docs.ropensci.org/writexl/reference/write_xlsx.html)).
 
 ## Value
 

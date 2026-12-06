@@ -72,6 +72,4 @@ Other plots:
 
 ``` r
 ipm_model(podracing_survey, nps_value, "ratings_") %>% plot_ipm()
-#> Parsing `nps_value` as a non-binary variable.
-#> Applying multiple regression to calculate relative weights...
 ```

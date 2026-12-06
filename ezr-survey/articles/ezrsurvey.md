@@ -201,8 +201,6 @@ cross-check, which sees non-linear effects that relative weights cannot.
 ``` r
 
 model <- ipm_model(podracing_survey, nps_value, "ratings_")
-#> Parsing `nps_value` as a non-binary variable.
-#> Applying multiple regression to calculate relative weights...
 model
 #> # A tibble: 6 × 4
 #>   feature    importance performance perf_class
@@ -298,13 +296,10 @@ reports it.
 
 ## Saving and exporting
 
-Every table and plot has a one-line, pipe-friendly save. A bare file
-name lands in an `ezrsurvey-outputs/` folder, created on demand, so a
-script’s results collect in one place instead of scattering through the
-working directory; pass a path with a directory in it
-(`"./gender.xlsx"`, `"tables/gender.xlsx"`, anything absolute) to put a
-file exactly where you want it. The first save of a session says which
-folder it used, so nothing goes missing.
+Every table and plot has a one-line, pipe-friendly save that writes the
+file you name. A path with a folder in it (`"tables/gender.xlsx"`)
+creates the folder; `ezrsurvey_options(output_dir = "outputs")` collects
+bare names in one folder.
 
 ``` r
 
@@ -328,7 +323,6 @@ export_xlsx(
 - Build a deck with
   [`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
   or scaffold a Quarto report with
-  [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md),
-  which drops the `.qmd` beside where its render will land.
+  [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md).
 - Draft the narrative around the tables with the companion
   `ezrintelligence` package.

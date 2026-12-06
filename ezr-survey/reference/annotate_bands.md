@@ -101,8 +101,6 @@ Other decisions:
 ipm_model(podracing_survey, nps_value, "ratings_") %>%
   plot_ipm() %>%
   annotate_bands(bands_rating_3(), axis = "x")
-#> Parsing `nps_value` as a non-binary variable.
-#> Applying multiple regression to calculate relative weights...
 #> Warning: Removed 1 row containing missing values or values outside the scale range
 #> (`geom_text()`).
 #> Warning: Removed 1 row containing missing values or values outside the scale range
