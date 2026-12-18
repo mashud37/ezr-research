@@ -72,7 +72,7 @@ unpack_long <- function(df, opt_col, keep, delim) {
   tibble::as_tibble(out)
 }
 
-# Internal: order the levels of `key` by `pct` (or by `key` itself) and reorder
+# Internal: order the levels of `key` by `n` (or by `key` itself) and reorder
 # rows to match. Shared by the percentage helpers and the plot wrappers so a
 # chart inherits whatever order the table was built with.
 order_factor <- function(df, key, sort = c("none", "desc", "asc"),
@@ -104,7 +104,7 @@ order_factor <- function(df, key, sort = c("none", "desc", "asc"),
   if (sort == "none") {
     return(df)
   }
-  ord_col <- if ("pct" %in% names(df)) "pct" else key
+  ord_col <- if ("n" %in% names(df)) "n" else key
   o <- order(df[[ord_col]], decreasing = (sort == "desc"))
   df <- df[o, , drop = FALSE]
   df[[key]] <- factor(df[[key]], levels = unique(as.character(df[[key]])))

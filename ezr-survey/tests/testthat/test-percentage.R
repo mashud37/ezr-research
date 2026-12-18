@@ -29,6 +29,17 @@ test_that("calc_percentage sort sets factor level order", {
   expect_equal(out$pct, sort(out$pct, decreasing = TRUE))
 })
 
+test_that("calc_percentage sort follows the count when percentages tie", {
+  df <- tibble::tibble(
+    answer = c(rep("a", 61), rep("b", 64), rep("c", 875))
+  )
+  out <- calc_percentage(df, answer, sort = "desc")
+  expect_equal(out$pct, c(88, 6, 6))
+  expect_equal(out$n, c(875, 64, 61))
+  out <- calc_percentage(df, answer, sort = "asc")
+  expect_equal(out$n, c(61, 64, 875))
+})
+
 test_that("calc_percentage_multi uses distinct-respondent denominator", {
   df <- tibble::tibble(
     respondent_id = c("r1", "r2", "r3"),
