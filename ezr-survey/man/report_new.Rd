@@ -59,13 +59,14 @@ suggested \code{officer} package.
 }
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-doc <- report_new("pptx")
+doc = report_new("pptx")
 class(doc)
 
-# any .pptx of your own replaces the built-in template
-own <- system.file("templates", "ezrsurvey-16x9-plain.pptx",
-                   package = "ezrsurvey")
-doc <- report_new("pptx", template = own)
+# A .pptx file of our own replaces the built-in template.
+own = system.file("templates",
+                  "ezrsurvey-16x9-plain.pptx",
+                  package = "ezrsurvey")
+doc = report_new("pptx", template = own)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

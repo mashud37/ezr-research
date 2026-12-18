@@ -43,9 +43,13 @@ gridlines on the named axes. \code{transparent = TRUE} makes the backgrounds
 transparent for slides. All the \verb{plot_*()} helpers apply one of these for you.
 }
 \examples{
-df <- calc_percentage(podracing_survey, demo_gender)
-ggplot(df, aes(demo_gender, pct)) + geom_col() + theme_ezrsurvey()
-ggplot(df, aes(demo_gender, pct)) + geom_col() + theme_ezrsurvey_y()
+df = calc_percentage(podracing_survey, demo_gender)
+ggplot(df, aes(demo_gender, pct)) +
+  geom_col() +
+  theme_ezrsurvey()
+ggplot(df, aes(demo_gender, pct)) +
+  geom_col() +
+  theme_ezrsurvey_y()
 }
 \seealso{
 Other themes:

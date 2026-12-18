@@ -28,7 +28,7 @@ brand defines, so the scale never runs out. Without a brand set, the scales
 fall back to the \link{pal_sequential_blue} defaults via \code{\link[=pal_brand]{pal_brand()}}.
 }
 \examples{
-df <- calc_percentage(podracing_survey, demo_gender)
+df = calc_percentage(podracing_survey, demo_gender)
 ggplot(df, aes(demo_gender, pct, fill = demo_gender)) +
   geom_col() +
   scale_fill_brand()

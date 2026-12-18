@@ -22,7 +22,7 @@ Add a paragraph of text to a report
 }
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-doc <- report_new("docx") \%>\% report_add_text("Key findings follow.")
+doc = report_new("docx") \%>\% report_add_text("Key findings follow.")
 class(doc)
 \dontshow{\}) # examplesIf}
 }

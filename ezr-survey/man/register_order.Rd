@@ -39,14 +39,17 @@ interactively for the session, or store orders in a profile with
 \code{\link[=save_ezrsurvey_profile]{save_ezrsurvey_profile()}} so they load every session.
 }
 \examples{
-register_order(
-  "education",
-  levels = c("Primary or less", "Lower secondary", "Upper secondary",
-             "Short-cycle tertiary", "Bachelor or equivalent",
-             "Master or equivalent", "Doctoral or equivalent"),
-  vars = "demo_edu"
-)
-calc_percentage(podracing_survey, demo_edu)   # rows now in education order
+register_order("education",
+               levels = c("Primary or less",
+                          "Lower secondary",
+                          "Upper secondary",
+                          "Short-cycle tertiary",
+                          "Bachelor or equivalent",
+                          "Master or equivalent",
+                          "Doctoral or equivalent"),
+               vars = "demo_edu")
+# The rows now come in education order.
+calc_percentage(podracing_survey, demo_edu)
 remove_order("education")
 }
 \seealso{

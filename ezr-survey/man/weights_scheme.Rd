@@ -28,7 +28,9 @@ return purely unweighted results.
 }
 \examples{
 has_weights()
-set_weights(c(variable = "region", Europe = 0.5, "North America" = 0.5))
+set_weights(c(variable = "region",
+                       Europe = 0.5,
+                       "North America" = 0.5))
 get_weights()
 clear_weights()
 }

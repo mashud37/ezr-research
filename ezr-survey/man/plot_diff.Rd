@@ -50,10 +50,10 @@ around zero from the data so gains and losses are visually comparable; pass
 or any data frame with a label column and a numeric difference column.
 }
 \examples{
-a <- data.frame(feature = c("price", "quality", "service"),
-                performance = c(3.1, 4.2, 3.5))
-b <- data.frame(feature = c("price", "quality", "service"),
-                performance = c(2.8, 4.4, 3.9))
+a = data.frame(feature = c("price", "quality", "service"),
+               performance = c(3.1, 4.2, 3.5))
+b = data.frame(feature = c("price", "quality", "service"),
+               performance = c(2.8, 4.4, 3.9))
 compare_values(b, a) \%>\% plot_diff()
 }
 \seealso{

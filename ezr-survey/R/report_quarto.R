@@ -53,8 +53,10 @@ list_report_templates <- function() {
 #' @seealso [report_deck()] for building decks directly without Quarto;
 #'   [use_brand()] to register a default reference document.
 #' @examples
-#' tmp <- tempfile(fileext = ".qmd")
-#' scaffold_report("html", path = tmp, title = "Q2 Customer Survey")
+#' tmp = tempfile(fileext = ".qmd")
+#' scaffold_report("html",
+#'                 path = tmp,
+#'                 title = "Q2 Customer Survey")
 #' file.exists(tmp)
 #' @export
 scaffold_report <- function(format = c("pptx", "html", "pdf", "docx"),
@@ -127,7 +129,7 @@ scaffold_report <- function(format = c("pptx", "html", "pdf", "docx"),
 #' @family reporting
 #' @seealso [scaffold_report()] for blank skeletons, [report_deck()].
 #' @examples
-#' dir <- file.path(tempdir(), "ezrsurvey-example")
+#' dir = file.path(tempdir(), "ezrsurvey-example")
 #' example_report(dir)
 #' list.files(dir)
 #' @export

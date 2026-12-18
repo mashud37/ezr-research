@@ -266,13 +266,15 @@ resolve_weights <- function(data, weights = NULL) {
 #'   [calc_percentage()].
 #' @examples
 #' set_weights(c(variable = "demo_gender",
-#'               "Male" = 0.49, "Female" = 0.50,
-#'               "Non-binary" = 0.01))
-#' calc_percentage(podracing_survey, satis_return)   # gains a wpct column
+#'                        "Male" = 0.49,
+#'                        "Female" = 0.50,
+#'                        "Non-binary" = 0.01))
+#' # The result gains a wpct column.
+#' calc_percentage(podracing_survey, satis_return)
 #' clear_weights()
 #'
-#' # a weight column that comes with the data
-#' survey <- podracing_survey %>%
+#' # We can also use a weight column that comes with the data.
+#' survey = podracing_survey %>%
 #'   mutate(survey_weight = ifelse(demo_gender == "Female", 1.2, 0.9))
 #' calc_percentage(survey, satis_return, weights = "survey_weight")
 #' @export
@@ -320,7 +322,9 @@ set_weights <- function(...) {
 #' @seealso [set_weights()], [weight_vector()].
 #' @examples
 #' has_weights()
-#' set_weights(c(variable = "region", Europe = 0.5, "North America" = 0.5))
+#' set_weights(c(variable = "region",
+#'                        Europe = 0.5,
+#'                        "North America" = 0.5))
 #' get_weights()
 #' clear_weights()
 #' @rdname weights_scheme
@@ -398,9 +402,11 @@ clear_weights_cache <- function() {
 #' @family weighting
 #' @seealso [set_weights()], [calc_percentage()].
 #' @examples
-#' target <- c(variable = "demo_gender",
-#'             "Male" = 0.49, "Female" = 0.50, "Non-binary" = 0.01)
-#' w <- weight_vector(podracing_survey, target)
+#' target = c(variable = "demo_gender",
+#'                     "Male" = 0.49,
+#'                     "Female" = 0.50,
+#'                     "Non-binary" = 0.01)
+#' w = weight_vector(podracing_survey, target)
 #'
 #' # The sample under-represents women, so their weights are above 1 and the
 #' # weighted share moves towards the target. Categories the target does not
@@ -408,10 +414,8 @@ clear_weights_cache <- function() {
 #' podracing_survey %>%
 #'   mutate(weight = w) %>%
 #'   group_by(demo_gender) %>%
-#'   summarise(
-#'     unweighted_pct = round(n() / nrow(podracing_survey) * 100, 1),
-#'     weighted_pct = round(sum(weight) / nrow(podracing_survey) * 100, 1)
-#'   )
+#'   summarise(unweighted_pct = round(n() / nrow(podracing_survey) * 100, 1),
+#'             weighted_pct = round(sum(weight) / nrow(podracing_survey) * 100, 1))
 #' @export
 weight_vector <- function(data = NULL, weights = NULL) {
   data <- resolve_data(data)

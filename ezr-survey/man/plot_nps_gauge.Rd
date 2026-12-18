@@ -40,7 +40,7 @@ a -100..100 scale banded from needs-work to excellent; \code{"rating"} uses a 1.
 scale with BAD/OK/GOOD bands. Pair it with \code{\link[=calc_nps]{calc_nps()}} for the score.
 }
 \examples{
-nps <- calc_nps(podracing_survey, nps_value)$nps
+nps = calc_nps(podracing_survey, nps_value)$nps
 plot_nps_gauge(nps)
 
 plot_nps_gauge(3.8, scale = "rating")

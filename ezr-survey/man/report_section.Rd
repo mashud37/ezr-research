@@ -26,7 +26,7 @@ chapter a deck.
 }
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-doc <- report_new("pptx") \%>\% report_section("DEMOGRAPHICS")
+doc = report_new("pptx") \%>\% report_section("DEMOGRAPHICS")
 class(doc)
 \dontshow{\}) # examplesIf}
 }

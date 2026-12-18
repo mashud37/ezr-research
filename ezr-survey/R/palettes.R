@@ -122,7 +122,8 @@ rating_palette <- function(level_labels) {
 #' @family brand
 #' @seealso [use_brand()], [scale_fill_brand()].
 #' @examples
-#' pal_brand()      # sequential blue until a brand is set
+#' # We get a sequential blue until a brand is set.
+#' pal_brand()
 #' pal_brand(2)
 #' @export
 pal_brand <- function(n = NULL) {
@@ -152,7 +153,7 @@ pal_brand <- function(n = NULL) {
 #' @family brand
 #' @seealso [pal_brand()], [use_brand()].
 #' @examples
-#' df <- calc_percentage(podracing_survey, demo_gender)
+#' df = calc_percentage(podracing_survey, demo_gender)
 #' ggplot(df, aes(demo_gender, pct, fill = demo_gender)) +
 #'   geom_col() +
 #'   scale_fill_brand()
@@ -198,7 +199,9 @@ scale_color_brand <- scale_colour_brand
 #' @family themes
 #' @seealso [pal_rating], [scale_fill_nps()].
 #' @examples
-#' df <- data.frame(feature = c("a", "b"), pct = c(60, 40), rating = c(4, 2))
+#' df = data.frame(feature = c("a", "b"),
+#'                 pct = c(60, 40),
+#'                 rating = c(4, 2))
 #' ggplot(df, aes(feature, pct, fill = factor(rating))) +
 #'   geom_col() +
 #'   scale_fill_rating()
@@ -235,7 +238,9 @@ scale_color_rating <- scale_colour_rating
 #' @family themes
 #' @seealso [pal_nps], [nps_group()], [plot_nps()].
 #' @examples
-#' df <- data.frame(score = 0:2, pct = c(20, 30, 50), group = c(-1, 0, 1))
+#' df = data.frame(score = 0:2,
+#'                 pct = c(20, 30, 50),
+#'                 group = c(-1, 0, 1))
 #' ggplot(df, aes(score, pct, fill = factor(group))) +
 #'   geom_col() +
 #'   scale_fill_nps()

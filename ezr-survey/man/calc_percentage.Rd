@@ -81,11 +81,14 @@ answer -- the shape you want for a slide table or an Excel tab.
 \examples{
 calc_percentage(podracing_survey, demo_gender)
 
-# largest first
+# We put the largest percentage first.
 calc_percentage(podracing_survey, demo_gender, sort = "desc")
 
-# grouped and pivoted to a wide cross-tab
-calc_percentage(podracing_survey, satis_return, by = region, wide = TRUE)
+# We group by region and pivot the result to a wide cross-tabulation.
+calc_percentage(podracing_survey,
+                satis_return,
+                by = region,
+                wide = TRUE)
 }
 \seealso{
 \code{\link[=calc_percentage_multi]{calc_percentage_multi()}} for check-all-that-apply questions,

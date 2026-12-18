@@ -35,7 +35,8 @@
 #'
 #' ensure_numeric(c("8 - very likely", "10", "3.5/5"), quiet = TRUE)
 #'
-#' ensure_numeric(c(1, 2, 3))    # already numeric, returned as-is
+#' # Numbers that are already numeric come back as they are.
+#' ensure_numeric(c(1, 2, 3))
 #' @export
 ensure_numeric <- function(x, name = NULL, quiet = FALSE) {
   if (is.numeric(x)) {

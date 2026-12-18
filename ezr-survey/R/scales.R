@@ -31,11 +31,14 @@
 #' @examples
 #' nice_max(c(12, 63, 40))
 #'
-#' nice_max(80, unit = 25)        # already need >75, so jumps to 100
+#' # We need more than 75, so the maximum jumps to 100.
+#' nice_max(80, unit = 25)
 #'
-#' nice_max(75, unit = 25)        # exact multiple still advances, for headroom
+#' # An exact multiple still advances to leave headroom.
+#' nice_max(75, unit = 25)
 #'
-#' nice_max(c(8, 17), unit = 5, pad = 10)   # next multiple of 5 (20) + 10
+#' # We take the next multiple of 5, which is 20, and add 10.
+#' nice_max(c(8, 17), unit = 5, pad = 10)
 #' @export
 nice_max <- function(x, unit = 25, pad = 0) {
   if (!is.numeric(x)) {
@@ -91,10 +94,11 @@ nice_max <- function(x, unit = 25, pad = 0) {
 #' @family scales
 #' @seealso [nice_max()], [label_pct()], [plot_bars()].
 #' @examples
-#' df <- calc_percentage(podracing_survey, demo_gender)
+#' df = calc_percentage(podracing_survey, demo_gender)
+#' # The axis is capped at a tidy multiple and carries "%" labels.
 #' ggplot(df, aes(demo_gender, pct)) +
 #'   geom_col() +
-#'   scale_y_pct(df$pct)            # axis capped at a tidy multiple, "%" labels
+#'   scale_y_pct(df$pct)
 #' @export
 scale_y_pct <- function(values = NULL, unit = 25, pad = 0, max = NULL,
                         labels = TRUE, ...) {
@@ -140,7 +144,7 @@ scale_y_pct <- function(values = NULL, unit = 25, pad = 0, max = NULL,
 #' @family scales
 #' @seealso [scale_y_pct()].
 #' @examples
-#' f <- label_pct()
+#' f = label_pct()
 #' f(c(0, 33.4, 100))
 #'
 #' label_pct(1)(33.45)

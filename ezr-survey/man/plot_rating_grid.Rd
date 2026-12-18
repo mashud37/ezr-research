@@ -43,9 +43,12 @@ removes the \code{levels} argument from every later call.
 \examples{
 plot_rating_grid(podracing_survey, "ratings_")
 
-plot_rating_grid(podracing_survey, "partner_likeability_",
-                 levels = c("Very unlikeable", "Unlikeable",
-                            "Likeable", "Very likeable"))
+plot_rating_grid(podracing_survey,
+                 "partner_likeability_",
+                 levels = c("Very unlikeable",
+                            "Unlikeable",
+                            "Likeable",
+                            "Very likeable"))
 }
 \seealso{
 \code{\link[=plot_stacked_rating]{plot_stacked_rating()}}, \code{\link[=calc_percentage_batch]{calc_percentage_batch()}},

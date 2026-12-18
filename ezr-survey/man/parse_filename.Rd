@@ -48,8 +48,11 @@ split is on a fixed string (not a regex), and rows with fewer fields than
 \code{into} are padded with \code{NA} so a stray filename never derails the parse.
 }
 \examples{
-df <- tibble::tibble(file = c("podracing_wave1_NA_2026.csv"))
-parse_filename(df, into = c("survey", "wave", "locale", "year"))
+df = tibble::tibble(file = c("podracing_wave1_NA_2026.csv"))
+parse_filename(df, into = c("survey",
+                            "wave",
+                            "locale",
+                            "year"))
 }
 \seealso{
 \code{\link[=read_folder]{read_folder()}}.

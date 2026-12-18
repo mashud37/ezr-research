@@ -204,9 +204,11 @@ compute_importance <- function(df, outcome, predictors, method) {
 #' @examplesIf requireNamespace("rwa", quietly = TRUE) && requireNamespace("randomForest", quietly = TRUE)
 #' calc_importance(podracing_survey, nps_value, starts_with("ratings_"))
 #'
-#' # a cross-check that can see non-linear effects
+#' # We cross-check with a method that can see non-linear effects.
 #' set.seed(1)
-#' calc_importance(podracing_survey, nps_value, starts_with("ratings_"),
+#' calc_importance(podracing_survey,
+#'                 nps_value,
+#'                 starts_with("ratings_"),
 #'                 method = "forest")
 #' @export
 calc_importance <- function(data = NULL, outcome, predictors,

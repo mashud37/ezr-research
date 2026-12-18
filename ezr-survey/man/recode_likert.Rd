@@ -48,16 +48,21 @@ character, would quietly land on the shorter level.
 \examples{
 recode_likert(c("Very bad", "Ok", "Good", "Very good"))
 
-# substring fallback copes with numbered labels
+# A substring fallback copes with numbered labels.
 recode_likert("4 - Good")
 
-# nested wordings resolve to the level the answer names, not the shorter one
+# Nested wordings resolve to the level that the answer names, not the shorter one.
 recode_likert(c("\U0001F642 Very good", "\U0001F610 Good"))
 
-# map another tool's wording onto the same scale
+# We map the wording of another tool onto the same scale.
 recode_likert(c("Dissatisfied", "Satisfied"),
-              synonyms = list(Bad = "Dissatisfied", Good = "Satisfied"),
-              levels = c("Very bad", "Bad", "Ok", "Good", "Very good"))
+              synonyms = list(Bad = "Dissatisfied",
+                              Good = "Satisfied"),
+              levels = c("Very bad",
+                         "Bad",
+                         "Ok",
+                         "Good",
+                         "Very good"))
 }
 \seealso{
 \code{\link[=nps_group]{nps_group()}}, \code{\link[=ipm_model]{ipm_model()}}, \code{\link[=calc_summary]{calc_summary()}}.

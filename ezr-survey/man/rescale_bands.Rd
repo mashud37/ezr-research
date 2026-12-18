@@ -34,10 +34,10 @@ own scale covers the top fifth of the new one. Rescale rather than divide the
 data, so the axis a reader sees is still the scale the question was asked on.
 }
 \examples{
-# satisfaction collected 0-100, thresholds still where they belong
+# We collected satisfaction from 0 to 100, and the thresholds stay where they belong.
 bands_rating_3() \%>\% rescale_bands(to = c(0, 100))
 
-# a seven-point agreement scale
+# We rescale the bands to a seven-point agreement scale.
 bands_rating_3() \%>\% rescale_bands(to = c(1, 7))
 }
 \seealso{

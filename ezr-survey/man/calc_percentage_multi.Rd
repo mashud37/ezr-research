@@ -85,15 +85,21 @@ than mangled column names). Behaviour on a column block is unchanged. Use
 \code{\link[=split_multi]{split_multi()}} when you want those unpacked columns kept for other work.
 }
 \examples{
-calc_percentage_multi(podracing_survey, "motivations_",
-                      id = respondent_id, sort = "desc")
+calc_percentage_multi(podracing_survey,
+                      "motivations_",
+                      id = respondent_id,
+                      sort = "desc")
 
-# a spreadsheet export that packs every answer into one cell
-packed <- data.frame(
-  respondent = 1:4,
-  motivations = c("Speed; Drivers", "Speed", "", "Betting; Speed")
-)
-calc_percentage_multi(packed, "motivations", id = respondent, sort = "desc")
+# A spreadsheet export can pack every answer of a person into one cell.
+packed = data.frame(respondent = 1:4,
+                    motivations = c("Speed; Drivers",
+                                    "Speed",
+                                    "",
+                                    "Betting; Speed"))
+calc_percentage_multi(packed,
+                      "motivations",
+                      id = respondent,
+                      sort = "desc")
 }
 \seealso{
 \code{\link[=calc_percentage]{calc_percentage()}}, \code{\link[=split_multi]{split_multi()}}, \code{\link[=plot_bars]{plot_bars()}}.

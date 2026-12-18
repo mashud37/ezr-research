@@ -36,8 +36,8 @@ applies this for you \emph{before} counting, so the kept answers re-base to ~100
 set a session-wide default with \code{ezrsurvey_options(drop_answers = ...)}.
 }
 \examples{
-drop_items(c("Yes", "No", "Other", "Don't know"),
-           items = c("Other", "Don't know"))
+answers = c("Yes", "No", "Other", "Don't know")
+drop_items(answers, items = c("Other", "Don't know"))
 }
 \seealso{
 \code{\link[=na_blank]{na_blank()}}, \code{\link[=calc_percentage]{calc_percentage()}}.

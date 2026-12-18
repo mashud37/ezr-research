@@ -41,7 +41,8 @@ lives only in the current R session; clear it with \code{\link[=clear_dataset]{c
 }
 \examples{
 use_dataset(podracing_survey)
-calc_percentage(demo_gender)   # data taken from the default
+# The data comes from the default we set above.
+calc_percentage(demo_gender)
 calc_nps(nps_value)
 clear_dataset()
 }

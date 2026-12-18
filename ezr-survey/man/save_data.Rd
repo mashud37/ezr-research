@@ -35,8 +35,8 @@ Returns its input invisibly so it can sit mid-pipeline. To send several
 separate calls to their own tabs in one line, see \code{\link[=export_xlsx]{export_xlsx()}}.
 }
 \examples{
-tab <- calc_percentage(podracing_survey, demo_gender)
-tmp <- tempfile(fileext = ".csv")
+tab = calc_percentage(podracing_survey, demo_gender)
+tmp = tempfile(fileext = ".csv")
 save_data(tab, tmp)
 file.exists(tmp)
 }

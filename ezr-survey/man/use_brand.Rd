@@ -58,13 +58,13 @@ and are not rebranded. Use \code{\link[=clear_brand]{clear_brand()}} to return t
 }
 \examples{
 \dontshow{if (requireNamespace("xml2", quietly = TRUE) && requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-tmp <- tempfile(fileext = ".pptx")
+tmp = tempfile(fileext = ".pptx")
 print(officer::read_pptx(), target = tmp)
 use_brand(tmp, quiet = TRUE)
 brand_info()
 clear_brand()
 \dontshow{\}) # examplesIf}
-# Or set brand values directly, no template needed:
+# We can also set brand values directly, with no template needed.
 use_brand(colors = c("#0B5394", "#E69138"), fonts = "Georgia", quiet = TRUE)
 clear_brand()
 }

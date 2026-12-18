@@ -64,7 +64,7 @@ set that is varied rather than uniformly random, use \code{\link[=sample_comment
 \examples{
 sample_comments(podracing_survey, nps_com, show_com, n = 3)
 
-# three quotes per NPS group, with the group kept as a column
+# We take three quotes from each NPS group and keep the group as a column.
 podracing_survey \%>\%
   mutate(group = nps_group(nps_value, labels = TRUE)) \%>\%
   filter(!is.na(group)) \%>\%

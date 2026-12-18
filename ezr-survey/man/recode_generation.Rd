@@ -40,7 +40,7 @@ generational reporting; for simple age bands use \code{\link[=recode_age]{recode
 \examples{
 recode_generation(c(1990, 2001, 1968), input = "year")
 
-# from age, with an explicit reference year
+# We work from age and give the reference year ourselves.
 recode_generation(c(36, 25), input = "age", year = 2026)
 }
 \seealso{

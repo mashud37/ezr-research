@@ -93,10 +93,13 @@ session with \code{\link[=save_ezrsurvey_profile]{save_ezrsurvey_profile()}} -- 
 package start-up.
 }
 \examples{
-ezrsurvey_options()                       # view all defaults
+# We view all the defaults.
+ezrsurvey_options()
 ezrsurvey_options(pct_axis_max = 100)
-ezrsurvey_options()$pct_axis_max          # 100
-reset_ezrsurvey_options()                 # back to defaults
+# The option now holds the value 100.
+ezrsurvey_options()$pct_axis_max
+# We put every option back to its default.
+reset_ezrsurvey_options()
 }
 \seealso{
 \code{\link[=use_ezrsurvey_profile]{use_ezrsurvey_profile()}}, \code{\link[=load_ezrsurvey_profile]{load_ezrsurvey_profile()}},

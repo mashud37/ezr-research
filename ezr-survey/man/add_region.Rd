@@ -40,7 +40,7 @@ to enrich raw exports before grouping by region. The lookup, matching and
 unmatched-country warning behave exactly as in \code{\link[=recode_region]{recode_region()}}.
 }
 \examples{
-df <- tibble::tibble(demo_country = c("Germany", "Japan", "Brazil"))
+df = tibble::tibble(demo_country = c("Germany", "Japan", "Brazil"))
 add_region(df, demo_country, subregion = TRUE)
 }
 \seealso{

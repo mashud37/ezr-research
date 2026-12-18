@@ -33,8 +33,10 @@ generic two-column-or-more tables, so the same function compares feature
 tables for two events, or any other keyed metric.
 }
 \examples{
-a <- data.frame(feature = c("price", "quality"), performance = c(3.1, 4.2))
-b <- data.frame(feature = c("price", "quality"), performance = c(2.8, 4.4))
+a = data.frame(feature = c("price", "quality"),
+               performance = c(3.1, 4.2))
+b = data.frame(feature = c("price", "quality"),
+               performance = c(2.8, 4.4))
 compare_values(current = b, previous = a)
 }
 \seealso{

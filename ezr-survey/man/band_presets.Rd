@@ -43,7 +43,7 @@ band at 1, off the left edge, and stretch the panel to reach it.
 \examples{
 bands_rating_3()
 
-# only the part of the scale a 2-5 panel actually shows
+# We keep only the part of the scale that a panel of 2 to 5 shows.
 bands_rating_3(from = 2)
 
 bands_nps_score()

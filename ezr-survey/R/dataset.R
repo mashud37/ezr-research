@@ -135,7 +135,8 @@ resolve_data_dots <- function(data_q, dots) {
 #' @seealso [get_dataset()], [clear_dataset()], [has_dataset()].
 #' @examples
 #' use_dataset(podracing_survey)
-#' calc_percentage(demo_gender)   # data taken from the default
+#' # The data comes from the default we set above.
+#' calc_percentage(demo_gender)
 #' calc_nps(nps_value)
 #' clear_dataset()
 #' @export

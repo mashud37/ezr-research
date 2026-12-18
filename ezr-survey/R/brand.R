@@ -114,13 +114,13 @@ parse_ooxml_theme <- function(xml_file) {
 #' @seealso [brand_info()], [clear_brand()], [pal_brand()],
 #'   [scale_fill_brand()], [report_new()], [scaffold_report()].
 #' @examplesIf requireNamespace("xml2", quietly = TRUE) && requireNamespace("officer", quietly = TRUE)
-#' tmp <- tempfile(fileext = ".pptx")
+#' tmp = tempfile(fileext = ".pptx")
 #' print(officer::read_pptx(), target = tmp)
 #' use_brand(tmp, quiet = TRUE)
 #' brand_info()
 #' clear_brand()
 #' @examples
-#' # Or set brand values directly, no template needed:
+#' # We can also set brand values directly, with no template needed.
 #' use_brand(colors = c("#0B5394", "#E69138"), fonts = "Georgia", quiet = TRUE)
 #' clear_brand()
 #' @export

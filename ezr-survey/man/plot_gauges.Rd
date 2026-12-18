@@ -58,8 +58,8 @@ than having the text run over its neighbours, and those numbers are what
 still place it.
 }
 \examples{
-nps <- calc_nps(podracing_survey, nps_value)$nps
-quality <- 3.4
+nps = calc_nps(podracing_survey, nps_value)$nps
+quality = 3.4
 plot_gauges(c("Net Promoter Score" = nps,
               "Average quality rating" = quality))
 }

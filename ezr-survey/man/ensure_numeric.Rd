@@ -44,7 +44,8 @@ ensure_numeric(c("25 years", "31", "forty"), quiet = TRUE)
 
 ensure_numeric(c("8 - very likely", "10", "3.5/5"), quiet = TRUE)
 
-ensure_numeric(c(1, 2, 3))    # already numeric, returned as-is
+# Numbers that are already numeric come back as they are.
+ensure_numeric(c(1, 2, 3))
 }
 \seealso{
 \code{\link[=recode_age]{recode_age()}}, \code{\link[=recode_likert]{recode_likert()}}, \code{\link[=na_blank]{na_blank()}}.

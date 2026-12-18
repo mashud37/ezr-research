@@ -44,8 +44,9 @@
 #' @family import
 #' @seealso [select_prefix()], [parse_filename()].
 #' @examples
-#' # build a tiny folder of CSVs, then read them back
-#' dir <- tempfile(); dir.create(dir)
+#' # We build a tiny folder of CSV files, then read them back.
+#' dir = tempfile()
+#' dir.create(dir)
 #' readr::write_csv(head(podracing_survey, 3), file.path(dir, "a.csv"))
 #' readr::write_csv(head(podracing_survey, 2), file.path(dir, "b.csv"))
 #' read_folder(dir)[, c("file", "respondent_id")]
@@ -161,13 +162,17 @@ looks_like_question_row <- function(inp) {
 #' @family import
 #' @seealso [set_weights()] for the weight column such files carry.
 #' @examplesIf requireNamespace("haven", quietly = TRUE)
-#' path <- tempfile(fileext = ".sav")
-#' haven::write_sav(tibble::tibble(
+#' path = tempfile(fileext = ".sav")
+#' survey_labelled = tibble::tibble(
 #'   gender = haven::labelled_spss(c(1, 2, 9),
-#'     c(Male = 1, Female = 2, "No answer" = 9), na_values = 9),
+#'                                 c(Male = 1,
+#'                                   Female = 2,
+#'                                   "No answer" = 9),
+#'                                 na_values = 9),
 #'   life = haven::labelled(c(0, 7, 10),
-#'     c("Extremely dissatisfied" = 0, "Extremely satisfied" = 10))
-#' ), path)
+#'                          c("Extremely dissatisfied" = 0,
+#'                            "Extremely satisfied" = 10)))
+#' haven::write_sav(survey_labelled, path)
 #' read_labelled(path)
 #' read_labelled(path, numbers = gender)
 #' @export
@@ -344,8 +349,11 @@ select_suffix <- function(data = NULL, suffix, keep = NULL) {
 #' @family import
 #' @seealso [read_folder()].
 #' @examples
-#' df <- tibble::tibble(file = c("podracing_wave1_NA_2026.csv"))
-#' parse_filename(df, into = c("survey", "wave", "locale", "year"))
+#' df = tibble::tibble(file = c("podracing_wave1_NA_2026.csv"))
+#' parse_filename(df, into = c("survey",
+#'                             "wave",
+#'                             "locale",
+#'                             "year"))
 #' @export
 parse_filename <- function(data = NULL, col = "file",
                            into, sep = "_", drop_ext = TRUE, remove = FALSE) {

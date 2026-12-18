@@ -67,8 +67,8 @@ announce_output_dir <- function(folder) {
 #' @family save
 #' @seealso [save_data()], [save_output()].
 #' @examples
-#' p <- plot_bars(calc_percentage(podracing_survey, demo_gender))
-#' tmp <- tempfile(fileext = ".png")
+#' p = plot_bars(calc_percentage(podracing_survey, demo_gender))
+#' tmp = tempfile(fileext = ".png")
 #' save_plot(p, tmp)
 #' file.exists(tmp)
 #' @export
@@ -115,8 +115,8 @@ save_plot <- function(plot, path, width = 8, height = 4.5, dpi = 300,
 #' @family save
 #' @seealso [save_plot()], [save_output()], [export_xlsx()].
 #' @examples
-#' tab <- calc_percentage(podracing_survey, demo_gender)
-#' tmp <- tempfile(fileext = ".csv")
+#' tab = calc_percentage(podracing_survey, demo_gender)
+#' tmp = tempfile(fileext = ".csv")
 #' save_data(tab, tmp)
 #' file.exists(tmp)
 #' @export
@@ -156,12 +156,15 @@ save_data <- function(data, path, na = "", ...) {
 #' @family save
 #' @seealso [save_plot()], [save_data()].
 #' @examples
-#' tmp_csv <- tempfile(fileext = ".csv")
-#' calc_percentage(podracing_survey, demo_gender) %>% save_output(tmp_csv)
+#' tmp_csv = tempfile(fileext = ".csv")
+#' calc_percentage(podracing_survey, demo_gender) %>%
+#'   save_output(tmp_csv)
 #'
 #' \donttest{
-#' tmp_png <- tempfile(fileext = ".png")
-#' plot_bars(calc_percentage(podracing_survey, demo_gender)) %>% save_output(tmp_png)
+#' tmp_png = tempfile(fileext = ".png")
+#' calc_percentage(podracing_survey, demo_gender) %>%
+#'   plot_bars() %>%
+#'   save_output(tmp_png)
 #' }
 #' @export
 save_output <- function(x, path, ...) {
@@ -227,12 +230,10 @@ derive_sheet_name <- function(df, i) {
 #' @family save
 #' @seealso [save_data()] for a single table or a pre-named list.
 #' @examples
-#' tmp <- tempfile(fileext = ".xlsx")
-#' export_xlsx(
-#'   gender = calc_percentage(podracing_survey, demo_gender),
-#'   calc_percentage(podracing_survey, demo_job),
-#'   path = tmp
-#' )
+#' tmp = tempfile(fileext = ".xlsx")
+#' export_xlsx(gender = calc_percentage(podracing_survey, demo_gender),
+#'             calc_percentage(podracing_survey, demo_job),
+#'             path = tmp)
 #' file.exists(tmp)
 #' @export
 export_xlsx <- function(..., path, sheet_names = NULL) {

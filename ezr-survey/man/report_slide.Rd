@@ -44,9 +44,9 @@ single line:
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 \donttest{
-doc <- report_new("pptx") \%>\%
-  report_slide("Who follows pod racing?",
-               plot_bars(calc_percentage(podracing_survey, demo_gender)))
+gender_plot = plot_bars(calc_percentage(podracing_survey, demo_gender))
+doc = report_new("pptx") \%>\%
+  report_slide("Who follows pod racing?", gender_plot)
 class(doc)
 }
 \dontshow{\}) # examplesIf}

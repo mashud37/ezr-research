@@ -28,7 +28,7 @@ Because the input is assumed to be on a 0--100 scale, \code{label_pct()(42)} is
 \code{"42\%"}, not \code{"4200\%"}.
 }
 \examples{
-f <- label_pct()
+f = label_pct()
 f(c(0, 33.4, 100))
 
 label_pct(1)(33.45)

@@ -82,13 +82,17 @@ without charts, see \code{\link[=export_xlsx]{export_xlsx()}} / \code{\link[=sav
 }
 \examples{
 \donttest{
-# named questions
-tmp <- tempfile(fileext = ".xlsx")
-export_summary_xlsx(podracing_survey, demo_gender, satis_return, nps_value,
+# We name the questions that we want to export.
+tmp = tempfile(fileext = ".xlsx")
+export_summary_xlsx(podracing_survey,
+                    demo_gender,
+                    satis_return,
+                    nps_value,
                     path = tmp)
 
-# or every question at once (identifier / free-text columns are skipped)
-tmp2 <- tempfile(fileext = ".xlsx")
+# We can also export every question at once.
+# Identifier and free-text columns are skipped.
+tmp2 = tempfile(fileext = ".xlsx")
 export_summary_xlsx(podracing_survey, path = tmp2)
 }
 }

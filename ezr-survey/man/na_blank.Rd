@@ -38,7 +38,7 @@ for free; call it directly when you want to blank a column in a pipeline.
 \examples{
 na_blank(c("Yes", "", "Prefer not to answer", "No"))
 
-# add your own non-answers
+# We can add our own non-answers.
 na_blank(c("a", "n/a", "N/A"), also = c("n/a", "N/A"))
 }
 \seealso{

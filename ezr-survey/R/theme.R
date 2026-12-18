@@ -24,9 +24,13 @@
 #'
 #' @family themes
 #' @examples
-#' df <- calc_percentage(podracing_survey, demo_gender)
-#' ggplot(df, aes(demo_gender, pct)) + geom_col() + theme_ezrsurvey()
-#' ggplot(df, aes(demo_gender, pct)) + geom_col() + theme_ezrsurvey_y()
+#' df = calc_percentage(podracing_survey, demo_gender)
+#' ggplot(df, aes(demo_gender, pct)) +
+#'   geom_col() +
+#'   theme_ezrsurvey()
+#' ggplot(df, aes(demo_gender, pct)) +
+#'   geom_col() +
+#'   theme_ezrsurvey_y()
 #' @rdname theme_ezrsurvey
 #' @export
 theme_ezrsurvey <- function(base_size = 11, base_family = NULL,
@@ -136,7 +140,7 @@ theme_ezrsurvey_xy <- function(base_size = 11, base_family = NULL,
 #' @return A [ggplot2::theme()] object.
 #' @family themes
 #' @examples
-#' p <- calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
+#' p = calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
 #' p + theme_transparent()
 #' @export
 theme_transparent <- function() {

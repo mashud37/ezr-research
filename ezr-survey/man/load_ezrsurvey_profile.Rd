@@ -25,7 +25,7 @@ no-op.
 }
 \examples{
 \dontshow{if (requireNamespace("yaml", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-tmp <- tempfile(fileext = ".yml")
+tmp = tempfile(fileext = ".yml")
 writeLines("pct_axis_max: 100", tmp)
 load_ezrsurvey_profile(tmp, quiet = FALSE)
 ezrsurvey_options()$pct_axis_max

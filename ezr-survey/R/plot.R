@@ -114,13 +114,16 @@ auto_bar_layout <- function(labels, n_items, orientation, is_ordinal, sort,
 #' @family plots
 #' @seealso [calc_percentage()], [scale_y_pct()], [annotate_bands()].
 #' @examples
-#' # auto layout: few short labels -> vertical columns, largest on the left
+#' # With few short labels, the layout is automatic and gives vertical columns.
+#' # The largest column is on the left.
 #' calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
 #'
-#' # many long labels -> horizontal bars, wrapped, largest on top
+#' # With many long labels, we get horizontal bars with wrapped labels.
+#' # The largest bar is on top.
 #' calc_percentage(podracing_survey, fav_driver) %>% plot_bars()
 #'
-#' # an ordinal scale keeps its order; force horizontal with orientation
+#' # An ordinal scale keeps its order.
+#' # Here we force horizontal bars with the orientation argument.
 #' calc_percentage(podracing_survey, demo_edu) %>%
 #'   plot_bars(orientation = "bars")
 #' @export
@@ -246,10 +249,11 @@ plot_bars <- function(data, label = NULL, value = pct,
 #' @family plots
 #' @seealso [calc_percentage()], [scale_fill_rating()].
 #' @examples
-#' rating_long <- podracing_survey %>%
+#' rating_long = podracing_survey %>%
 #'   select(starts_with("ratings_")) %>%
 #'   tidyr::pivot_longer(everything(),
-#'                       names_to = "feature", values_to = "level") %>%
+#'                       names_to = "feature",
+#'                       values_to = "level") %>%
 #'   filter(level != "") %>%
 #'   mutate(level = paste0(recode_likert(level), " - ", level)) %>%
 #'   count(feature, level) %>%
@@ -357,9 +361,12 @@ plot_stacked_rating <- function(data, feature, level, value = pct,
 #' @examples
 #' plot_rating_grid(podracing_survey, "ratings_")
 #'
-#' plot_rating_grid(podracing_survey, "partner_likeability_",
-#'                  levels = c("Very unlikeable", "Unlikeable",
-#'                             "Likeable", "Very likeable"))
+#' plot_rating_grid(podracing_survey,
+#'                  "partner_likeability_",
+#'                  levels = c("Very unlikeable",
+#'                             "Unlikeable",
+#'                             "Likeable",
+#'                             "Very likeable"))
 #' @export
 plot_rating_grid <- function(data = NULL, prefix, levels = NULL, digits = 2,
                              ...) {
@@ -430,7 +437,7 @@ plot_rating_grid <- function(data = NULL, prefix, levels = NULL, digits = 2,
 #' @family plots
 #' @seealso [calc_nps()], [plot_nps()].
 #' @examples
-#' nps <- calc_nps(podracing_survey, nps_value)$nps
+#' nps = calc_nps(podracing_survey, nps_value)$nps
 #' plot_nps_gauge(nps)
 #'
 #' plot_nps_gauge(3.8, scale = "rating")
@@ -595,8 +602,8 @@ gauge_layout <- function(scores, scales, height) {
 #' @family plots
 #' @seealso [plot_nps_gauge()], [calc_nps()], [ipm_model()].
 #' @examples
-#' nps <- calc_nps(podracing_survey, nps_value)$nps
-#' quality <- 3.4
+#' nps = calc_nps(podracing_survey, nps_value)$nps
+#' quality = 3.4
 #' plot_gauges(c("Net Promoter Score" = nps,
 #'               "Average quality rating" = quality))
 #' @export

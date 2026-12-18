@@ -27,7 +27,7 @@ centre-title placeholder).
 }
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-doc <- report_new("pptx") \%>\%
+doc = report_new("pptx") \%>\%
   report_title_slide("Pod-Racing Fan Survey",
                      subtitle = "1,000 fans | Fieldwork 2026")
 class(doc)

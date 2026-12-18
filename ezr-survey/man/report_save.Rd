@@ -27,8 +27,10 @@ or \code{.docx} extension.
 }
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-tmp <- tempfile(fileext = ".pptx")
-report_new("pptx") \%>\% report_add_slide("Hi") \%>\% report_save(tmp)
+tmp = tempfile(fileext = ".pptx")
+report_new("pptx") \%>\%
+  report_add_slide("Hi") \%>\%
+  report_save(tmp)
 file.exists(tmp)
 \dontshow{\}) # examplesIf}
 }

@@ -286,13 +286,14 @@ report_layouts <- function(template = NULL, style = c("elevated", "plain")) {
 #' @seealso [report_add_slide()], [report_add_plot()], [report_add_table()],
 #'   [report_save()], [report_deck()], [report_layouts()], [use_brand()].
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
-#' doc <- report_new("pptx")
+#' doc = report_new("pptx")
 #' class(doc)
 #'
-#' # any .pptx of your own replaces the built-in template
-#' own <- system.file("templates", "ezrsurvey-16x9-plain.pptx",
-#'                    package = "ezrsurvey")
-#' doc <- report_new("pptx", template = own)
+#' # A .pptx file of our own replaces the built-in template.
+#' own = system.file("templates",
+#'                   "ezrsurvey-16x9-plain.pptx",
+#'                   package = "ezrsurvey")
+#' doc = report_new("pptx", template = own)
 #' @export
 report_new <- function(format = c("pptx", "docx"), template = NULL,
                        style = c("elevated", "plain"), slide_numbers = TRUE,
@@ -342,7 +343,7 @@ report_new <- function(format = c("pptx", "docx"), template = NULL,
 #' @family reporting
 #' @seealso [report_new()], [report_layouts()].
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
-#' doc <- report_new("pptx") %>% report_add_slide("Audience")
+#' doc = report_new("pptx") %>% report_add_slide("Audience")
 #' class(doc)
 #' @export
 report_add_slide <- function(doc, title = NULL, layout = NULL,
@@ -418,8 +419,8 @@ report_add_slide <- function(doc, title = NULL, layout = NULL,
 #' @seealso [report_add_table()].
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
 #' \donttest{
-#' p <- calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
-#' doc <- report_new("pptx") %>%
+#' p = calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
+#' doc = report_new("pptx") %>%
 #'   report_add_slide("Gender") %>%
 #'   report_add_plot(p)
 #' class(doc)
@@ -469,8 +470,8 @@ report_add_plot <- function(doc, plot, width = NULL, height = NULL, dpi = 150) {
 #' @family reporting
 #' @seealso [report_add_plot()].
 #' @examplesIf requireNamespace("officer", quietly = TRUE) && requireNamespace("flextable", quietly = TRUE)
-#' tbl <- calc_percentage(podracing_survey, demo_gender)
-#' doc <- report_new("docx") %>% report_add_table(tbl)
+#' tbl = calc_percentage(podracing_survey, demo_gender)
+#' doc = report_new("docx") %>% report_add_table(tbl)
 #' class(doc)
 #' @export
 report_add_table <- function(doc, data, font_size = 12, autofit = TRUE) {
@@ -511,7 +512,7 @@ report_add_table <- function(doc, data, font_size = 12, autofit = TRUE) {
 #' @return The updated document.
 #' @family reporting
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
-#' doc <- report_new("docx") %>% report_add_text("Key findings follow.")
+#' doc = report_new("docx") %>% report_add_text("Key findings follow.")
 #' class(doc)
 #' @export
 report_add_text <- function(doc, text, ...) {
@@ -551,9 +552,9 @@ report_add_text <- function(doc, text, ...) {
 #' @seealso [report_section()], [report_title_slide()], [report_add_slide()].
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
 #' \donttest{
-#' doc <- report_new("pptx") %>%
-#'   report_slide("Who follows pod racing?",
-#'                plot_bars(calc_percentage(podracing_survey, demo_gender)))
+#' gender_plot = plot_bars(calc_percentage(podracing_survey, demo_gender))
+#' doc = report_new("pptx") %>%
+#'   report_slide("Who follows pod racing?", gender_plot)
 #' class(doc)
 #' }
 #' @export
@@ -590,7 +591,7 @@ report_slide <- function(doc, title = NULL, content = NULL, layout = NULL,
 #' @family reporting
 #' @seealso [report_slide()], [report_title_slide()].
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
-#' doc <- report_new("pptx") %>% report_section("DEMOGRAPHICS")
+#' doc = report_new("pptx") %>% report_section("DEMOGRAPHICS")
 #' class(doc)
 #' @export
 report_section <- function(doc, title, layout = "Section Header",
@@ -624,7 +625,7 @@ report_section <- function(doc, title, layout = "Section Header",
 #' @family reporting
 #' @seealso [report_slide()], [report_section()].
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
-#' doc <- report_new("pptx") %>%
+#' doc = report_new("pptx") %>%
 #'   report_title_slide("Pod-Racing Fan Survey",
 #'                      subtitle = "1,000 fans | Fieldwork 2026")
 #' class(doc)
@@ -673,8 +674,10 @@ report_title_slide <- function(doc, title, subtitle = NULL, layout = NULL,
 #' @return Invisibly `path`.
 #' @family reporting
 #' @examplesIf requireNamespace("officer", quietly = TRUE)
-#' tmp <- tempfile(fileext = ".pptx")
-#' report_new("pptx") %>% report_add_slide("Hi") %>% report_save(tmp)
+#' tmp = tempfile(fileext = ".pptx")
+#' report_new("pptx") %>%
+#'   report_add_slide("Hi") %>%
+#'   report_save(tmp)
 #' file.exists(tmp)
 #' @export
 report_save <- function(doc, path) {

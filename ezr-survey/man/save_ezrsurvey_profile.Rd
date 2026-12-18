@@ -29,7 +29,7 @@ sessions. Requires the suggested \code{yaml} package.
 \examples{
 \dontshow{if (requireNamespace("yaml", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 ezrsurvey_options(pct_axis_max = 100)
-tmp <- tempfile(fileext = ".yml")
+tmp = tempfile(fileext = ".yml")
 save_ezrsurvey_profile(tmp, include_orders = FALSE)
 readLines(tmp)
 reset_ezrsurvey_options()

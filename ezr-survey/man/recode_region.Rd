@@ -53,15 +53,19 @@ spelling the table does not carry is easy to spot and add. Set
 \examples{
 recode_region(c("Germany", "Japan", "Brazil"))
 
-# the spellings a free-text country question actually collects
-recode_region(c("USA", "U.S.", "England", "Deutschland", "Holland"))
+# A free-text country question collects spellings like these.
+recode_region(c("USA",
+                "U.S.",
+                "England",
+                "Deutschland",
+                "Holland"))
 
-# a column already coded to ISO 3166-1
+# A column can already be coded to ISO 3166-1.
 recode_region(c("US", "GBR", "DE", "JPN"))
 
 recode_subregion(c("Germany", "Japan"))
 
-# unmatched -> NA (warning suppressed here)
+# A country that does not match becomes NA, and we suppress the warning here.
 recode_region(c("Germany", "Atlantis"), quiet = TRUE)
 }
 \seealso{

@@ -80,8 +80,10 @@ resolve_rates <- function(rates = NULL) {
 #'
 #' convert_currency(c(100, 50), from = c("EUR", "GBP"), to = "USD")
 #'
-#' convert_currency(100, "EUR", "CNY")          # cross-rate via USD
-#' convert_currency(100, "EUR", "RMB")          # alias -> CNY, same result
+#' # We convert between two other currencies through the US dollar.
+#' convert_currency(100, "EUR", "CNY")
+#' # RMB is another name for CNY, so we get the same result.
+#' convert_currency(100, "EUR", "RMB")
 #' @export
 convert_currency <- function(amount, from, to = "USD", rates = NULL) {
   tab <- resolve_rates(rates)
@@ -129,14 +131,18 @@ convert_currency <- function(amount, from, to = "USD", rates = NULL) {
 #' @family currency
 #' @seealso [convert_currency()].
 #' @examples
-#' df <- tibble::tibble(spend = c(100, 200, 50),
-#'                      currency = c("EUR", "GBP", "JPY"))
+#' df = tibble::tibble(spend = c(100, 200, 50),
+#'                     currency = c("EUR", "GBP", "JPY"))
 #'
-#' # per-row source currency (a column)
+#' # We take the source currency of each row from a column.
 #' add_currency(df, spend, from = currency, to = "USD")
 #'
-#' # a fixed source currency (a constant), custom output name
-#' add_currency(df, spend, from = "EUR", to = "USD", into = "spend_usd")
+#' # We use one fixed source currency and choose the name of the new column.
+#' add_currency(df,
+#'              spend,
+#'              from = "EUR",
+#'              to = "USD",
+#'              into = "spend_usd")
 #' @export
 add_currency <- function(data = NULL, amount, from, to = "USD", into = NULL,
                          rates = NULL) {

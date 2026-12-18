@@ -40,7 +40,7 @@ than failing the build.
 }
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-doc <- report_new("pptx") \%>\% report_add_slide("Audience")
+doc = report_new("pptx") \%>\% report_add_slide("Audience")
 class(doc)
 \dontshow{\}) # examplesIf}
 }

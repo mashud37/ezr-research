@@ -67,8 +67,8 @@ infer_panel_range <- function(plot, axis) {
 #' @seealso [mark_value()] to add a single "you are here" marker.
 #'
 #' @examplesIf requireNamespace("rwa", quietly = TRUE)
-#' # the performance axis of an IPM chart is the 1-5 rating scale the
-#' # bands describe, so "where is good" lands where a reader expects it
+#' # The performance axis of an IPM chart is the 1 to 5 rating scale that
+#' # the bands describe, so the good ratings land where a reader expects them.
 #' ipm_model(podracing_survey, nps_value, "ratings_") %>%
 #'   plot_ipm() %>%
 #'   annotate_bands(bands_rating_3(), axis = "x")
@@ -150,7 +150,7 @@ annotate_bands <- function(plot, bands, axis = c("x", "y"), at = NULL,
 #' @family decisions
 #'
 #' @examples
-#' # a target line across the percentage axis of a bar chart
+#' # We draw a target line across the percentage axis of a bar chart.
 #' calc_percentage(podracing_survey, demo_gender) %>%
 #'   plot_bars() %>%
 #'   mark_value(20, axis = "y", label = "Target 20%")
@@ -220,7 +220,7 @@ band_label <- function(x, bands) bands$label[band_index(x, bands)]
 #' @examples
 #' bands_rating_3()
 #'
-#' # only the part of the scale a 2-5 panel actually shows
+#' # We keep only the part of the scale that a panel of 2 to 5 shows.
 #' bands_rating_3(from = 2)
 #'
 #' bands_nps_score()
@@ -319,10 +319,10 @@ clip_bands <- function(bands, from = NULL, to = NULL) {
 #' data, so the axis a reader sees is still the scale the question was asked on.
 #'
 #' @examples
-#' # satisfaction collected 0-100, thresholds still where they belong
+#' # We collected satisfaction from 0 to 100, and the thresholds stay where they belong.
 #' bands_rating_3() %>% rescale_bands(to = c(0, 100))
 #'
-#' # a seven-point agreement scale
+#' # We rescale the bands to a seven-point agreement scale.
 #' bands_rating_3() %>% rescale_bands(to = c(1, 7))
 #' @export
 rescale_bands <- function(bands, to, from = NULL) {

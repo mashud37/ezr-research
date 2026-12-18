@@ -55,13 +55,15 @@ the survey package for a full design-based analysis.
 }
 \examples{
 set_weights(c(variable = "demo_gender",
-              "Male" = 0.49, "Female" = 0.50,
-              "Non-binary" = 0.01))
-calc_percentage(podracing_survey, satis_return)   # gains a wpct column
+                       "Male" = 0.49,
+                       "Female" = 0.50,
+                       "Non-binary" = 0.01))
+# The result gains a wpct column.
+calc_percentage(podracing_survey, satis_return)
 clear_weights()
 
-# a weight column that comes with the data
-survey <- podracing_survey \%>\%
+# We can also use a weight column that comes with the data.
+survey = podracing_survey \%>\%
   mutate(survey_weight = ifelse(demo_gender == "Female", 1.2, 0.9))
 calc_percentage(survey, satis_return, weights = "survey_weight")
 }

@@ -77,14 +77,19 @@ factor without one keeps its own level order; anything else stays in data
 order.
 }
 \examples{
-# counts
+# We count the respondents in each cell.
 crosstab(podracing_survey, demo_gender, region)
 
-# row percentages: gender split within each region (each row ~ 100)
+# We show the gender split within each region as row percentages.
+# Each row adds up to about 100.
 crosstab(podracing_survey, region, demo_gender, cell = "row_pct")
 
-# mean NPS for each region x gender cell
-crosstab(podracing_survey, region, demo_gender, value = nps_value, fn = mean)
+# We calculate the mean NPS for each combination of region and gender.
+crosstab(podracing_survey,
+         region,
+         demo_gender,
+         value = nps_value,
+         fn = mean)
 }
 \seealso{
 \code{\link[=calc_percentage]{calc_percentage()}}, \code{\link[=compare_values]{compare_values()}}, \code{\link[=register_order]{register_order()}}.

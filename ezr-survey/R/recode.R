@@ -29,7 +29,7 @@
 #' @examples
 #' na_blank(c("Yes", "", "Prefer not to answer", "No"))
 #'
-#' # add your own non-answers
+#' # We can add our own non-answers.
 #' na_blank(c("a", "n/a", "N/A"), also = c("n/a", "N/A"))
 #' @export
 na_blank <- function(x, also = ezrsurvey_default("na_answers"), trim = TRUE) {
@@ -71,8 +71,8 @@ na_blank <- function(x, also = ezrsurvey_default("na_answers"), trim = TRUE) {
 #' @family recode
 #' @seealso [na_blank()], [calc_percentage()].
 #' @examples
-#' drop_items(c("Yes", "No", "Other", "Don't know"),
-#'            items = c("Other", "Don't know"))
+#' answers = c("Yes", "No", "Other", "Don't know")
+#' drop_items(answers, items = c("Other", "Don't know"))
 #' @export
 drop_items <- function(x, items, trim = TRUE) {
   x <- as.character(x)
@@ -121,8 +121,15 @@ drop_items <- function(x, items, trim = TRUE) {
 #' @seealso [recode_age()] for a ready-made age-band wrapper, [ensure_numeric()].
 #' @examples
 #' bin_numeric(c(15, 19, 27, 41),
-#'             breaks = c(0, 18, 25, 35, Inf),
-#'             labels = c("<18", "18-24", "25-34", "35+"))
+#'             breaks = c(0,
+#'                        18,
+#'                        25,
+#'                        35,
+#'                        Inf),
+#'             labels = c("<18",
+#'                        "18-24",
+#'                        "25-34",
+#'                        "35+"))
 #' @export
 bin_numeric <- function(x, breaks, labels, right = FALSE, quiet = FALSE) {
   if (length(labels) != length(breaks) - 1L) {
@@ -228,16 +235,21 @@ recode_age <- function(x,
 #' @examples
 #' recode_likert(c("Very bad", "Ok", "Good", "Very good"))
 #'
-#' # substring fallback copes with numbered labels
+#' # A substring fallback copes with numbered labels.
 #' recode_likert("4 - Good")
 #'
-#' # nested wordings resolve to the level the answer names, not the shorter one
+#' # Nested wordings resolve to the level that the answer names, not the shorter one.
 #' recode_likert(c("\U0001F642 Very good", "\U0001F610 Good"))
 #'
-#' # map another tool's wording onto the same scale
+#' # We map the wording of another tool onto the same scale.
 #' recode_likert(c("Dissatisfied", "Satisfied"),
-#'               synonyms = list(Bad = "Dissatisfied", Good = "Satisfied"),
-#'               levels = c("Very bad", "Bad", "Ok", "Good", "Very good"))
+#'               synonyms = list(Bad = "Dissatisfied",
+#'                               Good = "Satisfied"),
+#'               levels = c("Very bad",
+#'                          "Bad",
+#'                          "Ok",
+#'                          "Good",
+#'                          "Very good"))
 #' @export
 recode_likert <- function(x,
                           levels = c("Very bad", "Bad", "Ok", "Good", "Very good"),
@@ -408,10 +420,11 @@ unpack_answers <- function(values, delim) {
 #' @family recode
 #' @seealso [calc_percentage_multi()], [na_blank()].
 #' @examples
-#' packed <- data.frame(
-#'   respondent = 1:4,
-#'   motivations = c("Speed; Drivers", "Speed", "", "Betting; Speed")
-#' )
+#' packed = data.frame(respondent = 1:4,
+#'                     motivations = c("Speed; Drivers",
+#'                                     "Speed",
+#'                                     "",
+#'                                     "Betting; Speed"))
 #' split_multi(packed, motivations)
 #'
 #' split_multi(packed, motivations) %>%

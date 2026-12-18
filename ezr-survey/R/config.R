@@ -136,10 +136,13 @@ ezrsurvey_default <- function(name) {
 #' @seealso [use_ezrsurvey_profile()], [load_ezrsurvey_profile()],
 #'   [reset_ezrsurvey_options()].
 #' @examples
-#' ezrsurvey_options()                       # view all defaults
+#' # We view all the defaults.
+#' ezrsurvey_options()
 #' ezrsurvey_options(pct_axis_max = 100)
-#' ezrsurvey_options()$pct_axis_max          # 100
-#' reset_ezrsurvey_options()                 # back to defaults
+#' # The option now holds the value 100.
+#' ezrsurvey_options()$pct_axis_max
+#' # We put every option back to its default.
+#' reset_ezrsurvey_options()
 #' @export
 ezrsurvey_options <- function(...) {
   args <- list(...)
@@ -174,7 +177,8 @@ ezrsurvey_options <- function(...) {
 #' @examples
 #' ezrsurvey_options(pct_axis_max = 100)
 #' reset_ezrsurvey_options()
-#' ezrsurvey_options()$pct_axis_max          # NULL again
+#' # The option is NULL again.
+#' ezrsurvey_options()$pct_axis_max
 #' @export
 reset_ezrsurvey_options <- function() {
   nm <- paste0("ezrsurvey.", names(ezrsurvey_defaults()))
@@ -219,7 +223,7 @@ ezrsurvey_profile_paths <- function() {
 #' @family config
 #' @seealso [use_ezrsurvey_profile()] to create a template.
 #' @examplesIf requireNamespace("yaml", quietly = TRUE)
-#' tmp <- tempfile(fileext = ".yml")
+#' tmp = tempfile(fileext = ".yml")
 #' writeLines("pct_axis_max: 100", tmp)
 #' load_ezrsurvey_profile(tmp, quiet = FALSE)
 #' ezrsurvey_options()$pct_axis_max
@@ -265,7 +269,7 @@ load_ezrsurvey_profile <- function(path = NULL, quiet = TRUE) {
 #' @family config
 #' @seealso [load_ezrsurvey_profile()], [ezrsurvey_options()].
 #' @examples
-#' tmp <- tempfile(fileext = ".yml")
+#' tmp = tempfile(fileext = ".yml")
 #' use_ezrsurvey_profile(tmp)
 #' head(readLines(tmp))
 #' @export
@@ -340,7 +344,7 @@ use_ezrsurvey_profile <- function(path = NULL, overwrite = FALSE) {
 #' @seealso [use_ezrsurvey_profile()], [save_ezrsurvey_profile()],
 #'   [load_ezrsurvey_profile()].
 #' @examples
-#' tmp <- tempfile(fileext = ".yml")
+#' tmp = tempfile(fileext = ".yml")
 #' edit_ezrsurvey_profile(tmp)
 #' @export
 edit_ezrsurvey_profile <- function(path = NULL) {
@@ -377,7 +381,7 @@ edit_ezrsurvey_profile <- function(path = NULL) {
 #'   [register_order()].
 #' @examplesIf requireNamespace("yaml", quietly = TRUE)
 #' ezrsurvey_options(pct_axis_max = 100)
-#' tmp <- tempfile(fileext = ".yml")
+#' tmp = tempfile(fileext = ".yml")
 #' save_ezrsurvey_profile(tmp, include_orders = FALSE)
 #' readLines(tmp)
 #' reset_ezrsurvey_options()

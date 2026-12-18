@@ -24,8 +24,10 @@
 #' @family compare
 #' @seealso [plot_diff()], [ipm_model()], [calc_percentage()].
 #' @examples
-#' a <- data.frame(feature = c("price", "quality"), performance = c(3.1, 4.2))
-#' b <- data.frame(feature = c("price", "quality"), performance = c(2.8, 4.4))
+#' a = data.frame(feature = c("price", "quality"),
+#'                performance = c(3.1, 4.2))
+#' b = data.frame(feature = c("price", "quality"),
+#'                performance = c(2.8, 4.4))
 #' compare_values(current = b, previous = a)
 #' @export
 compare_values <- function(current, previous, by = "feature",
@@ -75,10 +77,10 @@ compare_values <- function(current, previous, by = "feature",
 #' @family compare
 #' @seealso [compare_values()].
 #' @examples
-#' a <- data.frame(feature = c("price", "quality", "service"),
-#'                 performance = c(3.1, 4.2, 3.5))
-#' b <- data.frame(feature = c("price", "quality", "service"),
-#'                 performance = c(2.8, 4.4, 3.9))
+#' a = data.frame(feature = c("price", "quality", "service"),
+#'                performance = c(3.1, 4.2, 3.5))
+#' b = data.frame(feature = c("price", "quality", "service"),
+#'                performance = c(2.8, 4.4, 3.9))
 #' compare_values(b, a) %>% plot_diff()
 #' @export
 plot_diff <- function(data, label = feature, difference = difference,

@@ -65,8 +65,9 @@ and numeric in none is reported as such; \code{question_row = TRUE} drops that
 row from every file, and \code{FALSE} keeps it without comment.
 }
 \examples{
-# build a tiny folder of CSVs, then read them back
-dir <- tempfile(); dir.create(dir)
+# We build a tiny folder of CSV files, then read them back.
+dir = tempfile()
+dir.create(dir)
 readr::write_csv(head(podracing_survey, 3), file.path(dir, "a.csv"))
 readr::write_csv(head(podracing_survey, 2), file.path(dir, "b.csv"))
 read_folder(dir)[, c("file", "respondent_id")]

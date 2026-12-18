@@ -170,11 +170,14 @@ order_factor <- function(df, key, sort = c("none", "desc", "asc"),
 #' @examples
 #' calc_percentage(podracing_survey, demo_gender)
 #'
-#' # largest first
+#' # We put the largest percentage first.
 #' calc_percentage(podracing_survey, demo_gender, sort = "desc")
 #'
-#' # grouped and pivoted to a wide cross-tab
-#' calc_percentage(podracing_survey, satis_return, by = region, wide = TRUE)
+#' # We group by region and pivot the result to a wide cross-tabulation.
+#' calc_percentage(podracing_survey,
+#'                 satis_return,
+#'                 by = region,
+#'                 wide = TRUE)
 #' @export
 calc_percentage <- function(data = NULL, column, by = NULL,
                             sort = c("none", "desc", "asc"),
@@ -310,15 +313,21 @@ calc_percentage <- function(data = NULL, column, by = NULL,
 #' @seealso [calc_percentage()], [split_multi()], [plot_bars()].
 #'
 #' @examples
-#' calc_percentage_multi(podracing_survey, "motivations_",
-#'                       id = respondent_id, sort = "desc")
+#' calc_percentage_multi(podracing_survey,
+#'                       "motivations_",
+#'                       id = respondent_id,
+#'                       sort = "desc")
 #'
-#' # a spreadsheet export that packs every answer into one cell
-#' packed <- data.frame(
-#'   respondent = 1:4,
-#'   motivations = c("Speed; Drivers", "Speed", "", "Betting; Speed")
-#' )
-#' calc_percentage_multi(packed, "motivations", id = respondent, sort = "desc")
+#' # A spreadsheet export can pack every answer of a person into one cell.
+#' packed = data.frame(respondent = 1:4,
+#'                     motivations = c("Speed; Drivers",
+#'                                     "Speed",
+#'                                     "",
+#'                                     "Betting; Speed"))
+#' calc_percentage_multi(packed,
+#'                       "motivations",
+#'                       id = respondent,
+#'                       sort = "desc")
 #' @export
 calc_percentage_multi <- function(data = NULL, prefix, id = NULL, by = NULL,
                                   sort = c("none", "desc", "asc"),
@@ -534,8 +543,9 @@ calc_summary <- function(data = NULL, column, by = NULL, na_rm = TRUE,
 #'
 #' calc_percentage_batch(podracing_survey, starts_with("demo_"))
 #'
-#' # tidy question names, with the block's prefix removed
-#' calc_percentage_batch(podracing_survey, starts_with("ratings_"),
+#' # We tidy the question names and remove the prefix of the block.
+#' calc_percentage_batch(podracing_survey,
+#'                       starts_with("ratings_"),
 #'                       prefix = "ratings_")
 #' @export
 calc_percentage_batch <- function(data = NULL, ..., by = NULL,

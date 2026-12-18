@@ -46,8 +46,15 @@ their range was. A closed top band such as \code{35} to \code{40.5} under a labe
 }
 \examples{
 bin_numeric(c(15, 19, 27, 41),
-            breaks = c(0, 18, 25, 35, Inf),
-            labels = c("<18", "18-24", "25-34", "35+"))
+            breaks = c(0,
+                       18,
+                       25,
+                       35,
+                       Inf),
+            labels = c("<18",
+                       "18-24",
+                       "25-34",
+                       "35+"))
 }
 \seealso{
 \code{\link[=recode_age]{recode_age()}} for a ready-made age-band wrapper, \code{\link[=ensure_numeric]{ensure_numeric()}}.

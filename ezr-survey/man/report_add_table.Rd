@@ -32,8 +32,8 @@ plain auto-fitted \pkg{flextable}.
 }
 \examples{
 \dontshow{if (requireNamespace("officer", quietly = TRUE) && requireNamespace("flextable", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-tbl <- calc_percentage(podracing_survey, demo_gender)
-doc <- report_new("docx") \%>\% report_add_table(tbl)
+tbl = calc_percentage(podracing_survey, demo_gender)
+doc = report_new("docx") \%>\% report_add_table(tbl)
 class(doc)
 \dontshow{\}) # examplesIf}
 }

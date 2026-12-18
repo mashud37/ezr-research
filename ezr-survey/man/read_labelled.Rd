@@ -45,13 +45,17 @@ the haven package.
 }
 \examples{
 \dontshow{if (requireNamespace("haven", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-path <- tempfile(fileext = ".sav")
-haven::write_sav(tibble::tibble(
+path = tempfile(fileext = ".sav")
+survey_labelled = tibble::tibble(
   gender = haven::labelled_spss(c(1, 2, 9),
-    c(Male = 1, Female = 2, "No answer" = 9), na_values = 9),
+                                c(Male = 1,
+                                  Female = 2,
+                                  "No answer" = 9),
+                                na_values = 9),
   life = haven::labelled(c(0, 7, 10),
-    c("Extremely dissatisfied" = 0, "Extremely satisfied" = 10))
-), path)
+                         c("Extremely dissatisfied" = 0,
+                           "Extremely satisfied" = 10)))
+haven::write_sav(survey_labelled, path)
 read_labelled(path)
 read_labelled(path, numbers = gender)
 \dontshow{\}) # examplesIf}

@@ -56,8 +56,10 @@ directly; one with renamed layouts will render broken or blank slides here
 and works with any template.
 }
 \examples{
-tmp <- tempfile(fileext = ".qmd")
-scaffold_report("html", path = tmp, title = "Q2 Customer Survey")
+tmp = tempfile(fileext = ".qmd")
+scaffold_report("html",
+                path = tmp,
+                title = "Q2 Customer Survey")
 file.exists(tmp)
 }
 \seealso{

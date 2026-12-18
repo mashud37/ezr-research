@@ -49,10 +49,11 @@ If you only want the percentages, skip this step: \code{\link[=calc_percentage_m
 detects a packed column and splits it for you.
 }
 \examples{
-packed <- data.frame(
-  respondent = 1:4,
-  motivations = c("Speed; Drivers", "Speed", "", "Betting; Speed")
-)
+packed = data.frame(respondent = 1:4,
+                    motivations = c("Speed; Drivers",
+                                    "Speed",
+                                    "",
+                                    "Betting; Speed"))
 split_multi(packed, motivations)
 
 split_multi(packed, motivations) \%>\%

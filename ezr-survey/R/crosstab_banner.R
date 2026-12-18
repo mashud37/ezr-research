@@ -466,22 +466,24 @@ clear_checkpoints <- function() {
 #' @seealso [crosstab()] for a single pair, [calc_percentage_batch()] for stacked
 #'   one-variable percentages, [export_summary_xlsx()], [register_order()].
 #' @examples
-#' # gender and region banner over two questions (column percentages)
+#' # We build a banner of gender and region over two questions, as column percentages.
 #' crosstab_banner(podracing_survey,
 #'                 rows = c(satis_return, demo_edu),
 #'                 cols = c(demo_gender, region))
 #'
-#' # numeric questions become a mean / median / sd / quartile block
+#' # Numeric questions become a block of the mean, median, sd, and quartiles.
 #' crosstab_banner(podracing_survey,
 #'                 rows = c(nps_value, demo_age),
 #'                 cols = demo_gender)
 #'
-#' # each cell as its difference from the Overall column
-#' crosstab_banner(podracing_survey, rows = satis_return,
-#'                 cols = region, cell = "diff")
+#' # We show each cell as its difference from the Overall column.
+#' crosstab_banner(podracing_survey,
+#'                 rows = satis_return,
+#'                 cols = region,
+#'                 cell = "diff")
 #'
 #' \donttest{
-#' # full variable-by-variable banner: just pass the data frame
+#' # We get a full variable-by-variable banner by passing only the data frame.
 #' crosstab_banner(podracing_survey)
 #' }
 #' @export

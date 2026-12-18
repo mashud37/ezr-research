@@ -66,7 +66,7 @@ generation_scheme <- function(scheme = c("pew")) {
 #' @examples
 #' recode_generation(c(1990, 2001, 1968), input = "year")
 #'
-#' # from age, with an explicit reference year
+#' # We work from age and give the reference year ourselves.
 #' recode_generation(c(36, 25), input = "age", year = 2026)
 #' @export
 recode_generation <- function(x, input = c("age", "year"), year = NULL,

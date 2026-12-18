@@ -37,14 +37,18 @@ override with \code{into}. Conversion uses \code{\link[=convert_currency]{conver
 aliases and warnings apply.
 }
 \examples{
-df <- tibble::tibble(spend = c(100, 200, 50),
-                     currency = c("EUR", "GBP", "JPY"))
+df = tibble::tibble(spend = c(100, 200, 50),
+                    currency = c("EUR", "GBP", "JPY"))
 
-# per-row source currency (a column)
+# We take the source currency of each row from a column.
 add_currency(df, spend, from = currency, to = "USD")
 
-# a fixed source currency (a constant), custom output name
-add_currency(df, spend, from = "EUR", to = "USD", into = "spend_usd")
+# We use one fixed source currency and choose the name of the new column.
+add_currency(df,
+             spend,
+             from = "EUR",
+             to = "USD",
+             into = "spend_usd")
 }
 \seealso{
 \code{\link[=convert_currency]{convert_currency()}}.

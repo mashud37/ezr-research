@@ -35,12 +35,10 @@ colleague. Requires the suggested \code{writexl} package.
 [ ]: R:\%20
 }
 \examples{
-tmp <- tempfile(fileext = ".xlsx")
-export_xlsx(
-  gender = calc_percentage(podracing_survey, demo_gender),
-  calc_percentage(podracing_survey, demo_job),
-  path = tmp
-)
+tmp = tempfile(fileext = ".xlsx")
+export_xlsx(gender = calc_percentage(podracing_survey, demo_gender),
+            calc_percentage(podracing_survey, demo_job),
+            path = tmp)
 file.exists(tmp)
 }
 \seealso{

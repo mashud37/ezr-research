@@ -28,7 +28,8 @@ is on the same scale as \code{se}, so for a proportion error in percentage point
 pass \code{se_prop(p, n, pctp = TRUE)}.
 }
 \examples{
-margin_of_error(se_prop(0.33, 1184, pctp = TRUE))   # in percentage points
+# The margin of error is in percentage points.
+margin_of_error(se_prop(0.33, 1184, pctp = TRUE))
 
 margin_of_error(0.02, z = 2)
 }

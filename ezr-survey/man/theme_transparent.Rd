@@ -15,7 +15,7 @@ backgrounds transparent. Add it to any theme for slide-friendly exports; the
 \code{transparent} argument of \code{\link[=theme_ezrsurvey]{theme_ezrsurvey()}} applies it for you.
 }
 \examples{
-p <- calc_percentage(podracing_survey, demo_gender) \%>\% plot_bars()
+p = calc_percentage(podracing_survey, demo_gender) \%>\% plot_bars()
 p + theme_transparent()
 }
 \seealso{

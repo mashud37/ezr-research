@@ -27,7 +27,8 @@ of brand -- recolouring "bad to good" with corporate accents would destroy
 the meaning the colours carry.
 }
 \examples{
-pal_brand()      # sequential blue until a brand is set
+# We get a sequential blue until a brand is set.
+pal_brand()
 pal_brand(2)
 }
 \seealso{

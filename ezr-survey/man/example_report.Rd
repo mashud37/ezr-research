@@ -32,7 +32,7 @@ you can see every visual and slide element in a finished state before
 adapting it.
 }
 \examples{
-dir <- file.path(tempdir(), "ezrsurvey-example")
+dir = file.path(tempdir(), "ezrsurvey-example")
 example_report(dir)
 list.files(dir)
 }
