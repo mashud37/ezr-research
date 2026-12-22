@@ -35,6 +35,9 @@ ordered so the longest sits at the top (bars) or on the left (cols)."><meta prop
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -106,14 +109,14 @@ non-<code>n</code>, non-value column is used.</p></dd>
 
 
 <dt id="arg-orientation">orientation<a class="anchor" aria-label="anchor" href="#arg-orientation"></a></dt>
-<dd><p><code>"auto"</code> (default), <code>"cols"</code> (vertical) or <code>"bars"</code>
+<dd><p><code>"auto"</code> (default), <code>"cols"</code> (vertical), or <code>"bars"</code>
 (horizontal). <code>"auto"</code> picks horizontal bars when there are more than
 <code>bar_cols_max_items</code> items or a label longer than <code>bar_cols_max_label</code>
 characters (see <code><a href="ezrsurvey_options.html">ezrsurvey_options()</a></code>).</p></dd>
 
 
 <dt id="arg-sort">sort<a class="anchor" aria-label="anchor" href="#arg-sort"></a></dt>
-<dd><p><code>"auto"</code> (default), <code>"none"</code>, <code>"asc"</code> or <code>"desc"</code>. <code>"auto"</code> orders
+<dd><p><code>"auto"</code> (default), <code>"none"</code>, <code>"asc"</code>, or <code>"desc"</code>. <code>"auto"</code> orders
 bars by value so the longest is on top (bars) or on the left (cols), but
 leaves an intentional ordinal scale (an ordered factor, e.g. from a
 registered order) untouched.</p></dd>

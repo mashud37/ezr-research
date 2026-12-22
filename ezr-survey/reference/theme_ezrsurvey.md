@@ -33,7 +33,7 @@ theme_ezrsurvey_xy(base_size = 11, base_family = NULL, transparent = FALSE)
 
 - transparent:
 
-  If `TRUE`, make the plot, panel and legend backgrounds transparent
+  If `TRUE`, make the plot, panel, and legend backgrounds transparent
   (handy for slides). Defaults to `FALSE`.
 
 ## Value

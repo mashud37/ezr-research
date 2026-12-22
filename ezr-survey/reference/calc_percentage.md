@@ -45,7 +45,7 @@ calc_percentage(
 - sort:
 
   Level ordering of `column`: `"none"` (default, data order), `"desc"`
-  (largest percentage first) or `"asc"`.
+  (largest percentage first), or `"asc"`.
 
 - levels:
 
@@ -95,7 +95,7 @@ calc_percentage(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`column`, `n` and `pct` (and `wpct` when weighting is active) in long
+`column`, `n`, and `pct` (and `wpct` when weighting is active) in long
 form, or one row per group with an answer column each (wide form).
 
 ## Details

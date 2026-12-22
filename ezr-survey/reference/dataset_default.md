@@ -1,4 +1,4 @@
-# Get, check or clear the default dataset
+# Get, check, or clear the default dataset
 
 Companions to
 [`use_dataset()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/use_dataset.md)

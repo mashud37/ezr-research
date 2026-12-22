@@ -35,14 +35,14 @@ calc_summary(data = NULL, column, by = NULL, na_rm = TRUE, weights = NULL)
   Survey weighting: `NULL` (default) uses the session scheme from
   [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
   if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the
-  name of a weight column. When weighting is active the `mean`, `median`
-  and `sd` become their weighted versions (`n` stays the unweighted
-  base).
+  name of a weight column. When weighting is active the `mean`,
+  `median`, and `sd` become their weighted versions (`n` stays the
+  unweighted base).
 
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with `n`
-(non-missing count), `mean`, `median` and `sd`, one row per group when
+(non-missing count), `mean`, `median`, and `sd`, one row per group when
 `by` is supplied.
 
 ## Details

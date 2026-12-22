@@ -97,7 +97,7 @@ sample_comments_diverse(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`source`, `comment`, `length` and the `info` score, ordered by
+`source`, `comment`, `length`, and the `info` score, ordered by
 selection.
 
 ## See also

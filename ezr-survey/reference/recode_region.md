@@ -5,7 +5,7 @@ Vectorised lookup from country name to world `region` or finer
 [country_region](https://mashud37.github.io/ezr-research/ezr-survey/reference/country_region.md)
 table. Matching is case-insensitive and whitespace-tolerant, and
 understands the spellings people type as well as ISO 3166-1 alpha-2 and
-alpha-3 codes, so `"USA"`, `"U.S."`, `"us"` and `"United States"` all
+alpha-3 codes, so `"USA"`, `"U.S."`, `"us"`, and `"United States"` all
 resolve alike; blanks and non-answers (see
 [`na_blank()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/na_blank.md))
 become `NA`, and unmatched countries become `NA` with a one-line warning
@@ -43,8 +43,8 @@ A character vector of regions (or subregions), `NA` where unmatched.
 A country column that people typed themselves is rarely tidy: in one
 real open salary survey, nine thousand respondents wrote "United States"
 and eight thousand wrote "USA". So the name is folded down before it is
-looked up – case, stray punctuation, accents and a leading "the" are all
-dropped – and then tried against the bundled
+looked up – case, stray punctuation, accents, and a leading "the" are
+all dropped – and then tried against the bundled
 [country_region](https://mashud37.github.io/ezr-research/ezr-survey/reference/country_region.md)
 table (182 countries), then against a table of the spellings people
 actually use. That table carries endonyms (`"Deutschland"`, `"Brasil"`),

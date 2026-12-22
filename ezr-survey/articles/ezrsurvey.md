@@ -4,7 +4,7 @@
 and over again into helpers of a single line. This vignette walks
 through a typical analysis of the `podracing_survey` dataset, which
 comes with the package. We go from the raw answers to percentages,
-models, diagnostics and a chart that could go on a slide.
+models, diagnostics, and a chart that could go on a slide.
 
 ``` r
 
@@ -31,7 +31,7 @@ library(ezrsurvey)
 `podracing_survey` holds the answers of 1,000 simulated respondents. It
 has demographics, a recommendation question that people answer from 0 to
 10, ratings of features in words, a check-all-that-apply question about
-motivations, questions about brands and comments in open text.
+motivations, questions about brands, and comments in open text.
 
 ``` r
 
@@ -52,10 +52,10 @@ podracing_survey[, c("respondent_id", "demo_gender", "demo_age", "nps_value")]
 #> # ℹ 990 more rows
 ```
 
-## Percentages without `count()`, `mutate()` and `pivot_wider()`
+## Percentages without `count()`, `mutate()`, and `pivot_wider()`
 
 [`calc_percentage()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage.md)
-is the function that we use most. It gives the counts, the percentages
+is the function that we use most. It gives the counts, the percentages,
 and the order of the answers in one call.
 
 ``` r
@@ -254,7 +254,7 @@ compare_values(model, previous) %>%
 ## How precise is it?
 
 [`diagnose()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/diagnose.md)
-reports the standard error, the relative standard error and the margin
+reports the standard error, the relative standard error, and the margin
 of error for any column. For a column of numbers it reports them for the
 mean. For a column of answers in words it reports them for a share.
 

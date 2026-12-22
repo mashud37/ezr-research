@@ -49,6 +49,9 @@
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -130,7 +133,7 @@ series, with one row for each respondent.</p>
 deck that needs no particular shape. A builder that works one slide at a
 time makes a deck that has a shape. Both routes write a real
 <code>.pptx</code> file through <code>officer</code>, so the result
-opens in PowerPoint, Keynote and Google Slides.</p>
+opens in PowerPoint, Keynote, and Google Slides.</p>
 <div class="section level2">
 <h2 id="one-call">One call<a class="anchor" aria-label="anchor" href="#one-call"></a>
 </h2>
@@ -142,8 +145,9 @@ becomes a list of bullet points.</p>
 <div class="section level2">
 <h2 id="a-slide-at-a-time">A slide at a time<a class="anchor" aria-label="anchor" href="#a-slide-at-a-time"></a>
 </h2>
-<p>A deck with chapters, dividers and commentary is put together step by
-step. Each call returns the document, so the whole deck is one pipe.</p>
+<p>A deck with chapters, dividers, and commentary is put together step
+by step. Each call returns the document, so the whole deck is one
+pipe.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">drivers</span> <span class="op">=</span> <span class="fu"><a href="../reference/ipm_model.html">ipm_model</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span>, <span class="st">"ratings_"</span><span class="op">)</span></span>
 <span></span>
@@ -163,7 +167,7 @@ step. Each call returns the document, so the whole deck is one pipe.</p>
 <p><code><a href="../reference/report_slide.html">report_slide()</a></code> makes a slide with a title and one thing,
 and most slides are like that. <code><a href="../reference/report_add_slide.html">report_add_slide()</a></code> opens a
 slide that we then add to with <code><a href="../reference/report_add_plot.html">report_add_plot()</a></code>,
-<code><a href="../reference/report_add_table.html">report_add_table()</a></code> and <code><a href="../reference/report_add_text.html">report_add_text()</a></code>. It
+<code><a href="../reference/report_add_table.html">report_add_table()</a></code>, and <code><a href="../reference/report_add_text.html">report_add_text()</a></code>. It
 is for the slides that carry more than one element.</p>
 <p>The same calls produce a Word document. Sections then become headings
 and not dividers.</p>
@@ -182,11 +186,11 @@ matches that template.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/use_brand.html">use_brand</a></span><span class="op">(</span><span class="st">"brand/org-template.pptx"</span><span class="op">)</span></span></code></pre></div>
 <p>This call reads the theme of the template. The accent colours become
-the palette behind <code><a href="../reference/plot_bars.html">plot_bars()</a></code>, <code><a href="../reference/pal_brand.html">pal_brand()</a></code>
+the palette behind <code><a href="../reference/plot_bars.html">plot_bars()</a></code>, <code><a href="../reference/pal_brand.html">pal_brand()</a></code>,
 and <code><a href="../reference/scale_brand.html">scale_fill_brand()</a></code>. The body typeface becomes the
 default for <code><a href="../reference/theme_ezrsurvey.html">theme_ezrsurvey()</a></code>. The file itself becomes the
 reference document for <code><a href="../reference/report_new.html">report_new()</a></code>,
-<code><a href="../reference/report_deck.html">report_deck()</a></code> and <code><a href="../reference/scaffold_report.html">scaffold_report()</a></code>. When we
+<code><a href="../reference/report_deck.html">report_deck()</a></code>, and <code><a href="../reference/scaffold_report.html">scaffold_report()</a></code>. When we
 have no template to hand, we set the values directly.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/use_brand.html">use_brand</a></span><span class="op">(</span>colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0B5394"</span>, <span class="st">"#E69138"</span><span class="op">)</span>, fonts <span class="op">=</span> <span class="st">"Georgia"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -196,7 +200,7 @@ have no template to hand, we set the values directly.</p>
 <p>Both can live in an <code>.ezrsurvey.yml</code> profile if we want
 them for every project. The palettes that carry a meaning keep that
 meaning whatever the brand is. <code>pal_rating</code> and
-<code>pal_nps</code> stay red, amber and green, because a detractor in
+<code>pal_nps</code> stay red, amber, and green, because a detractor in
 the colour of a logo would make the chart lie.</p>
 <blockquote>
 <p>A brand typeface only reaches the page through a graphics device that
@@ -253,7 +257,7 @@ into slabs. <code>bar_width</code> and <code>bar_ref_items</code> in
 the route to Google Slides. We build the deck and then use <strong>File
 &gt; Import slides</strong>, or we open the <code>.pptx</code> file
 straight from Drive.</p>
-<p>Chart images, text boxes, bullet points, speaker notes and theme
+<p>Chart images, text boxes, bullet points, speaker notes, and theme
 colours all survive the import. Two things need our attention. Fonts
 that are not in the catalogue of Google are replaced by other fonts. If
 Slides is the destination, we therefore brand with a font that is in the

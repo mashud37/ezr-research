@@ -50,7 +50,7 @@ plot_bars(
 
 - orientation:
 
-  `"auto"` (default), `"cols"` (vertical) or `"bars"` (horizontal).
+  `"auto"` (default), `"cols"` (vertical), or `"bars"` (horizontal).
   `"auto"` picks horizontal bars when there are more than
   `bar_cols_max_items` items or a label longer than `bar_cols_max_label`
   characters (see
@@ -58,7 +58,7 @@ plot_bars(
 
 - sort:
 
-  `"auto"` (default), `"none"`, `"asc"` or `"desc"`. `"auto"` orders
+  `"auto"` (default), `"none"`, `"asc"`, or `"desc"`. `"auto"` orders
   bars by value so the longest is on top (bars) or on the left (cols),
   but leaves an intentional ordinal scale (an ordered factor, e.g. from
   a registered order) untouched.

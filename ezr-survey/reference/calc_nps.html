@@ -29,6 +29,9 @@ signed -1/0/1 coding (see nps_group())."><meta property="og:image" content="http
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -91,14 +94,14 @@ unweighted base).</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> with <code>n</code> (valid responses), <code>nps</code> (an
 integer from -100 to 100), the three group shares (<code>pct_detractors</code>,
-<code>pct_passives</code>, <code>pct_promoters</code>) and the counts behind them (<code>detractors</code>,
+<code>pct_passives</code>, <code>pct_promoters</code>), and the counts behind them (<code>detractors</code>,
 <code>passives</code>, <code>promoters</code>), one row per group when <code>by</code> is given. The shares
 come first because they are what a report quotes.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Respondents are bucketed by <code><a href="nps_group.html">nps_group()</a></code> into detractors (0–6), passives
-(7–8) and promoters (9–10); the score is the percentage of promoters minus
+(7–8), and promoters (9–10); the score is the percentage of promoters minus
 the percentage of detractors, which equals <code>100 * mean()</code> of the signed
 <code>-1/0/1</code> coding. Missing or out-of-range scores are dropped before the mean.
 Text answers are coerced with <code><a href="ensure_numeric.html">ensure_numeric()</a></code>. Use <code><a href="plot_nps.html">plot_nps()</a></code> for the

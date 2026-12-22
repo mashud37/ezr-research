@@ -6,7 +6,7 @@ ezrsurvey produces: charts pick up the brand accent colours and body
 font, and the template file itself becomes the default reference
 document for
 [`report_new()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_new.md),
-[`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
+[`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md),
 and
 [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md).
 One call, and analysis output is on-brand.
@@ -107,7 +107,7 @@ brand_info()
 #>   colors:   #4F81BD #C0504D #9BBB59 #8064A2 #4BACC6 #F79646
 #>   primary:  #4F81BD
 #>   fonts:    Calibri / Calibri
-#>   pptx ref: /tmp/Rtmp595wXR/file1a285504ab28.pptx
+#>   pptx ref: /tmp/RtmpQTCpkk/file19fd5d2983e9.pptx
 clear_brand()
 # We can also set brand values directly, with no template needed.
 use_brand(colors = c("#0B5394", "#E69138"), fonts = "Georgia", quiet = TRUE)

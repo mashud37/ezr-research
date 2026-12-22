@@ -55,13 +55,13 @@ region. The 50,000 pounds come back as an amount in dollars.
 
 In one real open salary survey of 26,232 people, nine thousand people
 wrote “United States”, eight thousand wrote “USA”, two and a half
-thousand wrote “US”, and several hundred more wrote “U.S.”, “Usa” or
+thousand wrote “US”, and several hundred more wrote “U.S.”, “Usa”, or
 “usa”. Matching on the name as it was typed resolved about half of the
 column.
 
 [`recode_region()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/recode_region.md)
 simplifies the answer before it looks it up. Capital letters,
-punctuation, accents and a leading “the” all stop mattering. Then a
+punctuation, accents, and a leading “the” all stop mattering. Then a
 table of the spellings that people actually use is tried.
 
 The table carries the constituent countries of the United Kingdom. A
@@ -105,7 +105,7 @@ recode_region(c("Viet Nam",
 
 Accents are removed letter by letter by the package itself, and this is
 not left to the operating system. A name with an accent therefore
-matches in the same way on Windows, macOS and Linux.
+matches in the same way on Windows, macOS, and Linux.
 
 ``` r
 

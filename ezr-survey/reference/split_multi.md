@@ -4,7 +4,7 @@ Turns the single cell a spreadsheet export gives a "tick all that apply"
 question (`"Speed; Drivers; Betting"`) into the one-column-per-option
 layout the rest of the package expects, so
 [`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md),
-[`crosstab()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab.md)
+[`crosstab()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab.md),
 and the plots all work on it.
 
 ## Usage
@@ -28,7 +28,7 @@ split_multi(data = NULL, column, split = "auto", prefix = NULL)
 - split:
 
   The delimiter between answers inside a cell. `"auto"` (default)
-  detects `";"`, `"|"` or `","`, in that order. Pass a string to force
+  detects `";"`, `"|"`, or `","`, in that order. Pass a string to force
   one.
 
 - prefix:
@@ -44,7 +44,7 @@ ordered most-chosen first. The packed column is kept.
 
 ## Details
 
-Google Forms, Google Sheets and most survey platforms export a
+Google Forms, Google Sheets, and most survey platforms export a
 multi-select question as one cell per respondent holding every answer
 they ticked, joined by a delimiter. That shape cannot be counted
 directly, because a respondent who ticked three options is one row, not

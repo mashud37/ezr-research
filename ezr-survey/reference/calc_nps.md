@@ -38,7 +38,7 @@ calc_nps(data = NULL, value, by = NULL, weights = NULL)
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with `n`
 (valid responses), `nps` (an integer from -100 to 100), the three group
-shares (`pct_detractors`, `pct_passives`, `pct_promoters`) and the
+shares (`pct_detractors`, `pct_passives`, `pct_promoters`), and the
 counts behind them (`detractors`, `passives`, `promoters`), one row per
 group when `by` is given. The shares come first because they are what a
 report quotes.
@@ -47,8 +47,8 @@ report quotes.
 
 Respondents are bucketed by
 [`nps_group()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/nps_group.md)
-into detractors (0–6), passives (7–8) and promoters (9–10); the score is
-the percentage of promoters minus the percentage of detractors, which
+into detractors (0–6), passives (7–8), and promoters (9–10); the score
+is the percentage of promoters minus the percentage of detractors, which
 equals `100 * mean()` of the signed `-1/0/1` coding. Missing or
 out-of-range scores are dropped before the mean. Text answers are
 coerced with

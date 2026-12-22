@@ -5,7 +5,7 @@ The one-line form of
 for the common case: a block of columns sharing a prefix, each asking
 the same rating question about a different feature or brand. Tabulates
 the block, tidies the question names, numbers the answers by their
-position on the scale and stacks the result.
+position on the scale, and stacks the result.
 
 ## Usage
 

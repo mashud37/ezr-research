@@ -73,7 +73,7 @@ export_summary_xlsx(
 
   Level ordering for categorical tables, passed to
   [`calc_percentage()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage.md):
-  `"none"` (default, respecting any registered order), `"desc"` or
+  `"none"` (default, respecting any registered order), `"desc"`, or
   `"asc"`. The chart always auto-lays-out its bars.
 
 - digits:

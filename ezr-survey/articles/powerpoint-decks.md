@@ -59,7 +59,7 @@ row for each respondent.
 The package offers two routes to a deck. The one call above builds a
 deck that needs no particular shape. A builder that works one slide at a
 time makes a deck that has a shape. Both routes write a real `.pptx`
-file through `officer`, so the result opens in PowerPoint, Keynote and
+file through `officer`, so the result opens in PowerPoint, Keynote, and
 Google Slides.
 
 ## One call
@@ -71,7 +71,7 @@ of bullet points.
 
 ## A slide at a time
 
-A deck with chapters, dividers and commentary is put together step by
+A deck with chapters, dividers, and commentary is put together step by
 step. Each call returns the document, so the whole deck is one pipe.
 
 ``` r
@@ -98,7 +98,7 @@ makes a slide with a title and one thing, and most slides are like that.
 [`report_add_slide()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_slide.md)
 opens a slide that we then add to with
 [`report_add_plot()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_plot.md),
-[`report_add_table()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_table.md)
+[`report_add_table()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_table.md),
 and
 [`report_add_text()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_text.md).
 It is for the slides that carry more than one element.
@@ -128,14 +128,14 @@ use_brand("brand/org-template.pptx")
 This call reads the theme of the template. The accent colours become the
 palette behind
 [`plot_bars()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/plot_bars.md),
-[`pal_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/pal_brand.md)
+[`pal_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/pal_brand.md),
 and
 [`scale_fill_brand()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scale_brand.md).
 The body typeface becomes the default for
 [`theme_ezrsurvey()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/theme_ezrsurvey.md).
 The file itself becomes the reference document for
 [`report_new()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_new.md),
-[`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
+[`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md),
 and
 [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md).
 When we have no template to hand, we set the values directly.
@@ -150,7 +150,7 @@ clear_brand()
 
 Both can live in an `.ezrsurvey.yml` profile if we want them for every
 project. The palettes that carry a meaning keep that meaning whatever
-the brand is. `pal_rating` and `pal_nps` stay red, amber and green,
+the brand is. `pal_rating` and `pal_nps` stay red, amber, and green,
 because a detractor in the colour of a logo would make the chart lie.
 
 > A brand typeface only reaches the page through a graphics device that
@@ -217,10 +217,10 @@ Google Slides imports PowerPoint files, so the route above is also the
 route to Google Slides. We build the deck and then use **File \> Import
 slides**, or we open the `.pptx` file straight from Drive.
 
-Chart images, text boxes, bullet points, speaker notes and theme colours
-all survive the import. Two things need our attention. Fonts that are
-not in the catalogue of Google are replaced by other fonts. If Slides is
-the destination, we therefore brand with a font that is in the catalogue
-(`use_brand(..., fonts = "Roboto")`). And intricate table borders become
-simpler. Charts are saved as PNG files with a transparent background, so
-they sit cleanly on any Slides background.
+Chart images, text boxes, bullet points, speaker notes, and theme
+colours all survive the import. Two things need our attention. Fonts
+that are not in the catalogue of Google are replaced by other fonts. If
+Slides is the destination, we therefore brand with a font that is in the
+catalogue (`use_brand(..., fonts = "Roboto")`). And intricate table
+borders become simpler. Charts are saved as PNG files with a transparent
+background, so they sit cleanly on any Slides background.

@@ -70,7 +70,7 @@ scaffold_report("pptx", path = "report.qmd")
 
 The file contains a working report and not an empty skeleton. It has the
 setup, the reading of the data, a profile of the respondents, the
-headline measures, a driver model, a chart or two and an appendix on
+headline measures, a driver model, a chart or two, and an appendix on
 precision. Between them stands placeholder text that says what each
 section is for.
 
@@ -163,7 +163,7 @@ script beside it.
 
 example_dir = file.path(report_dir, "ezrsurvey-example")
 example_report(example_dir, overwrite = TRUE)
-#> Example written to /tmp/RtmplKyNz2/ezrsurvey-example/ -- start with podracing-report.qmd.
+#> Example written to /tmp/RtmpsKGdZj/ezrsurvey-example/ -- start with podracing-report.qmd.
 
 list.files(example_dir)
 #> [1] "podracing-deck.R"     "podracing-report.qmd"
@@ -178,7 +178,7 @@ call at a time.
 | You want | Use |
 |----|----|
 | A deck from a list of charts, no shape to control | [`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md) |
-| A deck with chapters, commentary and mixed slides | [`report_new()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_new.md) and the `report_*` builders |
+| A deck with chapters, commentary, and mixed slides | [`report_new()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_new.md) and the `report_*` builders |
 | A document you will edit and re-render each wave | [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md) |
-| The same analysis as html, pdf, docx and pptx | [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md), one per format |
+| The same analysis as html, pdf, docx, and pptx | [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md), one per format |
 | A worked example to learn from | [`example_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/example_report.md) |

@@ -2,7 +2,7 @@
 
 A small
 [`ggplot2::theme()`](https://ggplot2.tidyverse.org/reference/theme.html)
-fragment that makes the plot, panel and legend backgrounds transparent.
+fragment that makes the plot, panel, and legend backgrounds transparent.
 Add it to any theme for slide-friendly exports; the `transparent`
 argument of
 [`theme_ezrsurvey()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/theme_ezrsurvey.md)

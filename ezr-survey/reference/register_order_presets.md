@@ -17,7 +17,7 @@ Invisibly the names registered.
 
 ## Details
 
-Registers: `likert_bad_good`, `likert_agree`, `frequency`, `likelihood`
+Registers: `likert_bad_good`, `likert_agree`, `frequency`, `likelihood`,
 and `education_isced`.
 
 ## See also

@@ -8,10 +8,11 @@ and again: loading and stacking survey exports, turning questions into
 percentages without the `count() %>% mutate() %>% pivot_wider()` ritual,
 recoding Likert and NPS scales, importance–performance modelling, survey
 precision diagnostics, and a generalised plotting toolkit (clean themes,
-semantic palettes, dynamic axes and automatic “BAD / OK / GOOD” decision
-bands). It ships with two simulated survey datasets – `podracing_survey`
-(a Star Wars pod-racing fan survey) and `shopping_survey` (an Edwardian
-shopping survey) – so every example runs out of the box.
+semantic palettes, dynamic axes, and automatic “BAD / OK / GOOD”
+decision bands). It ships with two simulated survey datasets –
+`podracing_survey` (a Star Wars pod-racing fan survey) and
+`shopping_survey` (an Edwardian shopping survey) – so every example runs
+out of the box.
 
 ## Installation
 
@@ -21,9 +22,9 @@ install.packages("ezrsurvey")
 ```
 
 The analysis core depends only on dplyr, ggplot2, tidyr, tibble, readr,
-stringr and purrr, which it attaches for you. A few extras unlock
+stringr, and purrr, which it attaches for you. A few extras unlock
 optional features: `rwa` (importance analysis), `treemapify` (quote
-treemaps) and `ggrepel` (non-overlapping IPM labels).
+treemaps), and `ggrepel` (non-overlapping IPM labels).
 
 To draft the narrative that goes around these tables with a language
 model, add the companion
@@ -74,7 +75,7 @@ crosstab_banner(podracing_survey, rows = c(satis_return, nps_value),
 # (identifier and free-text columns are skipped automatically)
 crosstab_banner(podracing_survey)
 
-# 2. A labelled bar chart in one pipe -- orientation, wrapping and order
+# 2. A labelled bar chart in one pipe -- orientation, wrapping, and order
 #    are chosen automatically (here: many long driver names -> horizontal bars)
 calc_percentage(podracing_survey, fav_driver) %>%
   plot_bars()
@@ -166,7 +167,7 @@ The front page is the tour. The details live in their own articles:
 | [How to make a crosstab or banner table](https://mashud37.github.io/ezr-research/ezr-survey/articles/banner-tables.html) | The client’s working table: cell types, weighting, automatic variable choice, checkpointed runs |
 | [How to clean country names and convert currencies](https://mashud37.github.io/ezr-research/ezr-survey/articles/countries-and-currency.html) | Free-text country columns, ISO 3166-1 in and out, converting money people answered in their own currency |
 | [How to make a PowerPoint deck from survey results](https://mashud37.github.io/ezr-research/ezr-survey/articles/powerpoint-decks.html) | One-call decks, slide-at-a-time decks, your org template, Google Slides |
-| [How to write a survey report with Quarto](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.html) | A report you edit and re-render each wave, in html, pdf, docx or pptx |
+| [How to write a survey report with Quarto](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.html) | A report you edit and re-render each wave, in html, pdf, docx, or pptx |
 
 ## License
 
@@ -417,11 +418,11 @@ Export tables, charts, decks and Quarto reports.
 - [`export_xlsx()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/export_xlsx.md)
   : Export several tables to one Excel workbook, a tab each
 - [`save_data()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_data.md)
-  : Quick-save a table to CSV, TSV or XLSX
+  : Quick-save a table to CSV, TSV, or XLSX
 - [`save_output()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_output.md)
   : Quick-save any ezrsurvey output (plot or table)
 - [`save_plot()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_plot.md)
-  : Quick-save a plot to PNG, SVG or PDF
+  : Quick-save a plot to PNG, SVG, or PDF
 - [`example_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/example_report.md)
   : Copy the worked example report into a folder
 - [`list_report_templates()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/list_report_templates.md)
@@ -461,7 +462,7 @@ Options, reusable orders and profiles.
   [`has_dataset()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/dataset_default.md)
   [`clear_dataset()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/dataset_default.md)
   [`dataset_vars()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/dataset_default.md)
-  : Get, check or clear the default dataset
+  : Get, check, or clear the default dataset
 - [`edit_ezrsurvey_profile()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/edit_ezrsurvey_profile.md)
   : Open the ezrsurvey profile for editing
 - [`ezrsurvey_options()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/ezrsurvey_options.md)
@@ -510,7 +511,7 @@ Options, reusable orders and profiles.
   ezrsurvey](https://mashud37.github.io/ezr-research/ezr-survey/articles/ezrsurvey.md):
 
   A whole survey analysis in R on the practice data: percentages, Net
-  Promoter Score, drivers of satisfaction, precision and saving the
+  Promoter Score, drivers of satisfaction, precision, and saving the
   results.
 
 ### How to
@@ -519,7 +520,7 @@ Options, reusable orders and profiles.
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-percentages.md):
 
   Turn the answers to a survey question into counts and percentages in R
-  with one line of ezrsurvey, then sort, group, re-base and check the
+  with one line of ezrsurvey, then sort, group, re-base, and check the
   result.
 
 - [How to analyse check-all-that-apply survey questions in
@@ -533,7 +534,7 @@ Options, reusable orders and profiles.
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-likert-scales.md):
 
   Plot a block of Likert scale questions in R as stacked bars with one
-  line of ezrsurvey, then get the percentages, the top 2 box score and
+  line of ezrsurvey, then get the percentages, the top 2 box score, and
   the mean rating behind the chart.
 
 - [How to calculate the Net Promoter Score in
@@ -541,22 +542,43 @@ Options, reusable orders and profiles.
 
   Calculate the Net Promoter Score (NPS) from a 0 to 10 recommendation
   question in R with one line of ezrsurvey: the score, the shares of
-  promoters, passives and detractors, by group and as a chart.
+  promoters, passives, and detractors, by group and as a chart.
 
 - [How to calculate the margin of error for a survey percentage in
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-margin-of-error.md):
 
-  Calculate the margin of error, the standard error and the relative
+  Calculate the margin of error, the standard error, and the relative
   standard error of a survey percentage or mean in R with one line of
-  ezrsurvey, for one question, a block of questions or each group.
+  ezrsurvey, for one question, a block of questions, or each group.
 
 - [How to weight survey data to population targets in
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-weighting-raking.md):
 
   Weight survey data to known population shares in R by raking (rim
   weighting) with one call of ezrsurvey, so that every later percentage,
-  mean and Net Promoter Score is weighted, and read what the weighting
+  mean, and Net Promoter Score is weighted, and read what the weighting
   costs in precision.
+
+- [How to analyse European Social Survey data in
+  R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-european-social-survey.md):
+
+  Read the European Social Survey into R with its labels, weight it with
+  the analysis weight anweight, and reproduce a table from a published
+  report, with ezrsurvey.
+
+- [How to repeat the same survey report for every wave in
+  R](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-repeat-every-wave.md):
+
+  Write a survey report once and run it again on every new wave in R:
+  read a folder of yearly files, weight each wave, and get one table of
+  all the waves, with ezrsurvey and the free EU-SILC public microdata.
+
+- [How to analyse survey results in R with an AI
+  assistant](https://mashud37.github.io/ezr-research/ezr-survey/articles/survey-analysis-ai-assistant.md):
+
+  Ask an AI assistant to analyse survey data in R with ezrsurvey, so
+  that the code it writes is short enough to read, check, and keep, and
+  so that a colleague can run the same steps in Python.
 
 - [How to run a key driver analysis in R with relative
   weights](https://mashud37.github.io/ezr-research/ezr-survey/articles/key-driver-analysis.md):
@@ -587,4 +609,4 @@ Options, reusable orders and profiles.
   R](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.md):
 
   A survey report you edit once and render again each wave, as HTML,
-  PDF, Word or PowerPoint.
+  PDF, Word, or PowerPoint.

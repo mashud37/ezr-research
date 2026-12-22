@@ -33,6 +33,9 @@ automatically. Persist your orders in a profile with save_ezrsurvey_profile().">
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -104,7 +107,7 @@ automatically. Persist your orders in a profile with <code><a href="save_ezrsurv
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>An order links a set of <code>levels</code> to the columns it applies to, by exact name
 (<code>vars</code>) and/or by prefix (<code>prefixes</code>). Once registered, <code><a href="calc_percentage.html">calc_percentage()</a></code>,
-<code><a href="calc_percentage_multi.html">calc_percentage_multi()</a></code> and <code><a href="crosstab.html">crosstab()</a></code> look it up automatically (via
+<code><a href="calc_percentage_multi.html">calc_percentage_multi()</a></code>, and <code><a href="crosstab.html">crosstab()</a></code> look it up automatically (via
 <code><a href="order_for.html">order_for()</a></code>) whenever you don't pass an explicit <code>levels</code>/<code>sort</code>, so a
 question always comes out in the right order without retyping it. Register
 interactively for the session, or store orders in a profile with

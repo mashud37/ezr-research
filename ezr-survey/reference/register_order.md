@@ -47,7 +47,7 @@ Invisibly the order `name`.
 An order links a set of `levels` to the columns it applies to, by exact
 name (`vars`) and/or by prefix (`prefixes`). Once registered,
 [`calc_percentage()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage.md),
-[`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md)
+[`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md),
 and
 [`crosstab()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab.md)
 look it up automatically (via

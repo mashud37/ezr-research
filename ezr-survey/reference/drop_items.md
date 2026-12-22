@@ -1,8 +1,8 @@
 # Drop unwanted answer categories from a question
 
 Removes specific answer values – typically catch-all or uninformative
-options such as "Other", "Don't know" or "Not applicable" – by turning
-them into `NA`, so they fall out of counts, percentages and charts and
+options such as "Other", "Don't know", or "Not applicable" – by turning
+them into `NA`, so they fall out of counts, percentages, and charts and
 the remaining percentages re-base on the answers you keep. The companion
 to
 [`na_blank()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/na_blank.md)

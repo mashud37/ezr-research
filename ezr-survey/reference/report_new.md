@@ -40,7 +40,7 @@ report_new(
   brand template are set. `"elevated"` (default) is the styled deck: a
   navy/gold identity with a full-bleed navy cover, full-bleed navy
   section dividers, a navy title over one slim rule on every content
-  slide and slide numbers in the corner. `"plain"` is the same
+  slide, and slide numbers in the corner. `"plain"` is the same
   widescreen deck with the same palette but no decoration – plain white
   slides. Ignored when a template is supplied.
 

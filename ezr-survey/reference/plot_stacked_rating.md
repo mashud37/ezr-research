@@ -2,7 +2,7 @@
 
 Draws a 100%-stacked bar per feature across an ordinal rating scale,
 labels each segment, and orders features by their weighted mean rating –
-the likeability, purchase and feature-rating charts a survey deck is
+the likeability, purchase, and feature-rating charts a survey deck is
 built from.
 
 ## Usage

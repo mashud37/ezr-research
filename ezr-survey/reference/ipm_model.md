@@ -53,9 +53,9 @@ ipm_model(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`feature`, `importance`, `performance` and `perf_class` (the performance
-band as a 1-5 factor, from its integer part so a 3.57 mean sits in band
-3, used for colouring).
+`feature`, `importance`, `performance`, and `perf_class` (the
+performance band as a 1-5 factor, from its integer part so a 3.57 mean
+sits in band 3, used for colouring).
 
 ## Details
 
@@ -74,7 +74,7 @@ integer part (a 3.57 mean is band 3, not 4) for colouring. Importance
 comes from
 [`calc_importance()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_importance.md),
 so `method` chooses between relative weights (the default, requiring the
-suggested `rwa` package), a random forest and a plain correlation.
+suggested `rwa` package), a random forest, and a plain correlation.
 
 ## See also
 

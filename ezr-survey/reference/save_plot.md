@@ -1,4 +1,4 @@
-# Quick-save a plot to PNG, SVG or PDF
+# Quick-save a plot to PNG, SVG, or PDF
 
 A thin, pipe-friendly wrapper around
 [`ggplot2::ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html)

@@ -15,9 +15,9 @@
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with ezrsurvey">
-<meta name="description" content="A whole survey analysis in R on the practice data: percentages, Net Promoter Score, drivers of satisfaction, precision and saving the results.
+<meta name="description" content="A whole survey analysis in R on the practice data: percentages, Net Promoter Score, drivers of satisfaction, precision, and saving the results.
 ">
-<meta property="og:description" content="A whole survey analysis in R on the practice data: percentages, Net Promoter Score, drivers of satisfaction, precision and saving the results.
+<meta property="og:description" content="A whole survey analysis in R on the practice data: percentages, Net Promoter Score, drivers of satisfaction, precision, and saving the results.
 ">
 <meta property="og:image" content="https://mashud37.github.io/ezr-research/ezr-survey/logo.png">
 </head>
@@ -49,6 +49,9 @@
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -90,7 +93,7 @@
 surveys do over and over again into helpers of a single line. This
 vignette walks through a typical analysis of the
 <code>podracing_survey</code> dataset, which comes with the package. We
-go from the raw answers to percentages, models, diagnostics and a chart
+go from the raw answers to percentages, models, diagnostics, and a chart
 that could go on a slide.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mashud37.github.io/ezr-research/ezr-survey/">ezrsurvey</a></span><span class="op">)</span></span>
@@ -115,7 +118,7 @@ that could go on a slide.</p>
 <p><code>podracing_survey</code> holds the answers of 1,000 simulated
 respondents. It has demographics, a recommendation question that people
 answer from 0 to 10, ratings of features in words, a
-check-all-that-apply question about motivations, questions about brands
+check-all-that-apply question about motivations, questions about brands,
 and comments in open text.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">podracing_survey</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"respondent_id"</span>, <span class="st">"demo_gender"</span>, <span class="st">"demo_age"</span>, <span class="st">"nps_value"</span><span class="op">)</span><span class="op">]</span></span>
@@ -135,11 +138,11 @@ and comments in open text.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 990 more rows</span></span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="percentages-without-count-mutate-and-pivot_wider">Percentages without <code>count()</code>, <code>mutate()</code> and
+<h2 id="percentages-without-count-mutate-and-pivot_wider">Percentages without <code>count()</code>, <code>mutate()</code>, and
 <code>pivot_wider()</code><a class="anchor" aria-label="anchor" href="#percentages-without-count-mutate-and-pivot_wider"></a>
 </h2>
 <p><code><a href="../reference/calc_percentage.html">calc_percentage()</a></code> is the function that we use most. It
-gives the counts, the percentages and the order of the answers in one
+gives the counts, the percentages, and the order of the answers in one
 call.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span>
@@ -300,7 +303,7 @@ relative weights cannot see.</p>
 <h2 id="how-precise-is-it">How precise is it?<a class="anchor" aria-label="anchor" href="#how-precise-is-it"></a>
 </h2>
 <p><code><a href="../reference/diagnose.html">diagnose()</a></code> reports the standard error, the relative
-standard error and the margin of error for any column. For a column of
+standard error, and the margin of error for any column. For a column of
 numbers it reports them for the mean. For a column of answers in words
 it reports them for a share.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">

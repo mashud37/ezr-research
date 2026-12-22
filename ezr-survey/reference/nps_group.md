@@ -1,7 +1,7 @@
 # Classify Net Promoter Score answers into groups
 
 Collapses an 0-10 "how likely to recommend" question into the three
-standard NPS groups: detractors (0-6), passives (7-8) and promoters
+standard NPS groups: detractors (0-6), passives (7-8), and promoters
 (9-10).
 
 ## Usage

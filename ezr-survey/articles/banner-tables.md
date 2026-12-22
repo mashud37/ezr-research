@@ -126,9 +126,9 @@ crosstab_banner(podracing_survey,
 ```
 
 `cell` overrides that choice when we want something specific. It takes
-`"pct"`, `"count"`, `"mean"` or `"diff"`. `"diff"` gives the distance of
-each group from `Overall`. It is the version to read when we are looking
-for what makes a group different from the others.
+`"pct"`, `"count"`, `"mean"`, or `"diff"`. `"diff"` gives the distance
+of each group from `Overall`. It is the version to read when we are
+looking for what makes a group different from the others.
 
 ``` r
 
@@ -196,7 +196,7 @@ waits for our answer.
       Name `rows` / `cols` yourself, or raise `max_levels` (now 20), to change this.
     Continue? [Y/n]
 
-Identifier columns, free text and any column with more distinct answers
+Identifier columns, free text, and any column with more distinct answers
 than `max_levels` are left out. When we name the variables ourselves,
 that is our own decision, and it is never questioned. The prompt only
 appears when someone is there to answer it, so an unattended script
@@ -213,7 +213,7 @@ built from the speed that was measured so far, and it is not a guess.
     [7/34] satis_return  (about 2m left)
 
 Progress is reported in an interactive session, and it stays silent in
-scripts, vignettes and `R CMD check`.
+scripts, vignettes, and `R CMD check`.
 `ezrsurvey_options(progress = FALSE)` turns it off everywhere.
 
 For a table that is long enough that losing it would hurt, we ask for a

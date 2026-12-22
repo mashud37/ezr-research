@@ -6,7 +6,7 @@ exchange rates. By default it uses the bundled
 snapshot (units per US dollar); pass your own `rates` for up-to-date or
 custom figures. Because rates share the USD base, any pair is converted
 as a cross-rate through USD automatically (e.g. EUR to CNY goes EUR -\>
-USD -\> CNY in one call). `amount`, `from` and `to` are vectorised and
+USD -\> CNY in one call). `amount`, `from`, and `to` are vectorised and
 recycled, so you can convert a whole column with per-row source
 currencies at once.
 

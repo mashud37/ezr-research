@@ -49,6 +49,9 @@
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -195,7 +198,7 @@ in the labels of the rows.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> nps_value p75       9      9     9            8</span></span></code></pre></div>
 <p><code>cell</code> overrides that choice when we want something
 specific. It takes <code>"pct"</code>, <code>"count"</code>,
-<code>"mean"</code> or <code>"diff"</code>. <code>"diff"</code> gives
+<code>"mean"</code>, or <code>"diff"</code>. <code>"diff"</code> gives
 the distance of each group from <code>Overall</code>. It is the version
 to read when we are looking for what makes a group different from the
 others.</p>
@@ -258,7 +261,7 @@ session the banner shows the choice and waits for our answer.</p>
   Skipped (11): respondent_id, start_date, nps_com, ...
   Name `rows` / `cols` yourself, or raise `max_levels` (now 20), to change this.
 Continue? [Y/n]</code></pre>
-<p>Identifier columns, free text and any column with more distinct
+<p>Identifier columns, free text, and any column with more distinct
 answers than <code>max_levels</code> are left out. When we name the
 variables ourselves, that is our own decision, and it is never
 questioned. The prompt only appears when someone is there to answer it,
@@ -276,7 +279,7 @@ guess.</p>
 <pre><code>Banner table: 34 question(s) across 12 grouping variable(s)
 [7/34] satis_return  (about 2m left)</code></pre>
 <p>Progress is reported in an interactive session, and it stays silent
-in scripts, vignettes and <code>R CMD check</code>.
+in scripts, vignettes, and <code>R CMD check</code>.
 <code>ezrsurvey_options(progress = FALSE)</code> turns it off
 everywhere.</p>
 <p>For a table that is long enough that losing it would hurt, we ask for

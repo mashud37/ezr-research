@@ -3,12 +3,12 @@
 template and makes it the session default for everything ezrsurvey produces:
 charts pick up the brand accent colours and body font, and the template file
 itself becomes the default reference document for report_new(),
-report_deck() and scaffold_report(). One call, and analysis output is
+report_deck(), and scaffold_report(). One call, and analysis output is
 on-brand."><meta property="og:description" content="Reads the colour and font theme out of your organisation's .pptx / .docx
 template and makes it the session default for everything ezrsurvey produces:
 charts pick up the brand accent colours and body font, and the template file
 itself becomes the default reference document for report_new(),
-report_deck() and scaffold_report(). One call, and analysis output is
+report_deck(), and scaffold_report(). One call, and analysis output is
 on-brand."><meta property="og:image" content="https://mashud37.github.io/ezr-research/ezr-survey/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -35,6 +35,9 @@ on-brand."><meta property="og:image" content="https://mashud37.github.io/ezr-res
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -64,7 +67,7 @@ on-brand."><meta property="og:image" content="https://mashud37.github.io/ezr-res
 template and makes it the session default for everything ezrsurvey produces:
 charts pick up the brand accent colours and body font, and the template file
 itself becomes the default reference document for <code><a href="report_new.html">report_new()</a></code>,
-<code><a href="report_deck.html">report_deck()</a></code> and <code><a href="scaffold_report.html">scaffold_report()</a></code>. One call, and analysis output is
+<code><a href="report_deck.html">report_deck()</a></code>, and <code><a href="scaffold_report.html">scaffold_report()</a></code>. One call, and analysis output is
 on-brand.</p>
     </div>
 
@@ -147,7 +150,7 @@ and are not rebranded. Use <code><a href="clear_brand.html">clear_brand()</a></c
 <span class="r-out co"><span class="r-pr">#&gt;</span>   colors:   #4F81BD #C0504D #9BBB59 #8064A2 #4BACC6 #F79646</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   primary:  #4F81BD</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   fonts:    Calibri / Calibri</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   pptx ref: /tmp/Rtmp595wXR/file1a285504ab28.pptx</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   pptx ref: /tmp/RtmpQTCpkk/file19fd5d2983e9.pptx</span>
 <span class="r-in"><span><span class="fu"><a href="clear_brand.html">clear_brand</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># We can also set brand values directly, with no template needed.</span></span></span>
 <span class="r-in"><span><span class="fu">use_brand</span><span class="op">(</span>colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0B5394"</span>, <span class="st">"#E69138"</span><span class="op">)</span>, fonts <span class="op">=</span> <span class="st">"Georgia"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>

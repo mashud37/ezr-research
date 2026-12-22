@@ -36,7 +36,7 @@ annotate_bands(
   [`bands_rating_3()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/band_presets.md),
   [`bands_rating_5()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/band_presets.md),
   [`bands_nps()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/band_presets.md))
-  with columns `from`, `to`, `label` and optionally `colour`.
+  with columns `from`, `to`, `label`, and optionally `colour`.
 
 - axis:
 
@@ -77,7 +77,7 @@ The plot with the band layers added.
 Bands turn a chart into a decision aid: a thin coloured marker line runs
 along one axis for each band, with a bold centred label, so a reader
 instantly sees where "good" and "bad" lie. Supply a band spec (a data
-frame with `from`, `to`, `label` and optional `colour`, or one of the
+frame with `from`, `to`, `label`, and optional `colour`, or one of the
 [`bands_rating_3()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/band_presets.md)
 presets), the `axis` the bands run along, and `at` – the position on the
 opposite axis for the marker line (usually the top of the panel;

@@ -6,9 +6,9 @@ examples and tests (the package's literal answer to `starwars`, but
 survey-shaped). A latent enjoyment drives correlated attribute ratings
 and the recommend score, the demographics use international-standard
 categories (ISO/IEC 5218 sex, ISCED education, ILO labour-force status,
-ISIC sectors, ISO 3166 countries), and the multi-select, sponsor and
+ISIC sectors, ISO 3166 countries), and the multi-select, sponsor, and
 open-text columns mirror the shapes the helpers consume. The open-text
-comments deliberately name many drivers, places and races, so they
+comments deliberately name many drivers, places, and races, so they
 exercise the text / NER helpers. Blanks and "Prefer not to answer"
 responses are sprinkled in so cleaning helpers have something to do.
 
@@ -29,7 +29,7 @@ A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
 
 - collector:
 
-  Survey source: email, panel, socials or in_app.
+  Survey source: email, panel, socials, or in_app.
 
 - demo_age:
 

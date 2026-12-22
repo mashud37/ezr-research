@@ -5,9 +5,9 @@ examples and tests (the package's literal answer to starwars, but
 survey-shaped). A latent enjoyment drives correlated attribute ratings and the
 recommend score, the demographics use international-standard categories
 (ISO/IEC 5218 sex, ISCED education, ILO labour-force status, ISIC sectors,
-ISO 3166 countries), and the multi-select, sponsor and open-text columns mirror
+ISO 3166 countries), and the multi-select, sponsor, and open-text columns mirror
 the shapes the helpers consume. The open-text comments deliberately name many
-drivers, places and races, so they exercise the text / NER helpers. Blanks and
+drivers, places, and races, so they exercise the text / NER helpers. Blanks and
 &quot;Prefer not to answer&quot; responses are sprinkled in so cleaning helpers have
 something to do."><meta property="og:description" content="A fictional consumer-feedback survey from a Boonta Eve-style pod-racing
 meeting – an affectionate Star Wars parody used throughout the ezrsurvey
@@ -15,9 +15,9 @@ examples and tests (the package's literal answer to starwars, but
 survey-shaped). A latent enjoyment drives correlated attribute ratings and the
 recommend score, the demographics use international-standard categories
 (ISO/IEC 5218 sex, ISCED education, ILO labour-force status, ISIC sectors,
-ISO 3166 countries), and the multi-select, sponsor and open-text columns mirror
+ISO 3166 countries), and the multi-select, sponsor, and open-text columns mirror
 the shapes the helpers consume. The open-text comments deliberately name many
-drivers, places and races, so they exercise the text / NER helpers. Blanks and
+drivers, places, and races, so they exercise the text / NER helpers. Blanks and
 &quot;Prefer not to answer&quot; responses are sprinkled in so cleaning helpers have
 something to do."><meta property="og:image" content="https://mashud37.github.io/ezr-research/ezr-survey/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -45,6 +45,9 @@ something to do."><meta property="og:image" content="https://mashud37.github.io/
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -76,9 +79,9 @@ examples and tests (the package's literal answer to <code>starwars</code>, but
 survey-shaped). A latent enjoyment drives correlated attribute ratings and the
 recommend score, the demographics use international-standard categories
 (ISO/IEC 5218 sex, ISCED education, ILO labour-force status, ISIC sectors,
-ISO 3166 countries), and the multi-select, sponsor and open-text columns mirror
+ISO 3166 countries), and the multi-select, sponsor, and open-text columns mirror
 the shapes the helpers consume. The open-text comments deliberately name many
-drivers, places and races, so they exercise the text / NER helpers. Blanks and
+drivers, places, and races, so they exercise the text / NER helpers. Blanks and
 "Prefer not to answer" responses are sprinkled in so cleaning helpers have
 something to do.</p>
     </div>
@@ -94,7 +97,7 @@ something to do.</p>
 <dd><p>Unique respondent id (character).</p></dd>
 
 <dt>collector</dt>
-<dd><p>Survey source: email, panel, socials or in_app.</p></dd>
+<dd><p>Survey source: email, panel, socials, or in_app.</p></dd>
 
 <dt>demo_age</dt>
 <dd><p>Age in years (integer, 16-70).</p></dd>

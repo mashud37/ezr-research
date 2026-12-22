@@ -26,7 +26,7 @@ bands_nps_score(from = NULL, to = NULL)
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`from`, `to`, `label` and `colour`.
+`from`, `to`, `label`, and `colour`.
 
 ## Details
 

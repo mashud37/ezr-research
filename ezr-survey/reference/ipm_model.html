@@ -29,6 +29,9 @@ plot_ipm(). Worded rating columns are recoded to 1-5 automatically."><meta prope
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -106,7 +109,7 @@ recoding.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> with <code>feature</code>, <code>importance</code>,
-<code>performance</code> and <code>perf_class</code> (the performance band as a 1-5 factor, from
+<code>performance</code>, and <code>perf_class</code> (the performance band as a 1-5 factor, from
 its integer part so a 3.57 mean sits in band 3, used for colouring).</p>
     </div>
     <div class="section level2">
@@ -121,7 +124,7 @@ stripped from feature names; and <code>perf_class</code> buckets performance int
 factor by its integer part (a 3.57 mean is band 3, not 4) for colouring.
 Importance comes from <code><a href="calc_importance.html">calc_importance()</a></code>, so <code>method</code> chooses between
 relative weights (the default, requiring the suggested <code>rwa</code> package), a
-random forest and a plain correlation.</p>
+random forest, and a plain correlation.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

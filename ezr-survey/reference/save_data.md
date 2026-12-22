@@ -1,4 +1,4 @@
-# Quick-save a table to CSV, TSV or XLSX
+# Quick-save a table to CSV, TSV, or XLSX
 
 A pipe-friendly one-liner for dropping a summary table to disk. The
 format is taken from the file extension. For `.xlsx`, pass a single data

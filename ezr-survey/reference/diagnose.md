@@ -3,7 +3,7 @@
 The headline diagnostics wrapper: for each selected column it
 auto-detects whether it is a point estimate (numeric, e.g. a 1-5 rating)
 or a proportion (categorical), and returns a tidy table of sample size,
-estimate, standard error, relative standard error and margin of error –
+estimate, standard error, relative standard error, and margin of error –
 i.e. the whole appendix "Data info" block as one call.
 
 ## Usage
@@ -34,7 +34,7 @@ diagnose(
 - type:
 
   Force the estimate type: `"auto"` (default, detect per column),
-  `"mean"` or `"prop"`.
+  `"mean"`, or `"prop"`.
 
 - by:
 
@@ -61,8 +61,8 @@ diagnose(
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with one
 row per column (per group), with columns `variable`, `type`, `unit`,
-`n`, `n_eff`, `estimate`, `se`, `rse`, `moe` and `precision`. `n_eff` is
-the effective sample size, equal to `n` without weights. For
+`n`, `n_eff`, `estimate`, `se`, `rse`, `moe`, and `precision`. `n_eff`
+is the effective sample size, equal to `n` without weights. For
 `type == "mean"`, `unit` is `"points"`; for proportions it is `"ppt"`
 (percentage points) and `estimate` is a percentage.
 

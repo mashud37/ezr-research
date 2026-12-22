@@ -44,7 +44,7 @@ report_slide(
 
   Passed on to
   [`report_add_plot()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_plot.md),
-  [`report_add_table()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_table.md)
+  [`report_add_table()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_table.md),
   or
   [`report_add_text()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_add_text.md)
   depending on `content`.

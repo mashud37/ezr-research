@@ -44,7 +44,7 @@ crosstab(
 - cell:
 
   What to put in each cell when `value` is not given: `"count"`
-  (default), `"row_pct"`, `"col_pct"` or `"total_pct"`.
+  (default), `"row_pct"`, `"col_pct"`, or `"total_pct"`.
 
 - value:
 

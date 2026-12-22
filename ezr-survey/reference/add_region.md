@@ -52,7 +52,7 @@ point it at an existing country column and it appends a `region` column
 (named via `region_to`) and, optionally, a `subregion`. Handy right
 after
 [`read_folder()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/read_folder.md)
-to enrich raw exports before grouping by region. The lookup, matching
+to enrich raw exports before grouping by region. The lookup, matching,
 and unmatched-country warning behave exactly as in
 [`recode_region()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/recode_region.md).
 

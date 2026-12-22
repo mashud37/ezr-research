@@ -33,6 +33,9 @@ selected at least one option."><meta property="og:image" content="https://mashud
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -122,7 +125,7 @@ the <code>drop_answers</code> option. See <code><a href="drop_items.html">drop_i
 
 <dt id="arg-split">split<a class="anchor" aria-label="anchor" href="#arg-split"></a></dt>
 <dd><p>How to handle a question that arrives packed into a single cell
-per respondent (<code>"Speed; Drivers"</code>). <code>"auto"</code> (default) detects <code>";"</code>, <code>"|"</code>
+per respondent (<code>"Speed; Drivers"</code>). <code>"auto"</code> (default) detects <code>";"</code>, <code>"|"</code>,
 or <code>","</code> and splits on it; pass a string to force a delimiter, or <code>FALSE</code>
 never to split. Only ever applies when <code>prefix</code> selects exactly one column.</p></dd>
 
@@ -137,7 +140,7 @@ active a <code>wpct</code> column (weighted percentage) is added beside <code>n<
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> with <code>option</code>, <code>n</code> (respondents choosing
-it) and <code>pct</code> (and <code>wpct</code> when weighting is active).</p>
+it), and <code>pct</code> (and <code>wpct</code> when weighting is active).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

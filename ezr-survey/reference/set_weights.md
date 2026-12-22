@@ -35,10 +35,10 @@ set_weights(...)
 
   - **column form**: a single unnamed string naming a numeric column of
     weights, `set_weights("anweight")`. The column is scaled to mean 1.
-    A column that is missing, not numeric, negative or zero in every row
-    is an error, as is a row without a weight. Shares need not sum to 1
-    – they are normalised per variable (so raw percentages or counts
-    work too).
+    A column that is missing, not numeric, negative, or zero in every
+    row is an error, as is a row without a weight. Shares need not sum
+    to 1 – they are normalised per variable (so raw percentages or
+    counts work too).
 
 ## Value
 

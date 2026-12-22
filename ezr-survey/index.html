@@ -47,6 +47,9 @@
     <li><a class="dropdown-item" href="articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -78,13 +81,13 @@
 <blockquote>
 <p>ezrsurvey: tidyverse helpers for everyday consumer-survey work, designed so common tasks require minimal R experience.</p>
 </blockquote>
-<p><code>ezrsurvey</code> packages the patterns a research manager reaches for again and again: loading and stacking survey exports, turning questions into percentages without the <code>count() %&gt;% mutate() %&gt;% pivot_wider()</code> ritual, recoding Likert and NPS scales, importance–performance modelling, survey precision diagnostics, and a generalised plotting toolkit (clean themes, semantic palettes, dynamic axes and automatic “BAD / OK / GOOD” decision bands). It ships with two simulated survey datasets – <code>podracing_survey</code> (a Star Wars pod-racing fan survey) and <code>shopping_survey</code> (an Edwardian shopping survey) – so every example runs out of the box.</p>
+<p><code>ezrsurvey</code> packages the patterns a research manager reaches for again and again: loading and stacking survey exports, turning questions into percentages without the <code>count() %&gt;% mutate() %&gt;% pivot_wider()</code> ritual, recoding Likert and NPS scales, importance–performance modelling, survey precision diagnostics, and a generalised plotting toolkit (clean themes, semantic palettes, dynamic axes, and automatic “BAD / OK / GOOD” decision bands). It ships with two simulated survey datasets – <code>podracing_survey</code> (a Star Wars pod-racing fan survey) and <code>shopping_survey</code> (an Edwardian shopping survey) – so every example runs out of the box.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ezrsurvey"</span><span class="op">)</span></span></code></pre></div>
-<p>The analysis core depends only on dplyr, ggplot2, tidyr, tibble, readr, stringr and purrr, which it attaches for you. A few extras unlock optional features: <code>rwa</code> (importance analysis), <code>treemapify</code> (quote treemaps) and <code>ggrepel</code> (non-overlapping IPM labels).</p>
+<p>The analysis core depends only on dplyr, ggplot2, tidyr, tibble, readr, stringr, and purrr, which it attaches for you. A few extras unlock optional features: <code>rwa</code> (importance analysis), <code>treemapify</code> (quote treemaps), and <code>ggrepel</code> (non-overlapping IPM labels).</p>
 <p>To draft the narrative that goes around these tables with a language model, add the companion <a href="https://github.com/mashud37/ezr-research/tree/main/ezr-intelligence" class="external-link"><code>ezrintelligence</code></a> package; it takes any summary table <code>ezrsurvey</code> produces.</p>
 </div>
 <div class="section level2">
@@ -131,7 +134,7 @@
 <span><span class="co"># (identifier and free-text columns are skipped automatically)</span></span>
 <span><span class="fu"><a href="reference/crosstab_banner.html">crosstab_banner</a></span><span class="op">(</span><span class="va">podracing_survey</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 2. A labelled bar chart in one pipe -- orientation, wrapping and order</span></span>
+<span><span class="co"># 2. A labelled bar chart in one pipe -- orientation, wrapping, and order</span></span>
 <span><span class="co">#    are chosen automatically (here: many long driver names -&gt; horizontal bars)</span></span>
 <span><span class="fu"><a href="reference/calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">fav_driver</span><span class="op">)</span> <span class="op"><a href="reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="reference/plot_bars.html">plot_bars</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -322,7 +325,7 @@
 </tr>
 <tr>
 <td><a href="https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.html">How to write a survey report with Quarto</a></td>
-<td>A report you edit and re-render each wave, in html, pdf, docx or pptx</td>
+<td>A report you edit and re-render each wave, in html, pdf, docx, or pptx</td>
 </tr>
 </tbody>
 </table>

@@ -31,7 +31,7 @@ compare_values(current, previous, by = "feature", value = "performance")
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with the
-key column, `previous`, `current` and `difference`
+key column, `previous`, `current`, and `difference`
 (`current - previous`).
 
 ## Details

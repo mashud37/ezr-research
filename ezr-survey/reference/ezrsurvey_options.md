@@ -130,7 +130,7 @@ Recognised options:
   Paths to the brand PowerPoint / Word template used as the default
   reference document by
   [`report_new()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_new.md),
-  [`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md)
+  [`report_deck()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/report_deck.md),
   and
   [`scaffold_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/scaffold_report.md).
   These are machine-specific absolute paths – if you persist them,
@@ -141,7 +141,7 @@ Recognised options:
 
   Whether the slow helpers report which item they are on. `"auto"`
   (default) reports in an interactive session and stays silent in
-  scripts, vignettes and `R CMD check`; `TRUE` or `FALSE` force it
+  scripts, vignettes, and `R CMD check`; `TRUE` or `FALSE` force it
   either way. See
   [`crosstab_banner()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/crosstab_banner.md).
 

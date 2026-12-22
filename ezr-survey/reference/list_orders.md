@@ -11,7 +11,7 @@ list_orders()
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`name`, `n_levels`, `vars` and `prefixes` (the last two comma-joined).
+`name`, `n_levels`, `vars`, and `prefixes` (the last two comma-joined).
 
 ## See also
 

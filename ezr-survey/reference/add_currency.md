@@ -53,7 +53,7 @@ respondent reported spend in their own currency. The new column defaults
 to `<amount>_<to>` (e.g. `spend_usd`); override with `into`. Conversion
 uses
 [`convert_currency()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/convert_currency.md),
-so the same rates, aliases and warnings apply.
+so the same rates, aliases, and warnings apply.
 
 ## See also
 

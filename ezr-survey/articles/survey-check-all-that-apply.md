@@ -2,7 +2,7 @@
 
 A check-all-that-apply question lets each respondent tick as many
 options as they like, so one person can appear under several answers. It
-is also called a multiple response, multi-select or “select all that
+is also called a multiple response, multi-select, or “select all that
 apply” question.
 [`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md)
 from the ezrsurvey package counts such a question in one line. For each
@@ -65,7 +65,7 @@ podracing_survey %>%
 The second argument, `"motivations_"`, is that shared start of the
 names. Every column that starts with it is taken as one option, and the
 rest of the name becomes the label in the table. It does not matter what
-the filled cells say (text, “Yes” or 1). It only matters that the other
+the filled cells say (text, “Yes”, or 1). It only matters that the other
 cells are empty.
 
 ## What the percentage is out of
@@ -106,7 +106,7 @@ calc_percentage_multi(answers, "reasons", sort = "desc")
 
 Three people answered, all three of them named the price, and the empty
 row is left out. The function finds the separator by itself. It tries
-`;`, then `|` and then `,`. When an answer contains a comma of its own,
+`;`, then `|`, and then `,`. When an answer contains a comma of its own,
 we name the separator with `split = ";"`.
 
 [`split_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/split_multi.md)

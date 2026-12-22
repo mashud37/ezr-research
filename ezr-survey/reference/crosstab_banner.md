@@ -94,13 +94,13 @@ crosstab_banner(
   [`set_weights()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/set_weights.md)
   if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the
   name of a weight column. When weighting is active the cells are
-  weighted (weighted percentages, counts, means and quartiles).
+  weighted (weighted percentages, counts, means, and quartiles).
 
 - max_levels:
 
   When `rows` / `cols` are omitted, the largest number of distinct
   answers a categorical variable may have to be used automatically
-  (default `20`). Bigger categorical variables, identifier columns and
+  (default `20`). Bigger categorical variables, identifier columns, and
   free-text are skipped; numeric scales are always kept as stub rows,
   and binary-encoded columns (an option label or blank) as banner
   groups.

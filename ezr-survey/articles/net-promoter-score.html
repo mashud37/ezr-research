@@ -15,8 +15,8 @@
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="How to calculate the Net Promoter Score in R">
-<meta name="description" content="Calculate the Net Promoter Score (NPS) from a 0 to 10 recommendation question in R with one line of ezrsurvey: the score, the shares of promoters, passives and detractors, by group and as a chart.">
-<meta property="og:description" content="Calculate the Net Promoter Score (NPS) from a 0 to 10 recommendation question in R with one line of ezrsurvey: the score, the shares of promoters, passives and detractors, by group and as a chart.">
+<meta name="description" content="Calculate the Net Promoter Score (NPS) from a 0 to 10 recommendation question in R with one line of ezrsurvey: the score, the shares of promoters, passives, and detractors, by group and as a chart.">
+<meta property="og:description" content="Calculate the Net Promoter Score (NPS) from a 0 to 10 recommendation question in R with one line of ezrsurvey: the score, the shares of promoters, passives, and detractors, by group and as a chart.">
 <meta property="og:image" content="https://mashud37.github.io/ezr-research/ezr-survey/logo.png">
 </head>
 <body>
@@ -47,6 +47,9 @@
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -170,7 +173,7 @@ them first and pass the result on with the pipe
 from 0 to 10, coloured by group, with the score in the title.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_nps.html">plot_nps</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">nps_value</span><span class="op">)</span></span></code></pre></div>
-<p><img src="net-promoter-score_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Bar chart of the answers from 0 to 10 to the recommendation question, with detractors in red, passives in yellow and promoters in green. The most common answers are 8 with 22% and 7 with 20%. The title reads Net Promoter Score of 7." width="672"></p>
+<p><img src="net-promoter-score_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Bar chart of the answers from 0 to 10 to the recommendation question, with detractors in red, passives in yellow, and promoters in green. The most common answers are 8 with 22% and 7 with 20%. The title reads Net Promoter Score of 7." width="672"></p>
 <p><code><a href="../reference/plot_nps_gauge.html">plot_nps_gauge()</a></code> takes the score alone and marks it on a
 scale from -100 to 100.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
@@ -201,7 +204,7 @@ other question.</p>
 <h2 id="the-same-score-by-hand">The same score by hand<a class="anchor" aria-label="anchor" href="#the-same-score-by-hand"></a>
 </h2>
 <p>Without <code>labels</code>, <code><a href="../reference/nps_group.html">nps_group()</a></code> returns -1 for
-a detractor, 0 for a passive and 1 for a promoter. The mean of those
+a detractor, 0 for a passive, and 1 for a promoter. The mean of those
 numbers, multiplied by 100, is the score.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/nps_group.html">nps_group</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">7</span>, <span class="fl">8</span>, <span class="fl">9</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>

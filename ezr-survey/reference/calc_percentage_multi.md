@@ -66,7 +66,7 @@ calc_percentage_multi(
 
   How to handle a question that arrives packed into a single cell per
   respondent (`"Speed; Drivers"`). `"auto"` (default) detects `";"`,
-  `"|"` or `","` and splits on it; pass a string to force a delimiter,
+  `"|"`, or `","` and splits on it; pass a string to force a delimiter,
   or `FALSE` never to split. Only ever applies when `prefix` selects
   exactly one column.
 
@@ -82,7 +82,7 @@ calc_percentage_multi(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`option`, `n` (respondents choosing it) and `pct` (and `wpct` when
+`option`, `n` (respondents choosing it), and `pct` (and `wpct` when
 weighting is active).
 
 ## Details

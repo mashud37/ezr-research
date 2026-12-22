@@ -70,7 +70,7 @@ sample_comments(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-`source`, `comment` and `length`, plus the `by` column when one is
+`source`, `comment`, and `length`, plus the `by` column when one is
 given.
 
 ## Details

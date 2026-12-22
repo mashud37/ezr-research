@@ -59,7 +59,7 @@ rows and 25 columns:
 
 - payment:
 
-  How they pay: Cash, On account or Barter.
+  How they pay: Cash, On account, or Barter.
 
 - transport:
 

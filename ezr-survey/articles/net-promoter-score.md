@@ -109,7 +109,7 @@ plot_nps(podracing_survey, nps_value)
 ```
 
 ![Bar chart of the answers from 0 to 10 to the recommendation question,
-with detractors in red, passives in yellow and promoters in green. The
+with detractors in red, passives in yellow, and promoters in green. The
 most common answers are 8 with 22% and 7 with 20%. The title reads Net
 Promoter Score of
 7.](net-promoter-score_files/figure-html/unnamed-chunk-7-1.png)
@@ -152,7 +152,7 @@ podracing_survey %>%
 
 Without `labels`,
 [`nps_group()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/nps_group.md)
-returns -1 for a detractor, 0 for a passive and 1 for a promoter. The
+returns -1 for a detractor, 0 for a passive, and 1 for a promoter. The
 mean of those numbers, multiplied by 100, is the score.
 
 ``` r

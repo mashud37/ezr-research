@@ -25,7 +25,7 @@ plot_rating_grid(podracing_survey, "ratings_")
 ![Stacked bar chart of six rated features in the practice survey, best
 first: atmosphere 3.57, speed 3.48, venue 3.08, safety 2.88, value 2.86,
 commentary 2.58. Each bar is split into the shares answering very good,
-good, ok, bad and very
+good, ok, bad, and very
 bad.](survey-likert-scales_files/figure-html/unnamed-chunk-3-1.png)
 
 `podracing_survey` is a practice dataset that comes with the package. It
@@ -149,7 +149,7 @@ For a bottom 2 box score, we replace `>= 4` with `<= 2`.
 ## Mean rating
 
 [`calc_summary()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_summary.md)
-gives the mean, the median and the standard deviation of the scores.
+gives the mean, the median, and the standard deviation of the scores.
 
 ``` r
 

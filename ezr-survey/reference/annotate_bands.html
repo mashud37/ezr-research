@@ -35,6 +35,9 @@ bad&quot; guidance."><meta property="og:image" content="https://mashud37.github.
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -93,7 +96,7 @@ bad" guidance.</p>
 
 <dt id="arg-bands">bands<a class="anchor" aria-label="anchor" href="#arg-bands"></a></dt>
 <dd><p>A band specification: a data frame (or one of <code><a href="band_presets.html">bands_rating_3()</a></code>,
-<code><a href="band_presets.html">bands_rating_5()</a></code>, <code><a href="band_presets.html">bands_nps()</a></code>) with columns <code>from</code>, <code>to</code>, <code>label</code> and
+<code><a href="band_presets.html">bands_rating_5()</a></code>, <code><a href="band_presets.html">bands_nps()</a></code>) with columns <code>from</code>, <code>to</code>, <code>label</code>, and
 optionally <code>colour</code>.</p></dd>
 
 
@@ -136,7 +139,7 @@ theme's base font size (11 pt) instead of a fixed geom size.</p></dd>
     <p>Bands turn a chart into a decision aid: a thin coloured marker line runs along
 one axis for each band, with a bold centred label, so a reader instantly sees
 where "good" and "bad" lie. Supply a band spec (a data frame with <code>from</code>,
-<code>to</code>, <code>label</code> and optional <code>colour</code>, or one of the <code><a href="band_presets.html">bands_rating_3()</a></code>
+<code>to</code>, <code>label</code>, and optional <code>colour</code>, or one of the <code><a href="band_presets.html">bands_rating_3()</a></code>
 presets), the <code>axis</code> the bands run along, and <code>at</code> – the position on the
 opposite axis for the marker line (usually the top of the panel; inferred from
 the plot when omitted).</p>

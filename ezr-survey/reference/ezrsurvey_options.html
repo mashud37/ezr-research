@@ -33,6 +33,9 @@ to set them for the session. Persist them across sessions with a YAML profile
     <li><a class="dropdown-item" href="../articles/net-promoter-score.html">How to calculate the Net Promoter Score in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-margin-of-error.html">How to calculate the margin of error for a survey percentage in R</a></li>
     <li><a class="dropdown-item" href="../articles/survey-weighting-raking.html">How to weight survey data to population targets in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-european-social-survey.html">How to analyse European Social Survey data in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-repeat-every-wave.html">How to repeat the same survey report for every wave in R</a></li>
+    <li><a class="dropdown-item" href="../articles/survey-analysis-ai-assistant.html">How to analyse survey results in R with an AI assistant</a></li>
     <li><a class="dropdown-item" href="../articles/key-driver-analysis.html">How to run a key driver analysis in R with relative weights</a></li>
     <li><a class="dropdown-item" href="../articles/banner-tables.html">How to make a crosstab or banner table from survey data in R</a></li>
     <li><a class="dropdown-item" href="../articles/countries-and-currency.html">How to clean country names and convert currencies in survey data in R</a></li>
@@ -156,14 +159,14 @@ brand fonts (default <code>TRUE</code>).</p></dd>
 <dt><code>brand_template_pptx</code>, <code>brand_template_docx</code></dt>
 <dd><p>Paths to the brand
 PowerPoint / Word template used as the default reference document by
-<code><a href="report_new.html">report_new()</a></code>, <code><a href="report_deck.html">report_deck()</a></code> and <code><a href="scaffold_report.html">scaffold_report()</a></code>. These are
+<code><a href="report_new.html">report_new()</a></code>, <code><a href="report_deck.html">report_deck()</a></code>, and <code><a href="scaffold_report.html">scaffold_report()</a></code>. These are
 machine-specific absolute paths – if you persist them, prefer the
 project-level <code>.ezrsurvey.yml</code> profile over the user-level one.</p></dd>
 
 <dt><code>progress</code></dt>
 <dd><p>Whether the slow helpers report which item they are on.
 <code>"auto"</code> (default) reports in an interactive session and stays silent in
-scripts, vignettes and <code>R CMD check</code>; <code>TRUE</code> or <code>FALSE</code> force it either
+scripts, vignettes, and <code>R CMD check</code>; <code>TRUE</code> or <code>FALSE</code> force it either
 way. See <code><a href="crosstab_banner.html">crosstab_banner()</a></code>.</p></dd>
 
 <dt><code>confirm</code></dt>

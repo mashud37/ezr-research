@@ -40,7 +40,7 @@ precision_summary(data = NULL, ..., z = 1.96, weights = NULL)
 ## Value
 
 An object of class `ezrsurvey_precision` (a list with `n`, the
-per-variable `table`, `overall_rse`, `rating` and the `bullets`).
+per-variable `table`, `overall_rse`, `rating`, and the `bullets`).
 Printing it shows the bullet points.
 
 ## Details

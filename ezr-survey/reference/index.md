@@ -243,11 +243,11 @@ Export tables, charts, decks and Quarto reports.
 - [`export_xlsx()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/export_xlsx.md)
   : Export several tables to one Excel workbook, a tab each
 - [`save_data()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_data.md)
-  : Quick-save a table to CSV, TSV or XLSX
+  : Quick-save a table to CSV, TSV, or XLSX
 - [`save_output()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_output.md)
   : Quick-save any ezrsurvey output (plot or table)
 - [`save_plot()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/save_plot.md)
-  : Quick-save a plot to PNG, SVG or PDF
+  : Quick-save a plot to PNG, SVG, or PDF
 - [`example_report()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/example_report.md)
   : Copy the worked example report into a folder
 - [`list_report_templates()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/list_report_templates.md)
@@ -287,7 +287,7 @@ Options, reusable orders and profiles.
   [`has_dataset()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/dataset_default.md)
   [`clear_dataset()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/dataset_default.md)
   [`dataset_vars()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/dataset_default.md)
-  : Get, check or clear the default dataset
+  : Get, check, or clear the default dataset
 - [`edit_ezrsurvey_profile()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/edit_ezrsurvey_profile.md)
   : Open the ezrsurvey profile for editing
 - [`ezrsurvey_options()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/ezrsurvey_options.md)
