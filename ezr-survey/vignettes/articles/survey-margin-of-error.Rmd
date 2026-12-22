@@ -1,9 +1,9 @@
 ---
 title: "How to calculate the margin of error for a survey percentage in R"
 description: >
-  Calculate the margin of error, the standard error and the relative standard
+  Calculate the margin of error, the standard error, and the relative standard
   error of a survey percentage or mean in R with one line of ezrsurvey, for one
-  question, a block of questions or each group.
+  question, a block of questions, or each group.
 ---
 
 ```{r, include = FALSE}

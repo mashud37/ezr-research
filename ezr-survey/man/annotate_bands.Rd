@@ -20,7 +20,7 @@ annotate_bands(
 \item{plot}{A ggplot object.}
 
 \item{bands}{A band specification: a data frame (or one of \code{\link[=bands_rating_3]{bands_rating_3()}},
-\code{\link[=bands_rating_5]{bands_rating_5()}}, \code{\link[=bands_nps]{bands_nps()}}) with columns \code{from}, \code{to}, \code{label} and
+\code{\link[=bands_rating_5]{bands_rating_5()}}, \code{\link[=bands_nps]{bands_nps()}}) with columns \code{from}, \code{to}, \code{label}, and
 optionally \code{colour}.}
 
 \item{axis}{Which axis the bands run along: \code{"x"} (default) or \code{"y"}.}
@@ -56,7 +56,7 @@ bad" guidance.
 Bands turn a chart into a decision aid: a thin coloured marker line runs along
 one axis for each band, with a bold centred label, so a reader instantly sees
 where "good" and "bad" lie. Supply a band spec (a data frame with \code{from},
-\code{to}, \code{label} and optional \code{colour}, or one of the \code{\link[=bands_rating_3]{bands_rating_3()}}
+\code{to}, \code{label}, and optional \code{colour}, or one of the \code{\link[=bands_rating_3]{bands_rating_3()}}
 presets), the \code{axis} the bands run along, and \code{at} -- the position on the
 opposite axis for the marker line (usually the top of the panel; inferred from
 the plot when omitted).

@@ -47,7 +47,7 @@ resolve_rates <- function(rates = NULL) {
 #' (units per US dollar); pass your own `rates` for up-to-date or custom figures.
 #' Because rates share the USD base, any pair is converted as a cross-rate
 #' through USD automatically (e.g. EUR to CNY goes EUR -> USD -> CNY in one call).
-#' `amount`, `from` and `to` are vectorised and recycled, so you can convert a
+#' `amount`, `from`, and `to` are vectorised and recycled, so you can convert a
 #' whole column with per-row source currencies at once.
 #'
 #' @param amount Numeric amounts (text like `"$1,200"` is salvaged with
@@ -126,7 +126,7 @@ convert_currency <- function(amount, from, to = "USD", rates = NULL) {
 #' This is the common case where each respondent reported spend in their own
 #' currency. The new column defaults to `<amount>_<to>` (e.g. `spend_usd`);
 #' override with `into`. Conversion uses [convert_currency()], so the same rates,
-#' aliases and warnings apply.
+#' aliases, and warnings apply.
 #'
 #' @family currency
 #' @seealso [convert_currency()].

@@ -24,7 +24,7 @@
 #' @details
 #' An order links a set of `levels` to the columns it applies to, by exact name
 #' (`vars`) and/or by prefix (`prefixes`). Once registered, [calc_percentage()],
-#' [calc_percentage_multi()] and [crosstab()] look it up automatically (via
+#' [calc_percentage_multi()], and [crosstab()] look it up automatically (via
 #' [order_for()]) whenever you don't pass an explicit `levels`/`sort`, so a
 #' question always comes out in the right order without retyping it. Register
 #' interactively for the session, or store orders in a profile with
@@ -62,7 +62,7 @@ register_order <- function(name, levels, vars = NULL, prefixes = NULL,
 
 #' List registered orders
 #'
-#' @return A [tibble][tibble::tibble] with `name`, `n_levels`, `vars` and
+#' @return A [tibble][tibble::tibble] with `name`, `n_levels`, `vars`, and
 #'   `prefixes` (the last two comma-joined).
 #' @family config
 #' @seealso [register_order()].
@@ -192,7 +192,7 @@ apply_order <- function(x, name = NULL, var = NULL) {
 #' sensible default variable names/prefixes, so common surveys work out of the
 #' box. Override any of them afterwards with [register_order()].
 #'
-#' Registers: `likert_bad_good`, `likert_agree`, `frequency`, `likelihood` and
+#' Registers: `likert_bad_good`, `likert_agree`, `frequency`, `likelihood`, and
 #' `education_isced`.
 #'
 #' @return Invisibly the names registered.

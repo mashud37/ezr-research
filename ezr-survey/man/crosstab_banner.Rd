@@ -59,11 +59,11 @@ option.}
 \item{weights}{Survey weighting: \code{NULL} (default) uses the session scheme from
 \code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 When weighting is active the cells are weighted (weighted percentages,
-counts, means and quartiles).}
+counts, means, and quartiles).}
 
 \item{max_levels}{When \code{rows} / \code{cols} are omitted, the largest number of
 distinct answers a categorical variable may have to be used automatically
-(default \code{20}). Bigger categorical variables, identifier columns and
+(default \code{20}). Bigger categorical variables, identifier columns, and
 free-text are skipped; numeric scales are always kept as stub rows, and
 binary-encoded columns (an option label or blank) as banner groups.}
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/export.R
 \name{save_plot}
 \alias{save_plot}
-\title{Quick-save a plot to PNG, SVG or PDF}
+\title{Quick-save a plot to PNG, SVG, or PDF}
 \usage{
 save_plot(
   plot,

@@ -36,7 +36,7 @@ Convenience wrapper that appends a \code{region} column (and optionally a
 This is the data-frame-friendly form of \code{\link[=recode_region]{recode_region()}}: point it at an
 existing country column and it appends a \code{region} column (named via
 \code{region_to}) and, optionally, a \code{subregion}. Handy right after \code{\link[=read_folder]{read_folder()}}
-to enrich raw exports before grouping by region. The lookup, matching and
+to enrich raw exports before grouping by region. The lookup, matching, and
 unmatched-country warning behave exactly as in \code{\link[=recode_region]{recode_region()}}.
 }
 \examples{

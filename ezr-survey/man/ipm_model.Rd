@@ -32,7 +32,7 @@ recoding.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with \code{feature}, \code{importance},
-\code{performance} and \code{perf_class} (the performance band as a 1-5 factor, from
+\code{performance}, and \code{perf_class} (the performance band as a 1-5 factor, from
 its integer part so a 3.57 mean sits in band 3, used for colouring).
 }
 \description{
@@ -51,7 +51,7 @@ stripped from feature names; and \code{perf_class} buckets performance into a 1-
 factor by its integer part (a 3.57 mean is band 3, not 4) for colouring.
 Importance comes from \code{\link[=calc_importance]{calc_importance()}}, so \code{method} chooses between
 relative weights (the default, requiring the suggested \code{rwa} package), a
-random forest and a plain correlation.
+random forest, and a plain correlation.
 }
 \examples{
 \dontshow{if (requireNamespace("rwa", quietly = TRUE)) withAutoprint(\{ # examplesIf}

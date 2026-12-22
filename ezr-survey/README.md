@@ -7,7 +7,7 @@
 loading and stacking survey exports, turning questions into percentages without
 the `count() %>% mutate() %>% pivot_wider()` ritual, recoding Likert and NPS scales,
 importance–performance modelling, survey precision diagnostics, and a generalised
-plotting toolkit (clean themes, semantic palettes, dynamic axes and automatic
+plotting toolkit (clean themes, semantic palettes, dynamic axes, and automatic
 "BAD / OK / GOOD" decision bands). It ships with two simulated survey datasets --
 `podracing_survey` (a Star Wars pod-racing fan survey) and `shopping_survey` (an
 Edwardian shopping survey) -- so every example runs out of the box.
@@ -18,9 +18,9 @@ Edwardian shopping survey) -- so every example runs out of the box.
 install.packages("ezrsurvey")
 ```
 
-The analysis core depends only on dplyr, ggplot2, tidyr, tibble, readr, stringr
+The analysis core depends only on dplyr, ggplot2, tidyr, tibble, readr, stringr,
 and purrr, which it attaches for you. A few extras unlock
-optional features: `rwa` (importance analysis), `treemapify` (quote treemaps) and
+optional features: `rwa` (importance analysis), `treemapify` (quote treemaps), and
 `ggrepel` (non-overlapping IPM labels).
 
 To draft the narrative that goes around these tables with a language model,
@@ -72,7 +72,7 @@ crosstab_banner(podracing_survey, rows = c(satis_return, nps_value),
 # (identifier and free-text columns are skipped automatically)
 crosstab_banner(podracing_survey)
 
-# 2. A labelled bar chart in one pipe -- orientation, wrapping and order
+# 2. A labelled bar chart in one pipe -- orientation, wrapping, and order
 #    are chosen automatically (here: many long driver names -> horizontal bars)
 calc_percentage(podracing_survey, fav_driver) %>%
   plot_bars()
@@ -159,7 +159,7 @@ The front page is the tour. The details live in their own articles:
 | [How to make a crosstab or banner table](https://mashud37.github.io/ezr-research/ezr-survey/articles/banner-tables.html) | The client's working table: cell types, weighting, automatic variable choice, checkpointed runs |
 | [How to clean country names and convert currencies](https://mashud37.github.io/ezr-research/ezr-survey/articles/countries-and-currency.html) | Free-text country columns, ISO 3166-1 in and out, converting money people answered in their own currency |
 | [How to make a PowerPoint deck from survey results](https://mashud37.github.io/ezr-research/ezr-survey/articles/powerpoint-decks.html) | One-call decks, slide-at-a-time decks, your org template, Google Slides |
-| [How to write a survey report with Quarto](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.html) | A report you edit and re-render each wave, in html, pdf, docx or pptx |
+| [How to write a survey report with Quarto](https://mashud37.github.io/ezr-research/ezr-survey/articles/quarto-reports.html) | A report you edit and re-render each wave, in html, pdf, docx, or pptx |
 
 ## License
 

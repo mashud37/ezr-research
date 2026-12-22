@@ -110,7 +110,7 @@ export_questions <- function(data, sel_cols, auto) {
 #' @param chart Include the chart beneath each table. Default `TRUE`.
 #' @param sort Level ordering for categorical tables, passed to
 #'   [calc_percentage()]: `"none"` (default, respecting any registered order),
-#'   `"desc"` or `"asc"`. The chart always auto-lays-out its bars.
+#'   `"desc"`, or `"asc"`. The chart always auto-lays-out its bars.
 #' @param digits Decimal places for percentages. Default `0`.
 #' @param weights Survey weighting, passed to the table and chart helpers (see
 #'   [calc_percentage()]). `NULL` (default) uses the session scheme if set.

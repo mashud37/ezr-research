@@ -63,12 +63,12 @@ typefaces. \code{brand_font_minor} becomes the default \code{base_family} of
 brand fonts (default \code{TRUE}).}
 \item{\code{brand_template_pptx}, \code{brand_template_docx}}{Paths to the brand
 PowerPoint / Word template used as the default reference document by
-\code{\link[=report_new]{report_new()}}, \code{\link[=report_deck]{report_deck()}} and \code{\link[=scaffold_report]{scaffold_report()}}. These are
+\code{\link[=report_new]{report_new()}}, \code{\link[=report_deck]{report_deck()}}, and \code{\link[=scaffold_report]{scaffold_report()}}. These are
 machine-specific absolute paths -- if you persist them, prefer the
 project-level \code{.ezrsurvey.yml} profile over the user-level one.}
 \item{\code{progress}}{Whether the slow helpers report which item they are on.
 \code{"auto"} (default) reports in an interactive session and stays silent in
-scripts, vignettes and \verb{R CMD check}; \code{TRUE} or \code{FALSE} force it either
+scripts, vignettes, and \verb{R CMD check}; \code{TRUE} or \code{FALSE} force it either
 way. See \code{\link[=crosstab_banner]{crosstab_banner()}}.}
 \item{\code{confirm}}{Whether a call that picks its own variables shows the
 selection and waits for a yes before a long run. \code{"auto"} (default) asks

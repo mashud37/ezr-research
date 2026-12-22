@@ -29,7 +29,7 @@ exchange rates. By default it uses the bundled \link{currency_rates} snapshot
 (units per US dollar); pass your own \code{rates} for up-to-date or custom figures.
 Because rates share the USD base, any pair is converted as a cross-rate
 through USD automatically (e.g. EUR to CNY goes EUR -> USD -> CNY in one call).
-\code{amount}, \code{from} and \code{to} are vectorised and recycled, so you can convert a
+\code{amount}, \code{from}, and \code{to} are vectorised and recycled, so you can convert a
 whole column with per-row source currencies at once.
 }
 \details{

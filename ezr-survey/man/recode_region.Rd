@@ -24,7 +24,7 @@ A character vector of regions (or subregions), \code{NA} where unmatched.
 Vectorised lookup from country name to world \code{region} or finer \code{subregion},
 using the bundled \link{country_region} table. Matching is case-insensitive and
 whitespace-tolerant, and understands the spellings people type as well as
-ISO 3166-1 alpha-2 and alpha-3 codes, so \code{"USA"}, \code{"U.S."}, \code{"us"} and
+ISO 3166-1 alpha-2 and alpha-3 codes, so \code{"USA"}, \code{"U.S."}, \code{"us"}, and
 \code{"United States"} all resolve alike; blanks and non-answers (see
 \code{\link[=na_blank]{na_blank()}}) become \code{NA}, and unmatched countries become \code{NA} with a
 one-line warning so spelling mismatches are easy to spot.
@@ -33,7 +33,7 @@ one-line warning so spelling mismatches are easy to spot.
 A country column that people typed themselves is rarely tidy: in one real
 open salary survey, nine thousand respondents wrote "United States" and
 eight thousand wrote "USA". So the name is folded down before it is looked
-up -- case, stray punctuation, accents and a leading "the" are all dropped
+up -- case, stray punctuation, accents, and a leading "the" are all dropped
 -- and then tried against the bundled \link{country_region} table (182
 countries), then against a table of the spellings people actually use.
 That table carries endonyms (\code{"Deutschland"}, \code{"Brasil"}), the constituent

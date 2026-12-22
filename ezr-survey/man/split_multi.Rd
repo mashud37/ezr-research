@@ -13,7 +13,7 @@ used.}
 \item{column}{The packed column (unquoted).}
 
 \item{split}{The delimiter between answers inside a cell. \code{"auto"} (default)
-detects \code{";"}, \code{"|"} or \code{","}, in that order. Pass a string to force one.}
+detects \code{";"}, \code{"|"}, or \code{","}, in that order. Pass a string to force one.}
 
 \item{prefix}{Prefix for the new column names. Defaults to the column's own
 name followed by an underscore, e.g. \code{motivations_}.}
@@ -26,11 +26,11 @@ not, ordered most-chosen first. The packed column is kept.
 \description{
 Turns the single cell a spreadsheet export gives a "tick all that apply"
 question (\code{"Speed; Drivers; Betting"}) into the one-column-per-option layout
-the rest of the package expects, so \code{\link[=calc_percentage_multi]{calc_percentage_multi()}}, \code{\link[=crosstab]{crosstab()}}
+the rest of the package expects, so \code{\link[=calc_percentage_multi]{calc_percentage_multi()}}, \code{\link[=crosstab]{crosstab()}},
 and the plots all work on it.
 }
 \details{
-Google Forms, Google Sheets and most survey platforms export a multi-select
+Google Forms, Google Sheets, and most survey platforms export a multi-select
 question as one cell per respondent holding every answer they ticked, joined
 by a delimiter. That shape cannot be counted directly, because a respondent
 who ticked three options is one row, not three. This function unpacks it into

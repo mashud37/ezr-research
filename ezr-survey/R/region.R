@@ -206,7 +206,7 @@ canonical_country <- function(raw) {
 #' Vectorised lookup from country name to world `region` or finer `subregion`,
 #' using the bundled [country_region] table. Matching is case-insensitive and
 #' whitespace-tolerant, and understands the spellings people type as well as
-#' ISO 3166-1 alpha-2 and alpha-3 codes, so `"USA"`, `"U.S."`, `"us"` and
+#' ISO 3166-1 alpha-2 and alpha-3 codes, so `"USA"`, `"U.S."`, `"us"`, and
 #' `"United States"` all resolve alike; blanks and non-answers (see
 #' [na_blank()]) become `NA`, and unmatched countries become `NA` with a
 #' one-line warning so spelling mismatches are easy to spot.
@@ -222,7 +222,7 @@ canonical_country <- function(raw) {
 #' A country column that people typed themselves is rarely tidy: in one real
 #' open salary survey, nine thousand respondents wrote "United States" and
 #' eight thousand wrote "USA". So the name is folded down before it is looked
-#' up -- case, stray punctuation, accents and a leading "the" are all dropped
+#' up -- case, stray punctuation, accents, and a leading "the" are all dropped
 #' -- and then tried against the bundled [country_region] table (182
 #' countries), then against a table of the spellings people actually use.
 #' That table carries endonyms (`"Deutschland"`, `"Brasil"`), the constituent
@@ -309,7 +309,7 @@ recode_subregion <- function(x, quiet = FALSE) {
 #' This is the data-frame-friendly form of [recode_region()]: point it at an
 #' existing country column and it appends a `region` column (named via
 #' `region_to`) and, optionally, a `subregion`. Handy right after [read_folder()]
-#' to enrich raw exports before grouping by region. The lookup, matching and
+#' to enrich raw exports before grouping by region. The lookup, matching, and
 #' unmatched-country warning behave exactly as in [recode_region()].
 #'
 #' @family recode

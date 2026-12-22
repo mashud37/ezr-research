@@ -5,7 +5,7 @@
 \alias{has_dataset}
 \alias{clear_dataset}
 \alias{dataset_vars}
-\title{Get, check or clear the default dataset}
+\title{Get, check, or clear the default dataset}
 \usage{
 get_dataset()
 

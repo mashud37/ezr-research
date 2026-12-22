@@ -126,7 +126,7 @@ crosstab_long <- function(data, x_name, y_name, cell, value_name, fn, digits,
 #' @param x Row variable (unquoted).
 #' @param y Column variable (unquoted).
 #' @param cell What to put in each cell when `value` is not given: `"count"`
-#'   (default), `"row_pct"`, `"col_pct"` or `"total_pct"`.
+#'   (default), `"row_pct"`, `"col_pct"`, or `"total_pct"`.
 #' @param value Optional numeric column (unquoted) to aggregate per cell instead
 #'   of counting.
 #' @param fn Aggregation function used with `value`. Default [mean()].

@@ -38,7 +38,7 @@ chart is always the ungrouped distribution.}
 
 \item{sort}{Level ordering for categorical tables, passed to
 \code{\link[=calc_percentage]{calc_percentage()}}: \code{"none"} (default, respecting any registered order),
-\code{"desc"} or \code{"asc"}. The chart always auto-lays-out its bars.}
+\code{"desc"}, or \code{"asc"}. The chart always auto-lays-out its bars.}
 
 \item{digits}{Decimal places for percentages. Default \code{0}.}
 

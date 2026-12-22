@@ -21,8 +21,8 @@ A character vector the same length as \code{x}, with any value matching
 }
 \description{
 Removes specific answer values -- typically catch-all or uninformative options
-such as "Other", "Don't know" or "Not applicable" -- by turning them into
-\code{NA}, so they fall out of counts, percentages and charts and the remaining
+such as "Other", "Don't know", or "Not applicable" -- by turning them into
+\code{NA}, so they fall out of counts, percentages, and charts and the remaining
 percentages re-base on the answers you keep. The companion to \code{\link[=na_blank]{na_blank()}}
 (which targets blanks and standard non-answers): use \code{drop_items()} for the
 substantive categories you simply do not want to show.

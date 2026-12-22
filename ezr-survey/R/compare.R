@@ -9,7 +9,7 @@
 #' @param by Name of the key column to join on. Default `"feature"`.
 #' @param value Name of the metric column to compare. Default `"performance"`.
 #'
-#' @return A [tibble][tibble::tibble] with the key column, `previous`, `current`
+#' @return A [tibble][tibble::tibble] with the key column, `previous`, `current`,
 #'   and `difference` (`current - previous`).
 #'
 #' @details

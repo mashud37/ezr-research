@@ -60,7 +60,7 @@ kept. Raise it to widen the choice, at the cost of time and memory.}
 restored afterwards).}
 }
 \value{
-A \link[tibble:tibble]{tibble} with \code{source}, \code{comment}, \code{length} and the
+A \link[tibble:tibble]{tibble} with \code{source}, \code{comment}, \code{length}, and the
 \code{info} score, ordered by selection.
 }
 \description{

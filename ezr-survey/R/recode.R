@@ -45,8 +45,8 @@ na_blank <- function(x, also = ezrsurvey_default("na_answers"), trim = TRUE) {
 #' Drop unwanted answer categories from a question
 #'
 #' Removes specific answer values -- typically catch-all or uninformative options
-#' such as "Other", "Don't know" or "Not applicable" -- by turning them into
-#' `NA`, so they fall out of counts, percentages and charts and the remaining
+#' such as "Other", "Don't know", or "Not applicable" -- by turning them into
+#' `NA`, so they fall out of counts, percentages, and charts and the remaining
 #' percentages re-base on the answers you keep. The companion to [na_blank()]
 #' (which targets blanks and standard non-answers): use `drop_items()` for the
 #' substantive categories you simply do not want to show.
@@ -304,7 +304,7 @@ recode_likert <- function(x,
 #' Classify Net Promoter Score answers into groups
 #'
 #' Collapses an 0-10 "how likely to recommend" question into the three standard
-#' NPS groups: detractors (0-6), passives (7-8) and promoters (9-10).
+#' NPS groups: detractors (0-6), passives (7-8), and promoters (9-10).
 #'
 #' @param x A numeric vector of 0-10 ratings (character input is coerced).
 #' @param labels If `FALSE` (default) returns the signed integer coding
@@ -383,14 +383,14 @@ unpack_answers <- function(values, delim) {
 #'
 #' Turns the single cell a spreadsheet export gives a "tick all that apply"
 #' question (`"Speed; Drivers; Betting"`) into the one-column-per-option layout
-#' the rest of the package expects, so [calc_percentage_multi()], [crosstab()]
+#' the rest of the package expects, so [calc_percentage_multi()], [crosstab()],
 #' and the plots all work on it.
 #'
 #' @param data A data frame. If omitted, the session default ([use_dataset()]) is
 #'   used.
 #' @param column The packed column (unquoted).
 #' @param split The delimiter between answers inside a cell. `"auto"` (default)
-#'   detects `";"`, `"|"` or `","`, in that order. Pass a string to force one.
+#'   detects `";"`, `"|"`, or `","`, in that order. Pass a string to force one.
 #' @param prefix Prefix for the new column names. Defaults to the column's own
 #'   name followed by an underscore, e.g. `motivations_`.
 #'
@@ -399,7 +399,7 @@ unpack_answers <- function(values, delim) {
 #'   not, ordered most-chosen first. The packed column is kept.
 #'
 #' @details
-#' Google Forms, Google Sheets and most survey platforms export a multi-select
+#' Google Forms, Google Sheets, and most survey platforms export a multi-select
 #' question as one cell per respondent holding every answer they ticked, joined
 #' by a delimiter. That shape cannot be counted directly, because a respondent
 #' who ticked three options is one row, not three. This function unpacks it into

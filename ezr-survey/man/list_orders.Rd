@@ -7,7 +7,7 @@
 list_orders()
 }
 \value{
-A \link[tibble:tibble]{tibble} with \code{name}, \code{n_levels}, \code{vars} and
+A \link[tibble:tibble]{tibble} with \code{name}, \code{n_levels}, \code{vars}, and
 \code{prefixes} (the last two comma-joined).
 }
 \description{

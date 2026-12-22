@@ -10,7 +10,7 @@ generation_scheme(scheme = c("pew"))
 \item{scheme}{Scheme name. Currently \code{"pew"}.}
 }
 \value{
-A \link[tibble:tibble]{tibble} with \code{label}, \code{from} (first birth year) and
+A \link[tibble:tibble]{tibble} with \code{label}, \code{from} (first birth year), and
 \code{to} (last birth year; \code{Inf} for the open-ended youngest cohort).
 }
 \description{
@@ -21,7 +21,7 @@ Pew Research Center cohort definitions.
 \details{
 The \code{"pew"} scheme uses the Pew Research Center boundaries: Silent (1928--45),
 Baby Boomer (1946--64), Gen X (1965--80), Millennial (1981--96), Gen Z
-(1997--2012) and Gen Alpha (2013+). To use different cut-offs, build your own
+(1997--2012), and Gen Alpha (2013+). To use different cut-offs, build your own
 tibble with \code{from} and \code{label} columns and pass it to \code{\link[=recode_generation]{recode_generation()}}'s
 \code{scheme} argument.
 }

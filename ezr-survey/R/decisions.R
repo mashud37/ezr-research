@@ -37,7 +37,7 @@ infer_panel_range <- function(plot, axis) {
 #'
 #' @param plot A ggplot object.
 #' @param bands A band specification: a data frame (or one of [bands_rating_3()],
-#'   [bands_rating_5()], [bands_nps()]) with columns `from`, `to`, `label` and
+#'   [bands_rating_5()], [bands_nps()]) with columns `from`, `to`, `label`, and
 #'   optionally `colour`.
 #' @param axis Which axis the bands run along: `"x"` (default) or `"y"`.
 #' @param at Position on the *opposite* axis at which to draw the marker line and
@@ -58,7 +58,7 @@ infer_panel_range <- function(plot, axis) {
 #' Bands turn a chart into a decision aid: a thin coloured marker line runs along
 #' one axis for each band, with a bold centred label, so a reader instantly sees
 #' where "good" and "bad" lie. Supply a band spec (a data frame with `from`,
-#' `to`, `label` and optional `colour`, or one of the [bands_rating_3()]
+#' `to`, `label`, and optional `colour`, or one of the [bands_rating_3()]
 #' presets), the `axis` the bands run along, and `at` -- the position on the
 #' opposite axis for the marker line (usually the top of the panel; inferred from
 #' the plot when omitted).
@@ -209,7 +209,7 @@ band_label <- function(x, bands) bands$label[band_index(x, bands)]
 #'   a band entirely outside them is dropped, so a preset can be reused on a
 #'   chart that shows only part of the scale.
 #'
-#' @return A [tibble][tibble::tibble] with `from`, `to`, `label` and `colour`.
+#' @return A [tibble][tibble::tibble] with `from`, `to`, `label`, and `colour`.
 #' @family decisions
 #'
 #' @details

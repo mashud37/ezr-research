@@ -6,16 +6,16 @@
 #' survey-shaped). A latent enjoyment drives correlated attribute ratings and the
 #' recommend score, the demographics use international-standard categories
 #' (ISO/IEC 5218 sex, ISCED education, ILO labour-force status, ISIC sectors,
-#' ISO 3166 countries), and the multi-select, sponsor and open-text columns mirror
+#' ISO 3166 countries), and the multi-select, sponsor, and open-text columns mirror
 #' the shapes the helpers consume. The open-text comments deliberately name many
-#' drivers, places and races, so they exercise the text / NER helpers. Blanks and
+#' drivers, places, and races, so they exercise the text / NER helpers. Blanks and
 #' "Prefer not to answer" responses are sprinkled in so cleaning helpers have
 #' something to do.
 #'
 #' @format A [tibble][tibble::tibble] with 1,000 rows and 32 columns:
 #' \describe{
 #'   \item{respondent_id}{Unique respondent id (character).}
-#'   \item{collector}{Survey source: email, panel, socials or in_app.}
+#'   \item{collector}{Survey source: email, panel, socials, or in_app.}
 #'   \item{demo_age}{Age in years (integer, 16-70).}
 #'   \item{demo_gender}{Sex/gender: Male, Female, Non-binary (ISO/IEC 5218,
 #'     extended), some blank / "Prefer not to answer".}
@@ -74,7 +74,7 @@
 #'   \item{occupation}{Period occupation (Clerk, Domestic servant, ...).}
 #'   \item{household_size}{Number in the household (integer).}
 #'   \item{weekly_spend}{Weekly spend at the emporium, in shillings (numeric).}
-#'   \item{payment}{How they pay: Cash, On account or Barter.}
+#'   \item{payment}{How they pay: Cash, On account, or Barter.}
 #'   \item{transport}{How they travel to the shop (On foot, Horse and cart, ...).}
 #'   \item{visit_frequency}{How often they visit (Never .. Always).}
 #'   \item{recommend}{0-10 "would recommend to a neighbour" rating (integer).}

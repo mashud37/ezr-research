@@ -21,7 +21,7 @@ diagnose(
 \code{starts_with("ratings_")}, \code{demo_gender}).}
 
 \item{type}{Force the estimate type: \code{"auto"} (default, detect per column),
-\code{"mean"} or \code{"prop"}.}
+\code{"mean"}, or \code{"prop"}.}
 
 \item{by}{Optional grouping column(s); diagnostics are computed within group.}
 
@@ -37,7 +37,7 @@ scheme or the name of a weight column.}
 \value{
 A \link[tibble:tibble]{tibble} with one row per column (per group), with
 columns \code{variable}, \code{type}, \code{unit}, \code{n}, \code{n_eff}, \code{estimate}, \code{se}, \code{rse},
-\code{moe} and \code{precision}. \code{n_eff} is the effective sample size, equal to \code{n}
+\code{moe}, and \code{precision}. \code{n_eff} is the effective sample size, equal to \code{n}
 without weights. For \code{type == "mean"}, \code{unit} is \code{"points"}; for proportions it
 is \code{"ppt"} (percentage points) and \code{estimate} is a percentage.
 }
@@ -45,7 +45,7 @@ is \code{"ppt"} (percentage points) and \code{estimate} is a percentage.
 The headline diagnostics wrapper: for each selected column it auto-detects
 whether it is a point estimate (numeric, e.g. a 1-5 rating) or a proportion
 (categorical), and returns a tidy table of sample size, estimate, standard
-error, relative standard error and margin of error -- i.e. the whole appendix
+error, relative standard error, and margin of error -- i.e. the whole appendix
 "Data info" block as one call.
 }
 \details{

@@ -23,7 +23,7 @@ report_slide(
 
 \item{layout, master}{Passed to \code{\link[=report_add_slide]{report_add_slide()}}; \code{NULL} auto-selects.}
 
-\item{...}{Passed on to \code{\link[=report_add_plot]{report_add_plot()}}, \code{\link[=report_add_table]{report_add_table()}} or
+\item{...}{Passed on to \code{\link[=report_add_plot]{report_add_plot()}}, \code{\link[=report_add_table]{report_add_table()}}, or
 \code{\link[=report_add_text]{report_add_text()}} depending on \code{content}.}
 }
 \value{

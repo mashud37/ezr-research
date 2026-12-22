@@ -23,7 +23,7 @@ registered by \code{\link[=use_brand]{use_brand()}}, falling back to one of the 
 \item{style}{Which built-in template to fall back on when no \code{template} and
 no brand template are set. \code{"elevated"} (default) is the styled deck: a
 navy/gold identity with a full-bleed navy cover, full-bleed navy section
-dividers, a navy title over one slim rule on every content slide and slide
+dividers, a navy title over one slim rule on every content slide, and slide
 numbers in the corner. \code{"plain"} is the same widescreen deck with the same
 palette but no decoration -- plain white slides. Ignored when a template is
 supplied.}

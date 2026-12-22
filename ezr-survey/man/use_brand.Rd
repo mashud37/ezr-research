@@ -30,7 +30,7 @@ Reads the colour and font theme out of your organisation's \code{.pptx} / \code{
 template and makes it the session default for everything ezrsurvey produces:
 charts pick up the brand accent colours and body font, and the template file
 itself becomes the default reference document for \code{\link[=report_new]{report_new()}},
-\code{\link[=report_deck]{report_deck()}} and \code{\link[=scaffold_report]{scaffold_report()}}. One call, and analysis output is
+\code{\link[=report_deck]{report_deck()}}, and \code{\link[=scaffold_report]{scaffold_report()}}. One call, and analysis output is
 on-brand.
 }
 \details{

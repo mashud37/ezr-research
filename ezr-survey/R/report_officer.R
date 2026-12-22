@@ -256,7 +256,7 @@ report_layouts <- function(template = NULL, style = c("elevated", "plain")) {
 #' @param style Which built-in template to fall back on when no `template` and
 #'   no brand template are set. `"elevated"` (default) is the styled deck: a
 #'   navy/gold identity with a full-bleed navy cover, full-bleed navy section
-#'   dividers, a navy title over one slim rule on every content slide and slide
+#'   dividers, a navy title over one slim rule on every content slide, and slide
 #'   numbers in the corner. `"plain"` is the same widescreen deck with the same
 #'   palette but no decoration -- plain white slides. Ignored when a template is
 #'   supplied.
@@ -537,7 +537,7 @@ report_add_text <- function(doc, text, ...) {
 #' @param content A ggplot, a data frame / tibble, or a character vector. `NULL`
 #'   (default) adds an empty titled slide.
 #' @param layout,master Passed to [report_add_slide()]; `NULL` auto-selects.
-#' @param ... Passed on to [report_add_plot()], [report_add_table()] or
+#' @param ... Passed on to [report_add_plot()], [report_add_table()], or
 #'   [report_add_text()] depending on `content`.
 #'
 #' @return The updated document.

@@ -148,7 +148,7 @@ use_dataset <- function(data) {
   invisible(data)
 }
 
-#' Get, check or clear the default dataset
+#' Get, check, or clear the default dataset
 #'
 #' Companions to [use_dataset()] for inspecting and resetting the session's
 #' default dataset.

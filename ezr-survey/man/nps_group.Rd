@@ -19,7 +19,7 @@ length as \code{x}. Out-of-range or missing values become \code{NA}.
 }
 \description{
 Collapses an 0-10 "how likely to recommend" question into the three standard
-NPS groups: detractors (0-6), passives (7-8) and promoters (9-10).
+NPS groups: detractors (0-6), passives (7-8), and promoters (9-10).
 }
 \details{
 The signed \code{-1/0/1} coding is deliberate: the mean of it, times 100, is

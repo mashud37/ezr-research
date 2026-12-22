@@ -2,7 +2,7 @@
 title: "How to weight survey data to population targets in R"
 description: >
   Weight survey data to known population shares in R by raking (rim weighting)
-  with one call of ezrsurvey, so that every later percentage, mean and Net
+  with one call of ezrsurvey, so that every later percentage, mean, and Net
   Promoter Score is weighted, and read what the weighting costs in precision.
 ---
 

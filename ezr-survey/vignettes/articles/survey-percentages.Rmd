@@ -2,7 +2,7 @@
 title: "How to calculate percentages for a survey question in R"
 description: >
   Turn the answers to a survey question into counts and percentages in R with
-  one line of ezrsurvey, then sort, group, re-base and check the result.
+  one line of ezrsurvey, then sort, group, re-base, and check the result.
 ---
 
 ```{r, include = FALSE}

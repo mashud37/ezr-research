@@ -96,12 +96,12 @@ ezrsurvey_default <- function(name) {
 #'     brand fonts (default `TRUE`).}
 #'   \item{`brand_template_pptx`, `brand_template_docx`}{Paths to the brand
 #'     PowerPoint / Word template used as the default reference document by
-#'     [report_new()], [report_deck()] and [scaffold_report()]. These are
+#'     [report_new()], [report_deck()], and [scaffold_report()]. These are
 #'     machine-specific absolute paths -- if you persist them, prefer the
 #'     project-level `.ezrsurvey.yml` profile over the user-level one.}
 #'   \item{`progress`}{Whether the slow helpers report which item they are on.
 #'     `"auto"` (default) reports in an interactive session and stays silent in
-#'     scripts, vignettes and `R CMD check`; `TRUE` or `FALSE` force it either
+#'     scripts, vignettes, and `R CMD check`; `TRUE` or `FALSE` force it either
 #'     way. See [crosstab_banner()].}
 #'   \item{`confirm`}{Whether a call that picks its own variables shows the
 #'     selection and waits for a yes before a long run. `"auto"` (default) asks

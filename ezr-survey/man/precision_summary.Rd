@@ -23,7 +23,7 @@ scheme or the name of a weight column.}
 }
 \value{
 An object of class \code{ezrsurvey_precision} (a list with \code{n}, the
-per-variable \code{table}, \code{overall_rse}, \code{rating} and the \code{bullets}). Printing it
+per-variable \code{table}, \code{overall_rse}, \code{rating}, and the \code{bullets}). Printing it
 shows the bullet points.
 }
 \description{

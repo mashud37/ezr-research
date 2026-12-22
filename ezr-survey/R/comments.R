@@ -80,7 +80,7 @@ prep_comments <- function(data, cols, min_chars, max_chars, exclude,
 #' @param seed Optional integer for reproducible sampling (the RNG state is
 #'   restored afterwards).
 #'
-#' @return A [tibble][tibble::tibble] with `source`, `comment` and `length`,
+#' @return A [tibble][tibble::tibble] with `source`, `comment`, and `length`,
 #'   plus the `by` column when one is given.
 #'
 #' @details
@@ -229,7 +229,7 @@ select_diverse <- function(tfidf, info, n, lambda) {
 #' @param seed Optional integer for reproducible sampling (the RNG state is
 #'   restored afterwards).
 #'
-#' @return A [tibble][tibble::tibble] with `source`, `comment`, `length` and the
+#' @return A [tibble][tibble::tibble] with `source`, `comment`, `length`, and the
 #'   `info` score, ordered by selection.
 #' @family comments
 #' @seealso [sample_comments()], [plot_quotes_tree()].

@@ -16,7 +16,7 @@ A \link[tibble:tibble]{tibble} with 800 rows and 25 columns:
 \item{occupation}{Period occupation (Clerk, Domestic servant, ...).}
 \item{household_size}{Number in the household (integer).}
 \item{weekly_spend}{Weekly spend at the emporium, in shillings (numeric).}
-\item{payment}{How they pay: Cash, On account or Barter.}
+\item{payment}{How they pay: Cash, On account, or Barter.}
 \item{transport}{How they travel to the shop (On foot, Horse and cart, ...).}
 \item{visit_frequency}{How often they visit (Never .. Always).}
 \item{recommend}{0-10 "would recommend to a neighbour" rating (integer).}

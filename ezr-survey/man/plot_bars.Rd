@@ -29,12 +29,12 @@ non-\code{n}, non-value column is used.}
 
 \item{value}{Value column (unquoted). Defaults to \code{pct}.}
 
-\item{orientation}{\code{"auto"} (default), \code{"cols"} (vertical) or \code{"bars"}
+\item{orientation}{\code{"auto"} (default), \code{"cols"} (vertical), or \code{"bars"}
 (horizontal). \code{"auto"} picks horizontal bars when there are more than
 \code{bar_cols_max_items} items or a label longer than \code{bar_cols_max_label}
 characters (see \code{\link[=ezrsurvey_options]{ezrsurvey_options()}}).}
 
-\item{sort}{\code{"auto"} (default), \code{"none"}, \code{"asc"} or \code{"desc"}. \code{"auto"} orders
+\item{sort}{\code{"auto"} (default), \code{"none"}, \code{"asc"}, or \code{"desc"}. \code{"auto"} orders
 bars by value so the longest is on top (bars) or on the left (cols), but
 leaves an intentional ordinal scale (an ordered factor, e.g. from a
 registered order) untouched.}

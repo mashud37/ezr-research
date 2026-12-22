@@ -37,7 +37,7 @@ announce_output_dir <- function(folder) {
   invisible(NULL)
 }
 
-#' Quick-save a plot to PNG, SVG or PDF
+#' Quick-save a plot to PNG, SVG, or PDF
 #'
 #' A thin, pipe-friendly wrapper around [ggplot2::ggsave()] that picks the device
 #' from the file extension and uses presentation-friendly defaults (transparent
@@ -88,7 +88,7 @@ save_plot <- function(plot, path, width = 8, height = 4.5, dpi = 300,
   invisible(plot)
 }
 
-#' Quick-save a table to CSV, TSV or XLSX
+#' Quick-save a table to CSV, TSV, or XLSX
 #'
 #' A pipe-friendly one-liner for dropping a summary table to disk. The format is
 #' taken from the file extension. For `.xlsx`, pass a single data frame for one

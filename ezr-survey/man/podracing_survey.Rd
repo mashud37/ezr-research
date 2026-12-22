@@ -8,7 +8,7 @@
 A \link[tibble:tibble]{tibble} with 1,000 rows and 32 columns:
 \describe{
 \item{respondent_id}{Unique respondent id (character).}
-\item{collector}{Survey source: email, panel, socials or in_app.}
+\item{collector}{Survey source: email, panel, socials, or in_app.}
 \item{demo_age}{Age in years (integer, 16-70).}
 \item{demo_gender}{Sex/gender: Male, Female, Non-binary (ISO/IEC 5218,
 extended), some blank / "Prefer not to answer".}
@@ -51,9 +51,9 @@ examples and tests (the package's literal answer to \code{starwars}, but
 survey-shaped). A latent enjoyment drives correlated attribute ratings and the
 recommend score, the demographics use international-standard categories
 (ISO/IEC 5218 sex, ISCED education, ILO labour-force status, ISIC sectors,
-ISO 3166 countries), and the multi-select, sponsor and open-text columns mirror
+ISO 3166 countries), and the multi-select, sponsor, and open-text columns mirror
 the shapes the helpers consume. The open-text comments deliberately name many
-drivers, places and races, so they exercise the text / NER helpers. Blanks and
+drivers, places, and races, so they exercise the text / NER helpers. Blanks and
 "Prefer not to answer" responses are sprinkled in so cleaning helpers have
 something to do.
 }

@@ -126,7 +126,7 @@ order_factor <- function(df, key, sort = c("none", "desc", "asc"),
 #'   group so they sum to ~100 per group. Pass one bare name (`by = year`) or
 #'   several with `c()` (`by = c(year, game)`).
 #' @param sort Level ordering of `column`: `"none"` (default, data order),
-#'   `"desc"` (largest percentage first) or `"asc"`.
+#'   `"desc"` (largest percentage first), or `"asc"`.
 #' @param levels Optional character vector giving an explicit level order for
 #'   `column` (the "custom" ordering mode). Overrides `sort`. If omitted and
 #'   `sort = "none"`, a registered order for this variable is applied
@@ -148,7 +148,7 @@ order_factor <- function(df, key, sort = c("none", "desc", "asc"),
 #'   this call. When weighting is active a `wpct` column (weighted percentage) is
 #'   added beside `n` and `pct`.
 #'
-#' @return A [tibble][tibble::tibble] with `column`, `n` and `pct` (and `wpct`
+#' @return A [tibble][tibble::tibble] with `column`, `n`, and `pct` (and `wpct`
 #'   when weighting is active) in long form, or one row per group with an answer
 #'   column each (wide form).
 #'
@@ -274,7 +274,7 @@ calc_percentage <- function(data = NULL, column, by = NULL,
 #' @param clean_names If `TRUE` (default), tidy the option labels by stripping
 #'   `prefix` and un-mangling exporter artefacts (`"A...B"` -> `"A / B"`).
 #' @param split How to handle a question that arrives packed into a single cell
-#'   per respondent (`"Speed; Drivers"`). `"auto"` (default) detects `";"`, `"|"`
+#'   per respondent (`"Speed; Drivers"`). `"auto"` (default) detects `";"`, `"|"`,
 #'   or `","` and splits on it; pass a string to force a delimiter, or `FALSE`
 #'   never to split. Only ever applies when `prefix` selects exactly one column.
 #' @param weights Survey weighting for this call: `NULL` (default) uses the
@@ -283,7 +283,7 @@ calc_percentage <- function(data = NULL, column, by = NULL,
 #'   active a `wpct` column (weighted percentage) is added beside `n` and `pct`.
 #'
 #' @return A [tibble][tibble::tibble] with `option`, `n` (respondents choosing
-#'   it) and `pct` (and `wpct` when weighting is active).
+#'   it), and `pct` (and `wpct` when weighting is active).
 #'
 #' @details
 #' The crucial difference from [calc_percentage()] is the denominator: it is the
@@ -437,11 +437,11 @@ calc_percentage_multi <- function(data = NULL, prefix, id = NULL, by = NULL,
 #' @param na_rm Drop `NA` before summarising. Defaults to `TRUE`.
 #' @param weights Survey weighting: `NULL` (default) uses the session scheme from
 #'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
-#'   When weighting is active the `mean`, `median` and `sd` become their weighted
+#'   When weighting is active the `mean`, `median`, and `sd` become their weighted
 #'   versions (`n` stays the unweighted base).
 #'
 #' @return A [tibble][tibble::tibble] with `n` (non-missing count), `mean`,
-#'   `median` and `sd`, one row per group when `by` is supplied.
+#'   `median`, and `sd`, one row per group when `by` is supplied.
 #'
 #' @details
 #' The column is passed through [ensure_numeric()] first, so a text age column

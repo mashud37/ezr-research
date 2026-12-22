@@ -21,7 +21,7 @@ a band entirely outside them is dropped, so a preset can be reused on a
 chart that shows only part of the scale.}
 }
 \value{
-A \link[tibble:tibble]{tibble} with \code{from}, \code{to}, \code{label} and \code{colour}.
+A \link[tibble:tibble]{tibble} with \code{from}, \code{to}, \code{label}, and \code{colour}.
 }
 \description{
 Ready-made band specifications for \code{\link[=annotate_bands]{annotate_bands()}}.

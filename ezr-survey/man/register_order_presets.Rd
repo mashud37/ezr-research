@@ -15,7 +15,7 @@ sensible default variable names/prefixes, so common surveys work out of the
 box. Override any of them afterwards with \code{\link[=register_order]{register_order()}}.
 }
 \details{
-Registers: \code{likert_bad_good}, \code{likert_agree}, \code{frequency}, \code{likelihood} and
+Registers: \code{likert_bad_good}, \code{likert_agree}, \code{frequency}, \code{likelihood}, and
 \code{education_isced}.
 }
 \examples{

@@ -377,7 +377,7 @@ clear_checkpoints <- function() {
 #'   variable is used, giving a full variable-by-variable banner.
 #' @param max_levels When `rows` / `cols` are omitted, the largest number of
 #'   distinct answers a categorical variable may have to be used automatically
-#'   (default `20`). Bigger categorical variables, identifier columns and
+#'   (default `20`). Bigger categorical variables, identifier columns, and
 #'   free-text are skipped; numeric scales are always kept as stub rows, and
 #'   binary-encoded columns (an option label or blank) as banner groups.
 #' @param cell What each body cell holds: `"auto"` (default) uses column
@@ -399,7 +399,7 @@ clear_checkpoints <- function() {
 #' @param weights Survey weighting: `NULL` (default) uses the session scheme from
 #'   [set_weights()] if set; `FALSE` forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
 #'   When weighting is active the cells are weighted (weighted percentages,
-#'   counts, means and quartiles).
+#'   counts, means, and quartiles).
 #' @param long If `TRUE`, return the tidy long form (`variable`, `item`, `group`,
 #'   `group_item`, `value`) instead of the wide master table. Default `FALSE`.
 #' @param flextable If `TRUE`, return a [flextable][flextable::flextable] with the

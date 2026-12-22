@@ -9,7 +9,7 @@
 #' @param base_size Base font size in points. Defaults to `11`.
 #' @param base_family Base font family. `NULL` (default) uses the brand body
 #'   font when one is set and installed (see [use_brand()]), else `"sans"`.
-#' @param transparent If `TRUE`, make the plot, panel and legend backgrounds
+#' @param transparent If `TRUE`, make the plot, panel, and legend backgrounds
 #'   transparent (handy for slides). Defaults to `FALSE`.
 #'
 #' @return A [ggplot2::theme()] object to add to a plot with `+`.
@@ -133,7 +133,7 @@ theme_ezrsurvey_xy <- function(base_size = 11, base_family = NULL,
 
 #' Transparent-background theme fragment
 #'
-#' A small [ggplot2::theme()] fragment that makes the plot, panel and legend
+#' A small [ggplot2::theme()] fragment that makes the plot, panel, and legend
 #' backgrounds transparent. Add it to any theme for slide-friendly exports; the
 #' `transparent` argument of [theme_ezrsurvey()] applies it for you.
 #'

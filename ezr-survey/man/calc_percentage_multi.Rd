@@ -40,7 +40,7 @@ the \code{drop_answers} option. See \code{\link[=drop_items]{drop_items()}}.}
 \code{prefix} and un-mangling exporter artefacts (\code{"A...B"} -> \code{"A / B"}).}
 
 \item{split}{How to handle a question that arrives packed into a single cell
-per respondent (\code{"Speed; Drivers"}). \code{"auto"} (default) detects \code{";"}, \code{"|"}
+per respondent (\code{"Speed; Drivers"}). \code{"auto"} (default) detects \code{";"}, \code{"|"},
 or \code{","} and splits on it; pass a string to force a delimiter, or \code{FALSE}
 never to split. Only ever applies when \code{prefix} selects exactly one column.}
 
@@ -51,7 +51,7 @@ active a \code{wpct} column (weighted percentage) is added beside \code{n} and \
 }
 \value{
 A \link[tibble:tibble]{tibble} with \code{option}, \code{n} (respondents choosing
-it) and \code{pct} (and \code{wpct} when weighting is active).
+it), and \code{pct} (and \code{wpct} when weighting is active).
 }
 \description{
 Multi-select questions arrive as a block of columns sharing a prefix, each

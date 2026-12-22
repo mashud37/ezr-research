@@ -17,12 +17,12 @@ calc_summary(data = NULL, column, by = NULL, na_rm = TRUE, weights = NULL)
 
 \item{weights}{Survey weighting: \code{NULL} (default) uses the session scheme from
 \code{\link[=set_weights]{set_weights()}} if set; \code{FALSE} forces unweighted; or pass an ad-hoc scheme or the name of a weight column.
-When weighting is active the \code{mean}, \code{median} and \code{sd} become their weighted
+When weighting is active the \code{mean}, \code{median}, and \code{sd} become their weighted
 versions (\code{n} stays the unweighted base).}
 }
 \value{
 A \link[tibble:tibble]{tibble} with \code{n} (non-missing count), \code{mean},
-\code{median} and \code{sd}, one row per group when \code{by} is supplied.
+\code{median}, and \code{sd}, one row per group when \code{by} is supplied.
 }
 \description{
 The numeric counterpart to \code{\link[=calc_percentage]{calc_percentage()}}: a one-liner for the

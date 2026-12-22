@@ -32,7 +32,7 @@ automatically. Persist your orders in a profile with \code{\link[=save_ezrsurvey
 \details{
 An order links a set of \code{levels} to the columns it applies to, by exact name
 (\code{vars}) and/or by prefix (\code{prefixes}). Once registered, \code{\link[=calc_percentage]{calc_percentage()}},
-\code{\link[=calc_percentage_multi]{calc_percentage_multi()}} and \code{\link[=crosstab]{crosstab()}} look it up automatically (via
+\code{\link[=calc_percentage_multi]{calc_percentage_multi()}}, and \code{\link[=crosstab]{crosstab()}} look it up automatically (via
 \code{\link[=order_for]{order_for()}}) whenever you don't pass an explicit \code{levels}/\code{sort}, so a
 question always comes out in the right order without retyping it. Register
 interactively for the session, or store orders in a profile with

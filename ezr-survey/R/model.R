@@ -14,13 +14,13 @@
 #'
 #' @return A [tibble][tibble::tibble] with `n` (valid responses), `nps` (an
 #'   integer from -100 to 100), the three group shares (`pct_detractors`,
-#'   `pct_passives`, `pct_promoters`) and the counts behind them (`detractors`,
+#'   `pct_passives`, `pct_promoters`), and the counts behind them (`detractors`,
 #'   `passives`, `promoters`), one row per group when `by` is given. The shares
 #'   come first because they are what a report quotes.
 #'
 #' @details
 #' Respondents are bucketed by [nps_group()] into detractors (0--6), passives
-#' (7--8) and promoters (9--10); the score is the percentage of promoters minus
+#' (7--8), and promoters (9--10); the score is the percentage of promoters minus
 #' the percentage of detractors, which equals `100 * mean()` of the signed
 #' `-1/0/1` coding. Missing or out-of-range scores are dropped before the mean.
 #' Text answers are coerced with [ensure_numeric()]. Use [plot_nps()] for the
@@ -259,7 +259,7 @@ cut_perf_band <- function(performance) {
 #'   recoding.
 #'
 #' @return A [tibble][tibble::tibble] with `feature`, `importance`,
-#'   `performance` and `perf_class` (the performance band as a 1-5 factor, from
+#'   `performance`, and `perf_class` (the performance band as a 1-5 factor, from
 #'   its integer part so a 3.57 mean sits in band 3, used for colouring).
 #'
 #' @details
@@ -273,7 +273,7 @@ cut_perf_band <- function(performance) {
 #' factor by its integer part (a 3.57 mean is band 3, not 4) for colouring.
 #' Importance comes from [calc_importance()], so `method` chooses between
 #' relative weights (the default, requiring the suggested `rwa` package), a
-#' random forest and a plain correlation.
+#' random forest, and a plain correlation.
 #'
 #' @family modelling
 #' @seealso [calc_importance()], [plot_ipm()], [compare_values()].

@@ -70,7 +70,7 @@ parse_ooxml_theme <- function(xml_file) {
 #' template and makes it the session default for everything ezrsurvey produces:
 #' charts pick up the brand accent colours and body font, and the template file
 #' itself becomes the default reference document for [report_new()],
-#' [report_deck()] and [scaffold_report()]. One call, and analysis output is
+#' [report_deck()], and [scaffold_report()]. One call, and analysis output is
 #' on-brand.
 #'
 #' @param template Path to a `.pptx` or `.docx` file. Its OOXML theme (accent

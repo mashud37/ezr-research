@@ -21,7 +21,7 @@ theme_ezrsurvey_xy(base_size = 11, base_family = NULL, transparent = FALSE)
 \item{base_family}{Base font family. \code{NULL} (default) uses the brand body
 font when one is set and installed (see \code{\link[=use_brand]{use_brand()}}), else \code{"sans"}.}
 
-\item{transparent}{If \code{TRUE}, make the plot, panel and legend backgrounds
+\item{transparent}{If \code{TRUE}, make the plot, panel, and legend backgrounds
 transparent (handy for slides). Defaults to \code{FALSE}.}
 }
 \value{

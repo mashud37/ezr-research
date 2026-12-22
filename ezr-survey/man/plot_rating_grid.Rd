@@ -28,7 +28,7 @@ A ggplot object.
 The one-line form of \code{\link[=plot_stacked_rating]{plot_stacked_rating()}} for the common case: a block of
 columns sharing a prefix, each asking the same rating question about a
 different feature or brand. Tabulates the block, tidies the question names,
-numbers the answers by their position on the scale and stacks the result.
+numbers the answers by their position on the scale, and stacks the result.
 }
 \details{
 Answers are numbered by their position in \code{levels}, which is what orders the

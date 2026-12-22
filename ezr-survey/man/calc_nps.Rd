@@ -21,7 +21,7 @@ unweighted base).}
 \value{
 A \link[tibble:tibble]{tibble} with \code{n} (valid responses), \code{nps} (an
 integer from -100 to 100), the three group shares (\code{pct_detractors},
-\code{pct_passives}, \code{pct_promoters}) and the counts behind them (\code{detractors},
+\code{pct_passives}, \code{pct_promoters}), and the counts behind them (\code{detractors},
 \code{passives}, \code{promoters}), one row per group when \code{by} is given. The shares
 come first because they are what a report quotes.
 }
@@ -32,7 +32,7 @@ signed \code{-1/0/1} coding (see \code{\link[=nps_group]{nps_group()}}).
 }
 \details{
 Respondents are bucketed by \code{\link[=nps_group]{nps_group()}} into detractors (0--6), passives
-(7--8) and promoters (9--10); the score is the percentage of promoters minus
+(7--8), and promoters (9--10); the score is the percentage of promoters minus
 the percentage of detractors, which equals \code{100 * mean()} of the signed
 \code{-1/0/1} coding. Missing or out-of-range scores are dropped before the mean.
 Text answers are coerced with \code{\link[=ensure_numeric]{ensure_numeric()}}. Use \code{\link[=plot_nps]{plot_nps()}} for the

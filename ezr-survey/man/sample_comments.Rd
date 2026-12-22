@@ -44,7 +44,7 @@ result so a slide can filter on it.}
 restored afterwards).}
 }
 \value{
-A \link[tibble:tibble]{tibble} with \code{source}, \code{comment} and \code{length},
+A \link[tibble:tibble]{tibble} with \code{source}, \code{comment}, and \code{length},
 plus the \code{by} column when one is given.
 }
 \description{

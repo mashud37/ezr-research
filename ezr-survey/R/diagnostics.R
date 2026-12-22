@@ -223,7 +223,7 @@ diagnose_one <- function(x, type, z, w = NULL) {
 #' The headline diagnostics wrapper: for each selected column it auto-detects
 #' whether it is a point estimate (numeric, e.g. a 1-5 rating) or a proportion
 #' (categorical), and returns a tidy table of sample size, estimate, standard
-#' error, relative standard error and margin of error -- i.e. the whole appendix
+#' error, relative standard error, and margin of error -- i.e. the whole appendix
 #' "Data info" block as one call.
 #'
 #' For categorical columns the reported estimate is the **largest answer
@@ -234,7 +234,7 @@ diagnose_one <- function(x, type, z, w = NULL) {
 #' @param ... Columns to diagnose, using tidyselect (e.g.
 #'   `starts_with("ratings_")`, `demo_gender`).
 #' @param type Force the estimate type: `"auto"` (default, detect per column),
-#'   `"mean"` or `"prop"`.
+#'   `"mean"`, or `"prop"`.
 #' @param by Optional grouping column(s); diagnostics are computed within group.
 #' @param z Margin-of-error multiplier passed to [margin_of_error()]. Defaults
 #'   to `1.96` (95%).
@@ -245,7 +245,7 @@ diagnose_one <- function(x, type, z, w = NULL) {
 #'
 #' @return A [tibble][tibble::tibble] with one row per column (per group), with
 #'   columns `variable`, `type`, `unit`, `n`, `n_eff`, `estimate`, `se`, `rse`,
-#'   `moe` and `precision`. `n_eff` is the effective sample size, equal to `n`
+#'   `moe`, and `precision`. `n_eff` is the effective sample size, equal to `n`
 #'   without weights. For `type == "mean"`, `unit` is `"points"`; for proportions it
 #'   is `"ppt"` (percentage points) and `estimate` is a percentage.
 #'
@@ -351,7 +351,7 @@ is_categorical_like <- function(x) {
 #'   scheme or the name of a weight column.
 #'
 #' @return An object of class `ezrsurvey_precision` (a list with `n`, the
-#'   per-variable `table`, `overall_rse`, `rating` and the `bullets`). Printing it
+#'   per-variable `table`, `overall_rse`, `rating`, and the `bullets`). Printing it
 #'   shows the bullet points.
 #'
 #' @details

@@ -14,7 +14,7 @@ compare_values(current, previous, by = "feature", value = "performance")
 \item{value}{Name of the metric column to compare. Default \code{"performance"}.}
 }
 \value{
-A \link[tibble:tibble]{tibble} with the key column, \code{previous}, \code{current}
+A \link[tibble:tibble]{tibble} with the key column, \code{previous}, \code{current},
 and \code{difference} (\code{current - previous}).
 }
 \description{

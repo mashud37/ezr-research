@@ -26,7 +26,7 @@ crosstab(
 \item{y}{Column variable (unquoted).}
 
 \item{cell}{What to put in each cell when \code{value} is not given: \code{"count"}
-(default), \code{"row_pct"}, \code{"col_pct"} or \code{"total_pct"}.}
+(default), \code{"row_pct"}, \code{"col_pct"}, or \code{"total_pct"}.}
 
 \item{value}{Optional numeric column (unquoted) to aggregate per cell instead
 of counting.}

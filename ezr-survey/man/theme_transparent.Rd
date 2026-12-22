@@ -10,7 +10,7 @@ theme_transparent()
 A \code{\link[ggplot2:theme]{ggplot2::theme()}} object.
 }
 \description{
-A small \code{\link[ggplot2:theme]{ggplot2::theme()}} fragment that makes the plot, panel and legend
+A small \code{\link[ggplot2:theme]{ggplot2::theme()}} fragment that makes the plot, panel, and legend
 backgrounds transparent. Add it to any theme for slide-friendly exports; the
 \code{transparent} argument of \code{\link[=theme_ezrsurvey]{theme_ezrsurvey()}} applies it for you.
 }

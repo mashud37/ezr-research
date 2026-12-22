@@ -2,7 +2,7 @@
 % Please edit documentation in R/export.R
 \name{save_data}
 \alias{save_data}
-\title{Quick-save a table to CSV, TSV or XLSX}
+\title{Quick-save a table to CSV, TSV, or XLSX}
 \usage{
 save_data(data, path, na = "", ...)
 }

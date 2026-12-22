@@ -64,11 +64,11 @@ auto_bar_layout <- function(labels, n_items, orientation, is_ordinal, sort,
 #' @param label Category column (unquoted). If `NULL` (default), the first
 #'   non-`n`, non-value column is used.
 #' @param value Value column (unquoted). Defaults to `pct`.
-#' @param orientation `"auto"` (default), `"cols"` (vertical) or `"bars"`
+#' @param orientation `"auto"` (default), `"cols"` (vertical), or `"bars"`
 #'   (horizontal). `"auto"` picks horizontal bars when there are more than
 #'   `bar_cols_max_items` items or a label longer than `bar_cols_max_label`
 #'   characters (see [ezrsurvey_options()]).
-#' @param sort `"auto"` (default), `"none"`, `"asc"` or `"desc"`. `"auto"` orders
+#' @param sort `"auto"` (default), `"none"`, `"asc"`, or `"desc"`. `"auto"` orders
 #'   bars by value so the longest is on top (bars) or on the left (cols), but
 #'   leaves an intentional ordinal scale (an ordered factor, e.g. from a
 #'   registered order) untouched.
@@ -219,7 +219,7 @@ plot_bars <- function(data, label = NULL, value = pct,
 #'
 #' Draws a 100%-stacked bar per feature across an ordinal rating scale, labels
 #' each segment, and orders features by their weighted mean rating -- the
-#' likeability, purchase and feature-rating charts a survey deck is built from.
+#' likeability, purchase, and feature-rating charts a survey deck is built from.
 #'
 #' @param data Long data with one row per feature x rating level.
 #' @param feature Feature column (unquoted).
@@ -331,7 +331,7 @@ plot_stacked_rating <- function(data, feature, level, value = pct,
 #' The one-line form of [plot_stacked_rating()] for the common case: a block of
 #' columns sharing a prefix, each asking the same rating question about a
 #' different feature or brand. Tabulates the block, tidies the question names,
-#' numbers the answers by their position on the scale and stacks the result.
+#' numbers the answers by their position on the scale, and stacks the result.
 #'
 #' @param data A data frame. If omitted, the session default ([use_dataset()]).
 #' @param prefix The block's shared column prefix, e.g. `"ratings_"`. It is

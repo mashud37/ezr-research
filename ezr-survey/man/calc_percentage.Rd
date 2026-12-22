@@ -28,7 +28,7 @@ group so they sum to ~100 per group. Pass one bare name (\code{by = year}) or
 several with \code{c()} (\code{by = c(year, game)}).}
 
 \item{sort}{Level ordering of \code{column}: \code{"none"} (default, data order),
-\code{"desc"} (largest percentage first) or \code{"asc"}.}
+\code{"desc"} (largest percentage first), or \code{"asc"}.}
 
 \item{levels}{Optional character vector giving an explicit level order for
 \code{column} (the "custom" ordering mode). Overrides \code{sort}. If omitted and
@@ -57,7 +57,7 @@ this call. When weighting is active a \code{wpct} column (weighted percentage) i
 added beside \code{n} and \code{pct}.}
 }
 \value{
-A \link[tibble:tibble]{tibble} with \code{column}, \code{n} and \code{pct} (and \code{wpct}
+A \link[tibble:tibble]{tibble} with \code{column}, \code{n}, and \code{pct} (and \code{wpct}
 when weighting is active) in long form, or one row per group with an answer
 column each (wide form).
 }

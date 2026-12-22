@@ -34,7 +34,7 @@ while a quoted string (\code{from = "EUR"}) is a fixed code applied to every row
 This is the common case where each respondent reported spend in their own
 currency. The new column defaults to \verb{<amount>_<to>} (e.g. \code{spend_usd});
 override with \code{into}. Conversion uses \code{\link[=convert_currency]{convert_currency()}}, so the same rates,
-aliases and warnings apply.
+aliases, and warnings apply.
 }
 \examples{
 df = tibble::tibble(spend = c(100, 200, 50),

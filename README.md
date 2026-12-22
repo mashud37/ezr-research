@@ -3,7 +3,7 @@
 This repository is the home for the **`ezr*`** family of R packages: focused
 tidyverse wrappers that reduce repetitive day-to-day research-manager tasks to
 single readable lines, with no deep R knowledge required. Each package lives in its own subdirectory and is
-built, documented and checked independently.
+built, documented, and checked independently.
 
 ## Packages
 
@@ -16,12 +16,12 @@ built, documented and checked independently.
 
 More `ezr*` packages will be added here over time. All of them follow the shared
 **[conventions & policy](CONVENTIONS.md)** (naming, the "ezr core" primitives,
-result objects, documentation and CRAN rules) so the family stays consistent.
+result objects, documentation, and CRAN rules) so the family stays consistent.
 
 ## Working with a package
 
 Each package is a self-contained R package, so `cd` into its folder to build,
-test or check it:
+test, or check it:
 
 ```r
 # from the package folder, e.g. ezr-survey/
