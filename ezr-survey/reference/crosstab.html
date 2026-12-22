@@ -176,7 +176,7 @@ order.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># counts</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># We count the respondents in each cell.</span></span></span>
 <span class="r-in"><span><span class="fu">crosstab</span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, <span class="va">region</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 6</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   demo_gender  Asia Europe `Latin America` `North America` Oceania</span>
@@ -185,7 +185,8 @@ order.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Male           31    177              42             253      22</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Non-binary      3      7              <span style="color: #BB0000;">NA</span>              14       3</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># row percentages: gender split within each region (each row ~ 100)</span></span></span>
+<span class="r-in"><span><span class="co"># We show the gender split within each region as row percentages.</span></span></span>
+<span class="r-in"><span><span class="co"># Each row adds up to about 100.</span></span></span>
 <span class="r-in"><span><span class="fu">crosstab</span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">region</span>, <span class="va">demo_gender</span>, cell <span class="op">=</span> <span class="st">"row_pct"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   region        Female  Male `Non-binary`</span>
@@ -196,8 +197,12 @@ order.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> North America     44    53            3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Oceania           38    55            8</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># mean NPS for each region x gender cell</span></span></span>
-<span class="r-in"><span><span class="fu">crosstab</span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">region</span>, <span class="va">demo_gender</span>, value <span class="op">=</span> <span class="va">nps_value</span>, fn <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># We calculate the mean NPS for each combination of region and gender.</span></span></span>
+<span class="r-in"><span><span class="fu">crosstab</span><span class="op">(</span><span class="va">podracing_survey</span>,</span></span>
+<span class="r-in"><span>         <span class="va">region</span>,</span></span>
+<span class="r-in"><span>         <span class="va">demo_gender</span>,</span></span>
+<span class="r-in"><span>         value <span class="op">=</span> <span class="va">nps_value</span>,</span></span>
+<span class="r-in"><span>         fn <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   region        Female  Male `Non-binary`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>

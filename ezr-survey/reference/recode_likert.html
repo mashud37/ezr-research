@@ -133,18 +133,23 @@ character, would quietly land on the shorter level.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">recode_likert</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very bad"</span>, <span class="st">"Ok"</span>, <span class="st">"Good"</span>, <span class="st">"Very good"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1 3 4 5</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># substring fallback copes with numbered labels</span></span></span>
+<span class="r-in"><span><span class="co"># A substring fallback copes with numbered labels.</span></span></span>
 <span class="r-in"><span><span class="fu">recode_likert</span><span class="op">(</span><span class="st">"4 - Good"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 4</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># nested wordings resolve to the level the answer names, not the shorter one</span></span></span>
+<span class="r-in"><span><span class="co"># Nested wordings resolve to the level that the answer names, not the shorter one.</span></span></span>
 <span class="r-in"><span><span class="fu">recode_likert</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"\U0001F642 Very good"</span>, <span class="st">"\U0001F610 Good"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5 4</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># map another tool's wording onto the same scale</span></span></span>
+<span class="r-in"><span><span class="co"># We map the wording of another tool onto the same scale.</span></span></span>
 <span class="r-in"><span><span class="fu">recode_likert</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Dissatisfied"</span>, <span class="st">"Satisfied"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>              synonyms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Bad <span class="op">=</span> <span class="st">"Dissatisfied"</span>, Good <span class="op">=</span> <span class="st">"Satisfied"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>              levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very bad"</span>, <span class="st">"Bad"</span>, <span class="st">"Ok"</span>, <span class="st">"Good"</span>, <span class="st">"Very good"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>              synonyms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Bad <span class="op">=</span> <span class="st">"Dissatisfied"</span>,</span></span>
+<span class="r-in"><span>                              Good <span class="op">=</span> <span class="st">"Satisfied"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>              levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Very bad"</span>,</span></span>
+<span class="r-in"><span>                         <span class="st">"Bad"</span>,</span></span>
+<span class="r-in"><span>                         <span class="st">"Ok"</span>,</span></span>
+<span class="r-in"><span>                         <span class="st">"Good"</span>,</span></span>
+<span class="r-in"><span>                         <span class="st">"Very good"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 4</span>
 </code></pre></div>
     </div>

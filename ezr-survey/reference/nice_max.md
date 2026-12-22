@@ -61,12 +61,15 @@ Other scales:
 nice_max(c(12, 63, 40))
 #> [1] 75
 
-nice_max(80, unit = 25)        # already need >75, so jumps to 100
+# We need more than 75, so the maximum jumps to 100.
+nice_max(80, unit = 25)
 #> [1] 100
 
-nice_max(75, unit = 25)        # exact multiple still advances, for headroom
+# An exact multiple still advances to leave headroom.
+nice_max(75, unit = 25)
 #> [1] 100
 
-nice_max(c(8, 17), unit = 5, pad = 10)   # next multiple of 5 (20) + 10
+# We take the next multiple of 5, which is 20, and add 10.
+nice_max(c(8, 17), unit = 5, pad = 10)
 #> [1] 30
 ```

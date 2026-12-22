@@ -134,8 +134,15 @@ their range was. A closed top band such as <code>35</code> to <code>40.5</code> 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">bin_numeric</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">19</span>, <span class="fl">27</span>, <span class="fl">41</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>            breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">18</span>, <span class="fl">25</span>, <span class="fl">35</span>, <span class="cn">Inf</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>            labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt;18"</span>, <span class="st">"18-24"</span>, <span class="st">"25-34"</span>, <span class="st">"35+"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>            breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,</span></span>
+<span class="r-in"><span>                       <span class="fl">18</span>,</span></span>
+<span class="r-in"><span>                       <span class="fl">25</span>,</span></span>
+<span class="r-in"><span>                       <span class="fl">35</span>,</span></span>
+<span class="r-in"><span>                       <span class="cn">Inf</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>            labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt;18"</span>,</span></span>
+<span class="r-in"><span>                       <span class="st">"18-24"</span>,</span></span>
+<span class="r-in"><span>                       <span class="st">"25-34"</span>,</span></span>
+<span class="r-in"><span>                       <span class="st">"35+"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;18   18-24 25-34 35+  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Levels: &lt;18 18-24 25-34 35+</span>
 </code></pre></div>

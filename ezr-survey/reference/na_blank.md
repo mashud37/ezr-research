@@ -70,7 +70,7 @@ Other recode:
 na_blank(c("Yes", "", "Prefer not to answer", "No"))
 #> [1] "Yes" NA    NA    "No" 
 
-# add your own non-answers
+# We can add our own non-answers.
 na_blank(c("a", "n/a", "N/A"), also = c("n/a", "N/A"))
 #> [1] "a" NA  NA 
 ```

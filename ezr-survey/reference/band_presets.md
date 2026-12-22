@@ -65,7 +65,7 @@ bands_rating_3()
 #> 2 OK        3     4 #FFCB3E
 #> 3 GOOD      4     5 #86A33B
 
-# only the part of the scale a 2-5 panel actually shows
+# We keep only the part of the scale that a panel of 2 to 5 shows.
 bands_rating_3(from = 2)
 #> # A tibble: 3 × 4
 #>   label  from    to colour 

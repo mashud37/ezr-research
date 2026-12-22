@@ -100,8 +100,10 @@ Other reporting:
 ## Examples
 
 ``` r
-tmp <- tempfile(fileext = ".qmd")
-scaffold_report("html", path = tmp, title = "Q2 Customer Survey")
+tmp = tempfile(fileext = ".qmd")
+scaffold_report("html",
+                path = tmp,
+                title = "Q2 Customer Survey")
 file.exists(tmp)
 #> [1] TRUE
 ```

@@ -50,8 +50,8 @@ Other config:
 ## Examples
 
 ``` r
-tmp <- tempfile(fileext = ".yml")
+tmp = tempfile(fileext = ".yml")
 edit_ezrsurvey_profile(tmp)
-#> Wrote ezrsurvey profile template to /tmp/Rtmpp3tzDF/file1c7452953192.yml
-#> ezrsurvey profile is at: /tmp/Rtmpp3tzDF/file1c7452953192.yml
+#> Wrote ezrsurvey profile template to /tmp/Rtmp595wXR/file1a2852726a38.yml
+#> ezrsurvey profile is at: /tmp/Rtmp595wXR/file1a2852726a38.yml
 ```

@@ -163,15 +163,18 @@ Other plots:
 ## Examples
 
 ``` r
-# auto layout: few short labels -> vertical columns, largest on the left
+# With few short labels, the layout is automatic and gives vertical columns.
+# The largest column is on the left.
 calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
 
 
-# many long labels -> horizontal bars, wrapped, largest on top
+# With many long labels, we get horizontal bars with wrapped labels.
+# The largest bar is on top.
 calc_percentage(podracing_survey, fav_driver) %>% plot_bars()
 
 
-# an ordinal scale keeps its order; force horizontal with orientation
+# An ordinal scale keeps its order.
+# Here we force horizontal bars with the orientation argument.
 calc_percentage(podracing_survey, demo_edu) %>%
   plot_bars(orientation = "bars")
 ```

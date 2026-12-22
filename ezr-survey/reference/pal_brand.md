@@ -49,7 +49,8 @@ Other brand:
 ## Examples
 
 ``` r
-pal_brand()      # sequential blue until a brand is set
+# We get a sequential blue until a brand is set.
+pal_brand()
 #> [1] "#8FE2FF" "#43CEFF" "#00B0F0" "#0070C0"
 pal_brand(2)
 #> [1] "#8FE2FF" "#43CEFF"

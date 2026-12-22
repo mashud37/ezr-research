@@ -50,7 +50,7 @@ Other reporting:
 ## Examples
 
 ``` r
-doc <- report_new("docx") %>% report_add_text("Key findings follow.")
+doc = report_new("docx") %>% report_add_text("Key findings follow.")
 class(doc)
 #> [1] "rdocx"
 ```

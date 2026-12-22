@@ -124,8 +124,9 @@ calc_percentage_batch(podracing_survey, starts_with("demo_"))
 #> 10 demo_age 25        32     3
 #> # ℹ 75 more rows
 
-# tidy question names, with the block's prefix removed
-calc_percentage_batch(podracing_survey, starts_with("ratings_"),
+# We tidy the question names and remove the prefix of the block.
+calc_percentage_batch(podracing_survey,
+                      starts_with("ratings_"),
                       prefix = "ratings_")
 #> # A tibble: 30 × 4
 #>    variable   answer        n   pct

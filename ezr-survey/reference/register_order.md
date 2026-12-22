@@ -85,14 +85,17 @@ Other config:
 ## Examples
 
 ``` r
-register_order(
-  "education",
-  levels = c("Primary or less", "Lower secondary", "Upper secondary",
-             "Short-cycle tertiary", "Bachelor or equivalent",
-             "Master or equivalent", "Doctoral or equivalent"),
-  vars = "demo_edu"
-)
-calc_percentage(podracing_survey, demo_edu)   # rows now in education order
+register_order("education",
+               levels = c("Primary or less",
+                          "Lower secondary",
+                          "Upper secondary",
+                          "Short-cycle tertiary",
+                          "Bachelor or equivalent",
+                          "Master or equivalent",
+                          "Doctoral or equivalent"),
+               vars = "demo_edu")
+# The rows now come in education order.
+calc_percentage(podracing_survey, demo_edu)
 #> # A tibble: 7 × 3
 #>   demo_edu                   n   pct
 #>   <ord>                  <int> <dbl>

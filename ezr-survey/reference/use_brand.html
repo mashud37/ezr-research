@@ -139,7 +139,7 @@ and are not rebranded. Use <code><a href="clear_brand.html">clear_brand()</a></c
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".pptx"</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">tmp</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".pptx"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu">officer</span><span class="fu">::</span><span class="fu"><a href="https://davidgohel.github.io/officer/reference/read_pptx.html" class="external-link">read_pptx</a></span><span class="op">(</span><span class="op">)</span>, target <span class="op">=</span> <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">use_brand</span><span class="op">(</span><span class="va">tmp</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="brand_info.html">brand_info</a></span><span class="op">(</span><span class="op">)</span></span></span>
@@ -147,9 +147,9 @@ and are not rebranded. Use <code><a href="clear_brand.html">clear_brand()</a></c
 <span class="r-out co"><span class="r-pr">#&gt;</span>   colors:   #4F81BD #C0504D #9BBB59 #8064A2 #4BACC6 #F79646</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   primary:  #4F81BD</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   fonts:    Calibri / Calibri</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   pptx ref: /tmp/Rtmpp3tzDF/file1c745936f255.pptx</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   pptx ref: /tmp/Rtmp595wXR/file1a285504ab28.pptx</span>
 <span class="r-in"><span><span class="fu"><a href="clear_brand.html">clear_brand</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co"># Or set brand values directly, no template needed:</span></span></span>
+<span class="r-in"><span><span class="co"># We can also set brand values directly, with no template needed.</span></span></span>
 <span class="r-in"><span><span class="fu">use_brand</span><span class="op">(</span>colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0B5394"</span>, <span class="st">"#E69138"</span><span class="op">)</span>, fonts <span class="op">=</span> <span class="st">"Georgia"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="clear_brand.html">clear_brand</a></span><span class="op">(</span><span class="op">)</span></span></span>
 </code></pre></div>

@@ -64,8 +64,8 @@ Other save:
 ## Examples
 
 ``` r
-tab <- calc_percentage(podracing_survey, demo_gender)
-tmp <- tempfile(fileext = ".csv")
+tab = calc_percentage(podracing_survey, demo_gender)
+tmp = tempfile(fileext = ".csv")
 save_data(tab, tmp)
 file.exists(tmp)
 #> [1] TRUE

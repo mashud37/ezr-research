@@ -47,7 +47,9 @@ Other themes:
 ## Examples
 
 ``` r
-df <- data.frame(score = 0:2, pct = c(20, 30, 50), group = c(-1, 0, 1))
+df = data.frame(score = 0:2,
+                pct = c(20, 30, 50),
+                group = c(-1, 0, 1))
 ggplot(df, aes(score, pct, fill = factor(group))) +
   geom_col() +
   scale_fill_nps()

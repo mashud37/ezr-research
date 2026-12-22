@@ -92,14 +92,11 @@ Other reporting:
 
 ``` r
 # \donttest{
-tmp <- tempfile(fileext = ".pptx")
-report_deck(
-  list(
-    "Gender" = plot_bars(calc_percentage(podracing_survey, demo_gender)),
-    "NPS"    = calc_nps(podracing_survey, nps_value)
-  ),
-  path = tmp
-)
+tmp = tempfile(fileext = ".pptx")
+gender_plot = plot_bars(calc_percentage(podracing_survey, demo_gender))
+slides = list("Gender" = gender_plot,
+              "NPS" = calc_nps(podracing_survey, nps_value))
+report_deck(slides, path = tmp)
 file.exists(tmp)
 #> [1] TRUE
 # }

@@ -54,10 +54,10 @@ Other config:
 ## Examples
 
 ``` r
-tmp <- tempfile(fileext = ".yml")
+tmp = tempfile(fileext = ".yml")
 writeLines("pct_axis_max: 100", tmp)
 load_ezrsurvey_profile(tmp, quiet = FALSE)
-#> Loaded ezrsurvey profile: /tmp/Rtmpp3tzDF/file1c744ecf3e8b.yml
+#> Loaded ezrsurvey profile: /tmp/Rtmp595wXR/file1a284db51ae1.yml
 ezrsurvey_options()$pct_axis_max
 #> [1] 100
 reset_ezrsurvey_options()

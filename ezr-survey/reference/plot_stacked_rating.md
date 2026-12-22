@@ -86,10 +86,11 @@ Other plots:
 ## Examples
 
 ``` r
-rating_long <- podracing_survey %>%
+rating_long = podracing_survey %>%
   select(starts_with("ratings_")) %>%
   tidyr::pivot_longer(everything(),
-                      names_to = "feature", values_to = "level") %>%
+                      names_to = "feature",
+                      values_to = "level") %>%
   filter(level != "") %>%
   mutate(level = paste0(recode_likert(level), " - ", level)) %>%
   count(feature, level) %>%

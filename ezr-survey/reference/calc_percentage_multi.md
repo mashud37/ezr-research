@@ -131,8 +131,10 @@ Other summaries:
 ## Examples
 
 ``` r
-calc_percentage_multi(podracing_survey, "motivations_",
-                      id = respondent_id, sort = "desc")
+calc_percentage_multi(podracing_survey,
+                      "motivations_",
+                      id = respondent_id,
+                      sort = "desc")
 #> # A tibble: 5 × 3
 #>   option        n   pct
 #>   <fct>     <int> <dbl>
@@ -142,12 +144,16 @@ calc_percentage_multi(podracing_survey, "motivations_",
 #> 4 tradition   349    36
 #> 5 betting     295    30
 
-# a spreadsheet export that packs every answer into one cell
-packed <- data.frame(
-  respondent = 1:4,
-  motivations = c("Speed; Drivers", "Speed", "", "Betting; Speed")
-)
-calc_percentage_multi(packed, "motivations", id = respondent, sort = "desc")
+# A spreadsheet export can pack every answer of a person into one cell.
+packed = data.frame(respondent = 1:4,
+                    motivations = c("Speed; Drivers",
+                                    "Speed",
+                                    "",
+                                    "Betting; Speed"))
+calc_percentage_multi(packed,
+                      "motivations",
+                      id = respondent,
+                      sort = "desc")
 #> # A tibble: 3 × 3
 #>   option      n   pct
 #>   <fct>   <int> <dbl>

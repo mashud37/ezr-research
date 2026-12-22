@@ -61,7 +61,7 @@ Other decisions:
 ## Examples
 
 ``` r
-# a target line across the percentage axis of a bar chart
+# We draw a target line across the percentage axis of a bar chart.
 calc_percentage(podracing_survey, demo_gender) %>%
   plot_bars() %>%
   mark_value(20, axis = "y", label = "Target 20%")

@@ -82,10 +82,12 @@ Other weighting:
 
 ``` r
 set_weights(c(variable = "demo_gender",
-              "Male" = 0.49, "Female" = 0.50,
-              "Non-binary" = 0.01))
+                       "Male" = 0.49,
+                       "Female" = 0.50,
+                       "Non-binary" = 0.01))
 #> Weighting scheme stored for: demo_gender. It applies once a dataset is in play.
-calc_percentage(podracing_survey, satis_return)   # gains a wpct column
+# The result gains a wpct column.
+calc_percentage(podracing_survey, satis_return)
 #> # A tibble: 5 × 4
 #>   satis_return      n   pct  wpct
 #>   <ord>         <int> <dbl> <dbl>
@@ -96,8 +98,8 @@ calc_percentage(podracing_survey, satis_return)   # gains a wpct column
 #> 5 Very likely     255    26    25
 clear_weights()
 
-# a weight column that comes with the data
-survey <- podracing_survey %>%
+# We can also use a weight column that comes with the data.
+survey = podracing_survey %>%
   mutate(survey_weight = ifelse(demo_gender == "Female", 1.2, 0.9))
 calc_percentage(survey, satis_return, weights = "survey_weight")
 #> # A tibble: 5 × 4

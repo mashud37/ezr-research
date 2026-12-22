@@ -53,14 +53,14 @@ Other decisions:
 ## Examples
 
 ``` r
-# satisfaction collected 0-100, thresholds still where they belong
+# We collected satisfaction from 0 to 100, and the thresholds stay where they belong.
 bands_rating_3() %>% rescale_bands(to = c(0, 100))
 #>   label from  to  colour
 #> 1   BAD    0  50 #FF3300
 #> 2    OK   50  75 #FFCB3E
 #> 3  GOOD   75 100 #86A33B
 
-# a seven-point agreement scale
+# We rescale the bands to a seven-point agreement scale.
 bands_rating_3() %>% rescale_bands(to = c(1, 7))
 #>   label from  to  colour
 #> 1   BAD  1.0 4.0 #FF3300

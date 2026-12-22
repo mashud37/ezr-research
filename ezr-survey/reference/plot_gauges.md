@@ -92,8 +92,8 @@ Other plots:
 ## Examples
 
 ``` r
-nps <- calc_nps(podracing_survey, nps_value)$nps
-quality <- 3.4
+nps = calc_nps(podracing_survey, nps_value)$nps
+quality = 3.4
 plot_gauges(c("Net Promoter Score" = nps,
               "Average quality rating" = quality))
 ```

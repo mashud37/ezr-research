@@ -200,15 +200,18 @@ of the first one's bars turning into slabs.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># auto layout: few short labels -&gt; vertical columns, largest on the left</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># With few short labels, the layout is automatic and gives vertical columns.</span></span></span>
+<span class="r-in"><span><span class="co"># The largest column is on the left.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span> <span class="fu">plot_bars</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_bars-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># many long labels -&gt; horizontal bars, wrapped, largest on top</span></span></span>
+<span class="r-in"><span><span class="co"># With many long labels, we get horizontal bars with wrapped labels.</span></span></span>
+<span class="r-in"><span><span class="co"># The largest bar is on top.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">fav_driver</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span> <span class="fu">plot_bars</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_bars-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># an ordinal scale keeps its order; force horizontal with orientation</span></span></span>
+<span class="r-in"><span><span class="co"># An ordinal scale keeps its order.</span></span></span>
+<span class="r-in"><span><span class="co"># Here we force horizontal bars with the orientation argument.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_edu</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">plot_bars</span><span class="op">(</span>orientation <span class="op">=</span> <span class="st">"bars"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_bars-3.png" alt="" width="700" height="433"></span>

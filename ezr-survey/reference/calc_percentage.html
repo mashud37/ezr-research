@@ -184,7 +184,7 @@ numeric variables, <code><a href="register_order.html">register_order()</a></cod
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Male          525    55</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Non-binary     27     3</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># largest first</span></span></span>
+<span class="r-in"><span><span class="co"># We put the largest percentage first.</span></span></span>
 <span class="r-in"><span><span class="fu">calc_percentage</span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_gender</span>, sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   demo_gender     n   pct</span>
@@ -193,8 +193,11 @@ numeric variables, <code><a href="register_order.html">register_order()</a></cod
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Female        399    42</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Non-binary     27     3</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># grouped and pivoted to a wide cross-tab</span></span></span>
-<span class="r-in"><span><span class="fu">calc_percentage</span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span>, by <span class="op">=</span> <span class="va">region</span>, wide <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># We group by region and pivot the result to a wide cross-tabulation.</span></span></span>
+<span class="r-in"><span><span class="fu">calc_percentage</span><span class="op">(</span><span class="va">podracing_survey</span>,</span></span>
+<span class="r-in"><span>                <span class="va">satis_return</span>,</span></span>
+<span class="r-in"><span>                by <span class="op">=</span> <span class="va">region</span>,</span></span>
+<span class="r-in"><span>                wide <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 6</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   region        Likely `Not sure` Unlikely `Very likely` `Very unlikely`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>

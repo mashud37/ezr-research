@@ -38,6 +38,7 @@ Other config:
 ``` r
 ezrsurvey_options(pct_axis_max = 100)
 reset_ezrsurvey_options()
-ezrsurvey_options()$pct_axis_max          # NULL again
+# The option is NULL again.
+ezrsurvey_options()$pct_axis_max
 #> NULL
 ```

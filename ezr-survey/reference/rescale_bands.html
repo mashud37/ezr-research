@@ -115,14 +115,14 @@ data, so the axis a reader sees is still the scale the question was asked on.</p
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># satisfaction collected 0-100, thresholds still where they belong</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># We collected satisfaction from 0 to 100, and the thresholds stay where they belong.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="band_presets.html">bands_rating_3</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span> <span class="fu">rescale_bands</span><span class="op">(</span>to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   label from  to  colour</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   BAD    0  50 #FF3300</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2    OK   50  75 #FFCB3E</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3  GOOD   75 100 #86A33B</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># a seven-point agreement scale</span></span></span>
+<span class="r-in"><span><span class="co"># We rescale the bands to a seven-point agreement scale.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="band_presets.html">bands_rating_3</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span> <span class="fu">rescale_bands</span><span class="op">(</span>to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">7</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   label from  to  colour</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   BAD  1.0 4.0 #FF3300</span>

@@ -61,7 +61,9 @@ Other themes:
 ## Examples
 
 ``` r
-df <- data.frame(feature = c("a", "b"), pct = c(60, 40), rating = c(4, 2))
+df = data.frame(feature = c("a", "b"),
+                pct = c(60, 40),
+                rating = c(4, 2))
 ggplot(df, aes(feature, pct, fill = factor(rating))) +
   geom_col() +
   scale_fill_rating()

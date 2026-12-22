@@ -50,11 +50,14 @@ Other save:
 ## Examples
 
 ``` r
-tmp_csv <- tempfile(fileext = ".csv")
-calc_percentage(podracing_survey, demo_gender) %>% save_output(tmp_csv)
+tmp_csv = tempfile(fileext = ".csv")
+calc_percentage(podracing_survey, demo_gender) %>%
+  save_output(tmp_csv)
 
 # \donttest{
-tmp_png <- tempfile(fileext = ".png")
-plot_bars(calc_percentage(podracing_survey, demo_gender)) %>% save_output(tmp_png)
+tmp_png = tempfile(fileext = ".png")
+calc_percentage(podracing_survey, demo_gender) %>%
+  plot_bars() %>%
+  save_output(tmp_png)
 # }
 ```

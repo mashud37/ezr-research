@@ -137,7 +137,8 @@ pass <code>quiet = TRUE</code> so they don't spam your console. Truly blank entr
 <span class="r-in"><span><span class="fu">ensure_numeric</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"8 - very likely"</span>, <span class="st">"10"</span>, <span class="st">"3.5/5"</span><span class="op">)</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  8.0 10.0  3.5</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">ensure_numeric</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>    <span class="co"># already numeric, returned as-is</span></span></span>
+<span class="r-in"><span><span class="co"># Numbers that are already numeric come back as they are.</span></span></span>
+<span class="r-in"><span><span class="fu">ensure_numeric</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1 2 3</span>
 </code></pre></div>
     </div>

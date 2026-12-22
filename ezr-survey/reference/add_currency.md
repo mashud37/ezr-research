@@ -66,10 +66,10 @@ Other currency:
 ## Examples
 
 ``` r
-df <- tibble::tibble(spend = c(100, 200, 50),
-                     currency = c("EUR", "GBP", "JPY"))
+df = tibble::tibble(spend = c(100, 200, 50),
+                    currency = c("EUR", "GBP", "JPY"))
 
-# per-row source currency (a column)
+# We take the source currency of each row from a column.
 add_currency(df, spend, from = currency, to = "USD")
 #> # A tibble: 3 × 3
 #>   spend currency spend_usd
@@ -78,8 +78,12 @@ add_currency(df, spend, from = currency, to = "USD")
 #> 2   200 GBP        253.   
 #> 3    50 JPY          0.333
 
-# a fixed source currency (a constant), custom output name
-add_currency(df, spend, from = "EUR", to = "USD", into = "spend_usd")
+# We use one fixed source currency and choose the name of the new column.
+add_currency(df,
+             spend,
+             from = "EUR",
+             to = "USD",
+             into = "spend_usd")
 #> # A tibble: 3 × 3
 #>   spend currency spend_usd
 #>   <dbl> <chr>        <dbl>

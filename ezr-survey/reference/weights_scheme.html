@@ -90,7 +90,9 @@ return purely unweighted results.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">has_weights</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu"><a href="set_weights.html">set_weights</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"region"</span>, Europe <span class="op">=</span> <span class="fl">0.5</span>, <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="set_weights.html">set_weights</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"region"</span>,</span></span>
+<span class="r-in"><span>                       Europe <span class="op">=</span> <span class="fl">0.5</span>,</span></span>
+<span class="r-in"><span>                       <span class="st">"North America"</span> <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Weighting scheme stored for: region. It applies once a dataset is in play.</span>
 <span class="r-in"><span><span class="fu">get_weights</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $region</span>

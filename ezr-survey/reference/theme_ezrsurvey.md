@@ -63,8 +63,12 @@ Other themes:
 ## Examples
 
 ``` r
-df <- calc_percentage(podracing_survey, demo_gender)
-ggplot(df, aes(demo_gender, pct)) + geom_col() + theme_ezrsurvey()
+df = calc_percentage(podracing_survey, demo_gender)
+ggplot(df, aes(demo_gender, pct)) +
+  geom_col() +
+  theme_ezrsurvey()
 
-ggplot(df, aes(demo_gender, pct)) + geom_col() + theme_ezrsurvey_y()
+ggplot(df, aes(demo_gender, pct)) +
+  geom_col() +
+  theme_ezrsurvey_y()
 ```

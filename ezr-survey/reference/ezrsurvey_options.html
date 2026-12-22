@@ -215,7 +215,8 @@ package start-up.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">ezrsurvey_options</span><span class="op">(</span><span class="op">)</span>                       <span class="co"># view all defaults</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># We view all the defaults.</span></span></span>
+<span class="r-in"><span><span class="fu">ezrsurvey_options</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $pct_axis_unit</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 25</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -302,9 +303,11 @@ package start-up.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "."</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu">ezrsurvey_options</span><span class="op">(</span>pct_axis_max <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">ezrsurvey_options</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">pct_axis_max</span>          <span class="co"># 100</span></span></span>
+<span class="r-in"><span><span class="co"># The option now holds the value 100.</span></span></span>
+<span class="r-in"><span><span class="fu">ezrsurvey_options</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">pct_axis_max</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 100</span>
-<span class="r-in"><span><span class="fu"><a href="reset_ezrsurvey_options.html">reset_ezrsurvey_options</a></span><span class="op">(</span><span class="op">)</span>                 <span class="co"># back to defaults</span></span></span>
+<span class="r-in"><span><span class="co"># We put every option back to its default.</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="reset_ezrsurvey_options.html">reset_ezrsurvey_options</a></span><span class="op">(</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

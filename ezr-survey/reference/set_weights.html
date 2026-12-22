@@ -131,10 +131,12 @@ the survey package for a full design-based analysis.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">set_weights</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>variable <span class="op">=</span> <span class="st">"demo_gender"</span>,</span></span>
-<span class="r-in"><span>              <span class="st">"Male"</span> <span class="op">=</span> <span class="fl">0.49</span>, <span class="st">"Female"</span> <span class="op">=</span> <span class="fl">0.50</span>,</span></span>
-<span class="r-in"><span>              <span class="st">"Non-binary"</span> <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                       <span class="st">"Male"</span> <span class="op">=</span> <span class="fl">0.49</span>,</span></span>
+<span class="r-in"><span>                       <span class="st">"Female"</span> <span class="op">=</span> <span class="fl">0.50</span>,</span></span>
+<span class="r-in"><span>                       <span class="st">"Non-binary"</span> <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Weighting scheme stored for: demo_gender. It applies once a dataset is in play.</span>
-<span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span><span class="op">)</span>   <span class="co"># gains a wpct column</span></span></span>
+<span class="r-in"><span><span class="co"># The result gains a wpct column.</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">satis_return</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   satis_return      n   pct  wpct</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
@@ -145,8 +147,8 @@ the survey package for a full design-based analysis.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Very likely     255    26    25</span>
 <span class="r-in"><span><span class="fu"><a href="weights_scheme.html">clear_weights</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># a weight column that comes with the data</span></span></span>
-<span class="r-in"><span><span class="va">survey</span> <span class="op">&lt;-</span> <span class="va">podracing_survey</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
+<span class="r-in"><span><span class="co"># We can also use a weight column that comes with the data.</span></span></span>
+<span class="r-in"><span><span class="va">survey</span> <span class="op">=</span> <span class="va">podracing_survey</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>survey_weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">demo_gender</span> <span class="op">==</span> <span class="st">"Female"</span>, <span class="fl">1.2</span>, <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">survey</span>, <span class="va">satis_return</span>, weights <span class="op">=</span> <span class="st">"survey_weight"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 4</span></span>

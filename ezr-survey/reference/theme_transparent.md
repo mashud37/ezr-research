@@ -31,6 +31,6 @@ Other themes:
 ## Examples
 
 ``` r
-p <- calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
+p = calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
 p + theme_transparent()
 ```

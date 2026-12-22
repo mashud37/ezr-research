@@ -56,6 +56,14 @@
   reports. The labels were the sums of the rounded bars, which could be
   a point off.
 
+### Sorted tables follow the count
+
+- **[`calc_percentage()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage.md)
+  and
+  [`calc_percentage_multi()`](https://mashud37.github.io/ezr-research/ezr-survey/reference/calc_percentage_multi.md)**
+  with `sort = "desc"` or `"asc"` now order by the count, so answers
+  that tie after rounding follow their real order.
+
 ## ezrsurvey 0.7.1
 
 CRAN release: 2026-11-04

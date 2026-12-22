@@ -74,7 +74,7 @@ Other reporting:
 ## Examples
 
 ``` r
-doc <- report_new("pptx") %>% report_add_slide("Audience")
+doc = report_new("pptx") %>% report_add_slide("Audience")
 class(doc)
 #> [1] "rpptx"
 ```

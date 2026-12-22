@@ -119,9 +119,11 @@ calc_importance(podracing_survey, nps_value, starts_with("ratings_"))
 #> 5 ratings_venue           12.2 
 #> 6 ratings_commentary       6.99
 
-# a cross-check that can see non-linear effects
+# We cross-check with a method that can see non-linear effects.
 set.seed(1)
-calc_importance(podracing_survey, nps_value, starts_with("ratings_"),
+calc_importance(podracing_survey,
+                nps_value,
+                starts_with("ratings_"),
                 method = "forest")
 #> # A tibble: 6 × 2
 #>   feature            importance

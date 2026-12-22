@@ -76,8 +76,11 @@ Other import:
 ## Examples
 
 ``` r
-df <- tibble::tibble(file = c("podracing_wave1_NA_2026.csv"))
-parse_filename(df, into = c("survey", "wave", "locale", "year"))
+df = tibble::tibble(file = c("podracing_wave1_NA_2026.csv"))
+parse_filename(df, into = c("survey",
+                            "wave",
+                            "locale",
+                            "year"))
 #> # A tibble: 1 × 5
 #>   file                        survey    wave  locale year 
 #>   <chr>                       <chr>     <chr> <chr>  <chr>

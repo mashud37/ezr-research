@@ -54,8 +54,10 @@ Other reporting:
 ## Examples
 
 ``` r
-tmp <- tempfile(fileext = ".pptx")
-report_new("pptx") %>% report_add_slide("Hi") %>% report_save(tmp)
+tmp = tempfile(fileext = ".pptx")
+report_new("pptx") %>%
+  report_add_slide("Hi") %>%
+  report_save(tmp)
 file.exists(tmp)
 #> [1] TRUE
 ```

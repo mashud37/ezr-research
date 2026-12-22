@@ -88,10 +88,11 @@ Other recode:
 ## Examples
 
 ``` r
-packed <- data.frame(
-  respondent = 1:4,
-  motivations = c("Speed; Drivers", "Speed", "", "Betting; Speed")
-)
+packed = data.frame(respondent = 1:4,
+                    motivations = c("Speed; Drivers",
+                                    "Speed",
+                                    "",
+                                    "Betting; Speed"))
 split_multi(packed, motivations)
 #> # A tibble: 4 × 5
 #>   respondent motivations      motivations_Speed motivations_Betting

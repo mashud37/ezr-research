@@ -125,7 +125,7 @@ Other summaries:
 ## Examples
 
 ``` r
-# counts
+# We count the respondents in each cell.
 crosstab(podracing_survey, demo_gender, region)
 #> # A tibble: 3 × 6
 #>   demo_gender  Asia Europe `Latin America` `North America` Oceania
@@ -134,7 +134,8 @@ crosstab(podracing_survey, demo_gender, region)
 #> 2 Male           31    177              42             253      22
 #> 3 Non-binary      3      7              NA              14       3
 
-# row percentages: gender split within each region (each row ~ 100)
+# We show the gender split within each region as row percentages.
+# Each row adds up to about 100.
 crosstab(podracing_survey, region, demo_gender, cell = "row_pct")
 #> # A tibble: 5 × 4
 #>   region        Female  Male `Non-binary`
@@ -145,8 +146,12 @@ crosstab(podracing_survey, region, demo_gender, cell = "row_pct")
 #> 4 North America     44    53            3
 #> 5 Oceania           38    55            8
 
-# mean NPS for each region x gender cell
-crosstab(podracing_survey, region, demo_gender, value = nps_value, fn = mean)
+# We calculate the mean NPS for each combination of region and gender.
+crosstab(podracing_survey,
+         region,
+         demo_gender,
+         value = nps_value,
+         fn = mean)
 #> # A tibble: 5 × 4
 #>   region        Female  Male `Non-binary`
 #>   <chr>          <dbl> <dbl>        <dbl>

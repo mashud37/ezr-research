@@ -81,7 +81,8 @@ Other config:
 
 ``` r
 use_dataset(podracing_survey)
-calc_percentage(demo_gender)   # data taken from the default
+# The data comes from the default we set above.
+calc_percentage(demo_gender)
 #> # A tibble: 3 × 3
 #>   demo_gender     n   pct
 #>   <chr>       <int> <dbl>

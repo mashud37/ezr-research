@@ -63,8 +63,8 @@ Other reporting:
 ## Examples
 
 ``` r
-tbl <- calc_percentage(podracing_survey, demo_gender)
-doc <- report_new("docx") %>% report_add_table(tbl)
+tbl = calc_percentage(podracing_survey, demo_gender)
+doc = report_new("docx") %>% report_add_table(tbl)
 class(doc)
 #> [1] "rdocx"
 ```

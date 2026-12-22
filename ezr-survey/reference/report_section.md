@@ -57,7 +57,7 @@ Other reporting:
 ## Examples
 
 ``` r
-doc <- report_new("pptx") %>% report_section("DEMOGRAPHICS")
+doc = report_new("pptx") %>% report_section("DEMOGRAPHICS")
 class(doc)
 #> [1] "rpptx"
 ```

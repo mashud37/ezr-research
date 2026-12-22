@@ -134,14 +134,17 @@ interactively for the session, or store orders in a profile with
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">register_order</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="st">"education"</span>,</span></span>
-<span class="r-in"><span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Primary or less"</span>, <span class="st">"Lower secondary"</span>, <span class="st">"Upper secondary"</span>,</span></span>
-<span class="r-in"><span>             <span class="st">"Short-cycle tertiary"</span>, <span class="st">"Bachelor or equivalent"</span>,</span></span>
-<span class="r-in"><span>             <span class="st">"Master or equivalent"</span>, <span class="st">"Doctoral or equivalent"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  vars <span class="op">=</span> <span class="st">"demo_edu"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_edu</span><span class="op">)</span>   <span class="co"># rows now in education order</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">register_order</span><span class="op">(</span><span class="st">"education"</span>,</span></span>
+<span class="r-in"><span>               levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Primary or less"</span>,</span></span>
+<span class="r-in"><span>                          <span class="st">"Lower secondary"</span>,</span></span>
+<span class="r-in"><span>                          <span class="st">"Upper secondary"</span>,</span></span>
+<span class="r-in"><span>                          <span class="st">"Short-cycle tertiary"</span>,</span></span>
+<span class="r-in"><span>                          <span class="st">"Bachelor or equivalent"</span>,</span></span>
+<span class="r-in"><span>                          <span class="st">"Master or equivalent"</span>,</span></span>
+<span class="r-in"><span>                          <span class="st">"Doctoral or equivalent"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>               vars <span class="op">=</span> <span class="st">"demo_edu"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># The rows now come in education order.</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="calc_percentage.html">calc_percentage</a></span><span class="op">(</span><span class="va">podracing_survey</span>, <span class="va">demo_edu</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   demo_edu                   n   pct</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>

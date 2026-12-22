@@ -79,7 +79,7 @@ recode_generation(c(1990, 2001, 1968), input = "year")
 #> [1] Millennial Gen Z      Gen X     
 #> Levels: Silent Baby Boomer Gen X Millennial Gen Z Gen Alpha
 
-# from age, with an explicit reference year
+# We work from age and give the reference year ourselves.
 recode_generation(c(36, 25), input = "age", year = 2026)
 #> [1] Millennial Gen Z     
 #> Levels: Silent Baby Boomer Gen X Millennial Gen Z Gen Alpha

@@ -57,7 +57,7 @@ Other reporting:
 ## Examples
 
 ``` r
-doc <- report_new("pptx") %>%
+doc = report_new("pptx") %>%
   report_title_slide("Pod-Racing Fan Survey",
                      subtitle = "1,000 fans | Fieldwork 2026")
 class(doc)

@@ -201,7 +201,8 @@ Other config:
 ## Examples
 
 ``` r
-ezrsurvey_options()                       # view all defaults
+# We view all the defaults.
+ezrsurvey_options()
 #> $pct_axis_unit
 #> [1] 25
 #> 
@@ -288,7 +289,9 @@ ezrsurvey_options()                       # view all defaults
 #> [1] "."
 #> 
 ezrsurvey_options(pct_axis_max = 100)
-ezrsurvey_options()$pct_axis_max          # 100
+# The option now holds the value 100.
+ezrsurvey_options()$pct_axis_max
 #> [1] 100
-reset_ezrsurvey_options()                 # back to defaults
+# We put every option back to its default.
+reset_ezrsurvey_options()
 ```

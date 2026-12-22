@@ -83,17 +83,22 @@ Other recode:
 recode_likert(c("Very bad", "Ok", "Good", "Very good"))
 #> [1] 1 3 4 5
 
-# substring fallback copes with numbered labels
+# A substring fallback copes with numbered labels.
 recode_likert("4 - Good")
 #> [1] 4
 
-# nested wordings resolve to the level the answer names, not the shorter one
+# Nested wordings resolve to the level that the answer names, not the shorter one.
 recode_likert(c("\U0001F642 Very good", "\U0001F610 Good"))
 #> [1] 5 4
 
-# map another tool's wording onto the same scale
+# We map the wording of another tool onto the same scale.
 recode_likert(c("Dissatisfied", "Satisfied"),
-              synonyms = list(Bad = "Dissatisfied", Good = "Satisfied"),
-              levels = c("Very bad", "Bad", "Ok", "Good", "Very good"))
+              synonyms = list(Bad = "Dissatisfied",
+                              Good = "Satisfied"),
+              levels = c("Very bad",
+                         "Bad",
+                         "Ok",
+                         "Good",
+                         "Very good"))
 #> [1] 2 4
 ```

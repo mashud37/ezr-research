@@ -78,9 +78,9 @@ Other compare:
 ## Examples
 
 ``` r
-a <- data.frame(feature = c("price", "quality", "service"),
-                performance = c(3.1, 4.2, 3.5))
-b <- data.frame(feature = c("price", "quality", "service"),
-                performance = c(2.8, 4.4, 3.9))
+a = data.frame(feature = c("price", "quality", "service"),
+               performance = c(3.1, 4.2, 3.5))
+b = data.frame(feature = c("price", "quality", "service"),
+               performance = c(2.8, 4.4, 3.9))
 compare_values(b, a) %>% plot_diff()
 ```

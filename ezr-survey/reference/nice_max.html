@@ -118,13 +118,16 @@ why their bars never quite touch the top of the panel.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">nice_max</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">63</span>, <span class="fl">40</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 75</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">nice_max</span><span class="op">(</span><span class="fl">80</span>, unit <span class="op">=</span> <span class="fl">25</span><span class="op">)</span>        <span class="co"># already need &gt;75, so jumps to 100</span></span></span>
+<span class="r-in"><span><span class="co"># We need more than 75, so the maximum jumps to 100.</span></span></span>
+<span class="r-in"><span><span class="fu">nice_max</span><span class="op">(</span><span class="fl">80</span>, unit <span class="op">=</span> <span class="fl">25</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 100</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">nice_max</span><span class="op">(</span><span class="fl">75</span>, unit <span class="op">=</span> <span class="fl">25</span><span class="op">)</span>        <span class="co"># exact multiple still advances, for headroom</span></span></span>
+<span class="r-in"><span><span class="co"># An exact multiple still advances to leave headroom.</span></span></span>
+<span class="r-in"><span><span class="fu">nice_max</span><span class="op">(</span><span class="fl">75</span>, unit <span class="op">=</span> <span class="fl">25</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 100</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">nice_max</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">17</span><span class="op">)</span>, unit <span class="op">=</span> <span class="fl">5</span>, pad <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>   <span class="co"># next multiple of 5 (20) + 10</span></span></span>
+<span class="r-in"><span><span class="co"># We take the next multiple of 5, which is 20, and add 10.</span></span></span>
+<span class="r-in"><span><span class="fu">nice_max</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">17</span><span class="op">)</span>, unit <span class="op">=</span> <span class="fl">5</span>, pad <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 </code></pre></div>
     </div>

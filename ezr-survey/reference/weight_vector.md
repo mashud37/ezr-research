@@ -51,9 +51,11 @@ Other weighting:
 ## Examples
 
 ``` r
-target <- c(variable = "demo_gender",
-            "Male" = 0.49, "Female" = 0.50, "Non-binary" = 0.01)
-w <- weight_vector(podracing_survey, target)
+target = c(variable = "demo_gender",
+                    "Male" = 0.49,
+                    "Female" = 0.50,
+                    "Non-binary" = 0.01)
+w = weight_vector(podracing_survey, target)
 
 # The sample under-represents women, so their weights are above 1 and the
 # weighted share moves towards the target. Categories the target does not
@@ -61,10 +63,8 @@ w <- weight_vector(podracing_survey, target)
 podracing_survey %>%
   mutate(weight = w) %>%
   group_by(demo_gender) %>%
-  summarise(
-    unweighted_pct = round(n() / nrow(podracing_survey) * 100, 1),
-    weighted_pct = round(sum(weight) / nrow(podracing_survey) * 100, 1)
-  )
+  summarise(unweighted_pct = round(n() / nrow(podracing_survey) * 100, 1),
+            weighted_pct = round(sum(weight) / nrow(podracing_survey) * 100, 1))
 #> # A tibble: 5 × 3
 #>   demo_gender            unweighted_pct weighted_pct
 #>   <chr>                           <dbl>        <dbl>

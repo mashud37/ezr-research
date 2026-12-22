@@ -77,8 +77,10 @@ convert_currency(100, "EUR", "USD")
 convert_currency(c(100, 50), from = c("EUR", "GBP"), to = "USD")
 #> [1] 108.69565  63.29114
 
-convert_currency(100, "EUR", "CNY")          # cross-rate via USD
+# We convert between two other currencies through the US dollar.
+convert_currency(100, "EUR", "CNY")
 #> [1] 782.6087
-convert_currency(100, "EUR", "RMB")          # alias -> CNY, same result
+# RMB is another name for CNY, so we get the same result.
+convert_currency(100, "EUR", "RMB")
 #> [1] 782.6087
 ```

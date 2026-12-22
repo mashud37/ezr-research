@@ -80,8 +80,9 @@ Other scales:
 ## Examples
 
 ``` r
-df <- calc_percentage(podracing_survey, demo_gender)
+df = calc_percentage(podracing_survey, demo_gender)
+# The axis is capped at a tidy multiple and carries "%" labels.
 ggplot(df, aes(demo_gender, pct)) +
   geom_col() +
-  scale_y_pct(df$pct)            # axis capped at a tidy multiple, "%" labels
+  scale_y_pct(df$pct)
 ```

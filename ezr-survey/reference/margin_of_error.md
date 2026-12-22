@@ -51,7 +51,8 @@ Other diagnostics:
 ## Examples
 
 ``` r
-margin_of_error(se_prop(0.33, 1184, pctp = TRUE))   # in percentage points
+# The margin of error is in percentage points.
+margin_of_error(se_prop(0.33, 1184, pctp = TRUE))
 #> [1] 2.678395
 
 margin_of_error(0.02, z = 2)

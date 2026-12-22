@@ -48,7 +48,7 @@ Other scales:
 ## Examples
 
 ``` r
-f <- label_pct()
+f = label_pct()
 f(c(0, 33.4, 100))
 #> [1] "0%"   "33%"  "100%"
 

@@ -72,7 +72,7 @@ Other recode:
 ## Examples
 
 ``` r
-drop_items(c("Yes", "No", "Other", "Don't know"),
-           items = c("Other", "Don't know"))
+answers = c("Yes", "No", "Other", "Don't know")
+drop_items(answers, items = c("Other", "Don't know"))
 #> [1] "Yes" "No"  NA    NA   
 ```

@@ -107,7 +107,7 @@ sample_comments(podracing_survey, nps_com, show_com, n = 3)
 #> 5 show_com Truguts for beverages were absolutely marked up beyond reason.     62
 #> 6 show_com Mos Espa Circuit needs major investment to be viable.              53
 
-# three quotes per NPS group, with the group kept as a column
+# We take three quotes from each NPS group and keep the group as a column.
 podracing_survey %>%
   mutate(group = nps_group(nps_value, labels = TRUE)) %>%
   filter(!is.na(group)) %>%

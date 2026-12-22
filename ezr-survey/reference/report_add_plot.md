@@ -66,8 +66,8 @@ Other reporting:
 
 ``` r
 # \donttest{
-p <- calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
-doc <- report_new("pptx") %>%
+p = calc_percentage(podracing_survey, demo_gender) %>% plot_bars()
+doc = report_new("pptx") %>%
   report_add_slide("Gender") %>%
   report_add_plot(p)
 class(doc)

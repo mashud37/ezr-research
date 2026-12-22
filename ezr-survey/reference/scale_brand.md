@@ -48,7 +48,7 @@ Other brand:
 ## Examples
 
 ``` r
-df <- calc_percentage(podracing_survey, demo_gender)
+df = calc_percentage(podracing_survey, demo_gender)
 ggplot(df, aes(demo_gender, pct, fill = demo_gender)) +
   geom_col() +
   scale_fill_brand()

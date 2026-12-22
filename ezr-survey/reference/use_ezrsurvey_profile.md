@@ -52,9 +52,9 @@ Other config:
 ## Examples
 
 ``` r
-tmp <- tempfile(fileext = ".yml")
+tmp = tempfile(fileext = ".yml")
 use_ezrsurvey_profile(tmp)
-#> Wrote ezrsurvey profile template to /tmp/Rtmpp3tzDF/file1c7439116852.yml
+#> Wrote ezrsurvey profile template to /tmp/Rtmp595wXR/file1a282a9c74ac.yml
 head(readLines(tmp))
 #> [1] "# ezrsurvey profile -- set persistent defaults here."             
 #> [2] "# Edit values and uncomment the lines you want to change."        

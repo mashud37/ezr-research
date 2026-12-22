@@ -78,8 +78,8 @@ Other save:
 ## Examples
 
 ``` r
-p <- plot_bars(calc_percentage(podracing_survey, demo_gender))
-tmp <- tempfile(fileext = ".png")
+p = plot_bars(calc_percentage(podracing_survey, demo_gender))
+tmp = tempfile(fileext = ".png")
 save_plot(p, tmp)
 file.exists(tmp)
 #> [1] TRUE

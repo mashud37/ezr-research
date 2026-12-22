@@ -78,7 +78,7 @@ Other recode:
 ## Examples
 
 ``` r
-df <- tibble::tibble(demo_country = c("Germany", "Japan", "Brazil"))
+df = tibble::tibble(demo_country = c("Germany", "Japan", "Brazil"))
 add_region(df, demo_country, subregion = TRUE)
 #> # A tibble: 3 × 3
 #>   demo_country region        subregion     

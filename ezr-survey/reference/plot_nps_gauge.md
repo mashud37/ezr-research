@@ -69,7 +69,7 @@ Other plots:
 ## Examples
 
 ``` r
-nps <- calc_nps(podracing_survey, nps_value)$nps
+nps = calc_nps(podracing_survey, nps_value)$nps
 plot_nps_gauge(nps)
 
 

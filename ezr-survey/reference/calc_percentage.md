@@ -142,7 +142,7 @@ calc_percentage(podracing_survey, demo_gender)
 #> 2 Male          525    55
 #> 3 Non-binary     27     3
 
-# largest first
+# We put the largest percentage first.
 calc_percentage(podracing_survey, demo_gender, sort = "desc")
 #> # A tibble: 3 × 3
 #>   demo_gender     n   pct
@@ -151,8 +151,11 @@ calc_percentage(podracing_survey, demo_gender, sort = "desc")
 #> 2 Female        399    42
 #> 3 Non-binary     27     3
 
-# grouped and pivoted to a wide cross-tab
-calc_percentage(podracing_survey, satis_return, by = region, wide = TRUE)
+# We group by region and pivot the result to a wide cross-tabulation.
+calc_percentage(podracing_survey,
+                satis_return,
+                by = region,
+                wide = TRUE)
 #> # A tibble: 5 × 6
 #>   region        Likely `Not sure` Unlikely `Very likely` `Very unlikely`
 #>   <chr>          <dbl>      <dbl>    <dbl>         <dbl>           <dbl>

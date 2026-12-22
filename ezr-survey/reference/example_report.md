@@ -60,9 +60,9 @@ Other reporting:
 ## Examples
 
 ``` r
-dir <- file.path(tempdir(), "ezrsurvey-example")
+dir = file.path(tempdir(), "ezrsurvey-example")
 example_report(dir)
-#> Example written to /tmp/Rtmpp3tzDF/ezrsurvey-example/ -- start with podracing-report.qmd.
+#> Example written to /tmp/Rtmp595wXR/ezrsurvey-example/ -- start with podracing-report.qmd.
 list.files(dir)
 #> [1] "podracing-deck.R"     "podracing-report.qmd"
 ```

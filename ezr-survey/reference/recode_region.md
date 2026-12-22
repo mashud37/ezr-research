@@ -87,19 +87,23 @@ Other recode:
 recode_region(c("Germany", "Japan", "Brazil"))
 #> [1] "Europe"        "Asia"          "South America"
 
-# the spellings a free-text country question actually collects
-recode_region(c("USA", "U.S.", "England", "Deutschland", "Holland"))
+# A free-text country question collects spellings like these.
+recode_region(c("USA",
+                "U.S.",
+                "England",
+                "Deutschland",
+                "Holland"))
 #> [1] "North America" "North America" "Europe"        "Europe"       
 #> [5] "Europe"       
 
-# a column already coded to ISO 3166-1
+# A column can already be coded to ISO 3166-1.
 recode_region(c("US", "GBR", "DE", "JPN"))
 #> [1] "North America" "Europe"        "Europe"        "Asia"         
 
 recode_subregion(c("Germany", "Japan"))
 #> [1] "Western Europe" "East Asia"     
 
-# unmatched -> NA (warning suppressed here)
+# A country that does not match becomes NA, and we suppress the warning here.
 recode_region(c("Germany", "Atlantis"), quiet = TRUE)
 #> [1] "Europe" NA      
 ```

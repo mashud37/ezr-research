@@ -96,8 +96,8 @@ Other decisions:
 ## Examples
 
 ``` r
-# the performance axis of an IPM chart is the 1-5 rating scale the
-# bands describe, so "where is good" lands where a reader expects it
+# The performance axis of an IPM chart is the 1 to 5 rating scale that
+# the bands describe, so the good ratings land where a reader expects them.
 ipm_model(podracing_survey, nps_value, "ratings_") %>%
   plot_ipm() %>%
   annotate_bands(bands_rating_3(), axis = "x")

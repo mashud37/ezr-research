@@ -214,7 +214,7 @@ Other summaries:
 ## Examples
 
 ``` r
-# gender and region banner over two questions (column percentages)
+# We build a banner of gender and region over two questions, as column percentages.
 crosstab_banner(podracing_survey,
                 rows = c(satis_return, demo_edu),
                 cols = c(demo_gender, region))
@@ -235,7 +235,7 @@ crosstab_banner(podracing_survey,
 #> 12 satis_r… Very…       8      9     7            0     5      6              10
 #> # ℹ 2 more variables: `North America` <dbl>, Oceania <dbl>
 
-# numeric questions become a mean / median / sd / quartile block
+# Numeric questions become a block of the mean, median, sd, and quartiles.
 crosstab_banner(podracing_survey,
                 rows = c(nps_value, demo_age),
                 cols = demo_gender)
@@ -253,9 +253,11 @@ crosstab_banner(podracing_survey,
 #>  9 nps_value p25       6      6     7            7   
 #> 10 nps_value p75       9      9     9            8   
 
-# each cell as its difference from the Overall column
-crosstab_banner(podracing_survey, rows = satis_return,
-                cols = region, cell = "diff")
+# We show each cell as its difference from the Overall column.
+crosstab_banner(podracing_survey,
+                rows = satis_return,
+                cols = region,
+                cell = "diff")
 #> # A tibble: 5 × 8
 #>   variable    item  Overall  Asia Europe `Latin America` `North America` Oceania
 #>   <chr>       <chr>   <dbl> <dbl>  <dbl>           <dbl>           <dbl>   <dbl>
@@ -266,7 +268,7 @@ crosstab_banner(podracing_survey, rows = satis_return,
 #> 5 satis_retu… Very…       8    -3     -2               2               0       2
 
 # \donttest{
-# full variable-by-variable banner: just pass the data frame
+# We get a full variable-by-variable banner by passing only the data frame.
 crosstab_banner(podracing_survey)
 #> crosstab_banner: skipped 3 identifier / free-text / high-cardinality column(s): respondent_id, nps_com, show_com. Raise max_levels or name them in rows/cols to include them.
 #> # A tibble: 129 × 131

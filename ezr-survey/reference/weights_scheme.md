@@ -41,7 +41,9 @@ Other weighting:
 ``` r
 has_weights()
 #> [1] FALSE
-set_weights(c(variable = "region", Europe = 0.5, "North America" = 0.5))
+set_weights(c(variable = "region",
+                       Europe = 0.5,
+                       "North America" = 0.5))
 #> Weighting scheme stored for: region. It applies once a dataset is in play.
 get_weights()
 #> $region
