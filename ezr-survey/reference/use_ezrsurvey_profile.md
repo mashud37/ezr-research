@@ -54,7 +54,7 @@ Other config:
 ``` r
 tmp = tempfile(fileext = ".yml")
 use_ezrsurvey_profile(tmp)
-#> Wrote ezrsurvey profile template to /tmp/RtmpQTCpkk/file19fd30d8ea54.yml
+#> Wrote ezrsurvey profile template to /tmp/RtmplsRk9a/file194625efad95.yml
 head(readLines(tmp))
 #> [1] "# ezrsurvey profile -- set persistent defaults here."             
 #> [2] "# Edit values and uncomment the lines you want to change."        

@@ -107,7 +107,7 @@ brand_info()
 #>   colors:   #4F81BD #C0504D #9BBB59 #8064A2 #4BACC6 #F79646
 #>   primary:  #4F81BD
 #>   fonts:    Calibri / Calibri
-#>   pptx ref: /tmp/RtmpQTCpkk/file19fd5d2983e9.pptx
+#>   pptx ref: /tmp/RtmplsRk9a/file19466affa1ef.pptx
 clear_brand()
 # We can also set brand values directly, with no template needed.
 use_brand(colors = c("#0B5394", "#E69138"), fonts = "Georgia", quiet = TRUE)

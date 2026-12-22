@@ -62,7 +62,7 @@ Other reporting:
 ``` r
 dir = file.path(tempdir(), "ezrsurvey-example")
 example_report(dir)
-#> Example written to /tmp/RtmpQTCpkk/ezrsurvey-example/ -- start with podracing-report.qmd.
+#> Example written to /tmp/RtmplsRk9a/ezrsurvey-example/ -- start with podracing-report.qmd.
 list.files(dir)
 #> [1] "podracing-deck.R"     "podracing-report.qmd"
 ```
